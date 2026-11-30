@@ -28,6 +28,12 @@ test('single save requests accept ordinary Hindi phrasing', () => {
   const state = ready(run(initialState(), 'chai 100 gram wale 4 packet likho').state);
   for (const command of ['draft save karo', 'ड्राफ्ट सेव कर दो']) assert.equal(run(state, command).save, true, command);
 });
+test('save replies describe the correct draft and say what was not sent', () => {
+  const restock = ready(run(initialState(), 'chai 100 gram wale 4 packet likho').state);
+  const customer = initialState(null, 'customer');
+  assert.equal(run(restock, 'draft save karo').reply, 'Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja.');
+  assert.equal(processCommand(customer, 'draft save karo', {hasCustomerDetails:true}).reply, 'Customer ka draft isi device par save ho gaya. Customer ko koi message nahi bheja.');
+});
 test('recognizes a packet count directly after the pack unit', () => {
   const result = run(initialState(), 'chai 100 gram 5 packet likho');
   assert.deepEqual(result.state.rows.map(row => [row.pack, row.quantity]), [[100, 5]]);
@@ -130,7 +136,7 @@ test("Round 1 four-turn flow, ambiguity and idempotent save", () => {
 	assert.equal(a.save, true);
 	assert.equal(a.state.id, "sharma-draft");
 	assert.equal(run(a.state, "draft save karo").state.id, "sharma-draft");
-	assert.match(a.reply, /kuch nahi bheja/);
+	assert.match(a.reply, /order nahi bheja/);
 });
 test("missing quantity is atomic, cancellation leaves draft unchanged", () => {
 	let s = initialState();
@@ -239,8 +245,39 @@ test("customer orders use the same ambiguity and no-send rules without supplier 
   assert.deepEqual(result.state.rows.map(r => [r.pack, r.quantity]), [[100, 3], [500, 2]]);
   result = run(ready(result.state), "draft save karo");
   assert.equal(result.save, true);
-  assert.match(result.reply, /Kisi ko kuch nahi bheja/);
+  assert.match(result.reply, /Customer ko koi message nahi bheja/);
   assert.doesNotMatch(result.reply, /Sharma/);
   assert.ok(validateSaved({id: result.state.id, rows: result.state.rows}, "customer-draft"));
   assert.equal(validateSaved({id: result.state.id, rows: result.state.rows}), null);
+});
+
+
+test("a packet request keeps its count until the requested pack is confirmed", () => {
+	for (const input of ["4 packet chai", "chai ke chaar packet likho"]) {
+		const base = run(initialState(), "chini 1 kilo 2 packet likho").state;
+		const {state} = run(base, input);
+		assert.equal(state.pending.quantity, 4);
+		assert.deepEqual(state.rows, base.rows);
+		for (const answer of ["1 kg", "500 g chini chai", "500 gram 6 packet", "draft save karo"])
+			assert.deepEqual(run(state, answer).state, state);
+		assert.deepEqual(run(state, "cancel").state, base);
+		const selected = run(state, "पाँच सौ ग्राम बाले।").state;
+		assert.deepEqual(selected.rows.map(r => [r.id, r.quantity]), [["chini-1000", 2], ["chai-500", 4]]);
+		assert.equal(selected.pending, null);
+		assert.equal(selected.needsReadback, true);
+	}
+});
+
+test("a mixed unsized request exposes each quantity without changing the draft", () => {
+	const base = initialState();
+	const result = run(base, "चार पैकेट चाय और तीन पैकेट नमक।");
+	assert.deepEqual(result.requestedItems, [
+		{quantity: 4, product: "chai", supported: true},
+		{quantity: 3, product: "namak", supported: false},
+	]);
+	assert.equal(result.state, base);
+	assert.equal(result.save, undefined);
+	const supported = run(base, "2 packet chai aur 3 packet chini");
+	assert.deepEqual(supported.requestedItems.map(item => item.quantity), [2, 3]);
+	assert.equal(supported.state, base);
 });

@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { toHindiSpeech } from "../public/speech-text.js";
+import { initialState, processCommand, acknowledgeReadback } from "../public/engine.js";
+test("actual save confirmations are fully mapped to Hindi speech", () => {
+  const restock = acknowledgeReadback(processCommand(initialState(), 'chai 100 gram 4 packet').state);
+  const customer = initialState(null, 'customer');
+  assert.equal(toHindiSpeech(processCommand(restock, 'draft save karo').reply), 'सामान की लिस्ट इसी डिवाइस पर सेव हो गई. शर्मा जी को ऑर्डर नहीं भेजा.');
+  assert.equal(toHindiSpeech(processCommand(customer, 'draft save karo', {hasCustomerDetails:true}).reply), 'कस्टमर का ड्राफ्ट इसी डिवाइस पर सेव हो गया. कस्टमर को कोई मैसेज नहीं भेजा.');
+});
 test("Hindi speech keeps quantities and pack sizes in order", () => {
 	assert.equal(
 		toHindiSpeech(

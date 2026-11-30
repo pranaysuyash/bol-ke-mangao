@@ -62,6 +62,7 @@ const hindi = {
 	शक्कर: "chini",
 	पैकेट: "packet",
 	वाले: "wale",
+	बाले: "wale",
 	वाली: "wali",
 	कर: "kar",
 	लिखो: "likho",
@@ -108,19 +109,20 @@ function itemFor(s) {
 }
 // Only classify simple, complete quantity / packet / product clauses. Other
 // wording remains unresolved rather than being guessed or partially applied.
-function unavailableItems(s) {
+function packetRequests(s) {
 	const clauses = s.split(/\s+(?:aur|and)\s+/);
 	if (!clauses.length || clauses.length > 4) return null;
 	const parsed = clauses.map(clause => {
-		const match = clause.match(/^(\S+) packets? ([\p{L}\p{M}]{1,40})$/u);
-		if (!match || !numberToken.test(match[1])) return null;
-		const quantity = num(match[1]);
+		const countFirst = clause.match(/^(?<count>\S+) packets? (?<product>[\p{L}\p{M}]{1,40})(?: likho)?$/u);
+		const match = countFirst || clause.match(/^(?<product>[\p{L}\p{M}]{1,40})(?: ke)? (?<count>\S+) packets?(?: likho)?$/u);
+		if (!match || !numberToken.test(match.groups.count)) return null;
+		const quantity = num(match.groups.count);
 		if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 999) return null;
-		return {quantity, product: match[2], supported: itemFor(match[2]).length === 1};
+		const {product} = match.groups;
+		return {quantity, product, supported: itemFor(product).length === 1};
 	});
 	if (parsed.some(item => !item)) return null;
-	const unsupported = parsed.filter(item => !item.supported);
-	return unsupported.length ? {parsed, unsupported} : null;
+	return parsed;
 }
 const allowedWords = new Set((
 	"sharma ji ke ka ki ko mein me order draft chai tea chini cheeni sugar shakkar likho likhna add jodo aur and wale wali wala kaise gram grams gm g kilo kilogram kg packet packets pack packs pkt kar karo kardo badlo badal do change set please mujhe chahiye chahie de dena dijiye rakh lo likh haan ha theek thik okay ok cancel radd undo 100 500 1000 sau so hundred five panch paanch 1 ek one " +
@@ -183,6 +185,9 @@ function quantities(s, packHits) {
 	}
 	return found;
 }
+function packQuestion(choices) {
+	return choices.map(c => c.pack === 1000 ? "1 kilo wale" : `${c.pack} gram wale`).join(" ya ") + "?";
+}
 function readback(rows) {
 	return rows.length
 		? rows
@@ -210,14 +215,16 @@ export function processCommand(state, raw, {hasCustomerDetails = false} = {}) {
 		(/\b(aur|and|ke|ka|ki|wale|wali|kar)\s*$/.test(s) && !state.pending)
 	)
 		return unchanged(state, "Saaf nahi suna. Phir se boliye.");
-	const unavailable = unavailableItems(s);
-	if (unavailable) {
-		const summary = unavailable.parsed.map(item => `${item.quantity} packet ${item.product}`).join(" aur ");
-		const names = [...new Set(unavailable.unsupported.map(item => item.product))].join(", ");
-		const supported = [...new Set(unavailable.parsed.filter(item => item.supported).map(item => itemFor(item.product)[0]))];
+	const requestedItems = packetRequests(s);
+	const unsupported = requestedItems?.filter(item => !item.supported);
+	if (unsupported?.length) {
+		const summary = requestedItems.map(item => `${item.quantity} packet ${item.product}`).join(" aur ");
+		const names = [...new Set(unsupported.map(item => item.product))].join(", ");
+		const supported = [...new Set(requestedItems.filter(item => item.supported).map(item => itemFor(item.product)[0]))];
 		const label = supported.length === 1 ? supported[0][0].toUpperCase() + supported[0].slice(1) : "Samaan";
 		const prompt = supported.length ? ` ${label} ka pack size aur quantity dobara batayein.` : "";
 		return {...unchanged(state, `${summary}. ${names[0].toLocaleUpperCase()}${names.slice(1)} catalog mein nahi hai.${prompt} Koi badlav nahi hua.`),
+			requestedItems,
 			speech: "Yeh samaan catalog mein nahi hai. Koi badlav nahi hua. Samaan ka pack size aur quantity dobara batayein."};
 	}
 	if (state.pending && (hasUnexpectedWords(s) || /\b(?:aur|and)\b/.test(s)))
@@ -238,13 +245,11 @@ export function processCommand(state, raw, {hasCustomerDetails = false} = {}) {
 			const matches = state.pending.choices.filter(
 				(c) =>
 					p.some((x) => x.value === c.pack) &&
-					(!items.length || items.includes(c.name)),
+					(!items.length || (items.length === 1 && items[0] === c.name)),
 			);
 			if (matches.length !== 1 || p.length !== 1 || extraNumber)
-				return unchanged(state, "100 gram wale ya 500 gram wale?");
-			const rows = state.rows.map((r) =>
-				r.id === matches[0].id ? { ...r, quantity: state.pending.quantity } : r,
-			);
+				return unchanged(state, packQuestion(state.pending.choices));
+			const rows = apply(state.rows, [{ ...matches[0], quantity: state.pending.quantity }]);
 			return {
 				state: {
 					...state,
@@ -302,8 +307,8 @@ export function processCommand(state, raw, {hasCustomerDetails = false} = {}) {
 		return {
 			state: { ...state, saved: true },
 			reply: state.id === "customer-draft"
-				? "Draft save ho gaya. Kisi ko kuch nahi bheja."
-				: "Draft save ho gaya. Sharma ji ko kuch nahi bheja.",
+				? "Customer ka draft isi device par save ho gaya. Customer ko koi message nahi bheja."
+				: "Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja.",
 			save: true,
 			changed: false,
 		};
@@ -340,7 +345,7 @@ export function processCommand(state, raw, {hasCustomerDetails = false} = {}) {
 					...state,
 					pending: { kind: "choose-pack", choices, quantity: q[0].value },
 				},
-				reply: "100 gram wale ya 500 gram wale?",
+				reply: packQuestion(choices),
 				changed: false,
 			};
 		if (choices.length === 1) {
@@ -358,11 +363,21 @@ export function processCommand(state, raw, {hasCustomerDetails = false} = {}) {
 			"Yeh samaan draft mein nahi hai. Pack size aur quantity batayein.",
 		);
 	}
-	if (!p.length)
-		return unchanged(
-			state,
-			"Kaun sa pack size? 100 gram, 500 gram ya 1 kilo batayein.",
-		);
+	if (!p.length) {
+		// A complete packet request can carry its quantity through a size-only reply.
+		// For several products, the user still needs to specify each product separately.
+		if (requestedItems?.length === 1) {
+			const choices = catalog.filter(item => item.name === items[0]);
+			return {
+				state: { ...state, pending: { kind: "choose-pack", choices, quantity: requestedItems[0].quantity } },
+				reply: packQuestion(choices), changed: false,
+			};
+		}
+		if (requestedItems) {
+			return { ...unchanged(state, "Ek samaan ka pack size aur quantity dobara batayein."), requestedItems };
+		}
+		return unchanged(state, "Kaun sa pack size? 100 gram, 500 gram ya 1 kilo batayein.");
+	}
 	if (p.length > 3 || q.length > p.length || items.length > 1)
 		return unchanged(
 			state,

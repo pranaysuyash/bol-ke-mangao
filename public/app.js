@@ -43,6 +43,72 @@ let busy = false,
 	aborted = false,
 	recordingTimer = null,
 	readbackTimer = null;
+// Rejected, recognizable requests belong to the last turn only. Saved rows and
+// outstanding clarifications always come from the active draft.
+let requestedItems = [];
+
+function packSize({pack, unit}) {
+	return unit === "g" && pack === 1000 ? "1 kg" : `${pack} ${unit}`;
+}
+
+function itemLine(name, amount, detail = "") {
+	const line = document.createElement("li");
+	line.className = "item";
+	const product = document.createElement("strong");
+	product.textContent = name;
+	const quantity = document.createElement("span");
+	quantity.className = "quantity";
+	quantity.textContent = amount;
+	line.append(product, quantity);
+	if (detail) {
+		const note = document.createElement("small");
+		note.textContent = detail;
+		line.append(note);
+	}
+	return line;
+}
+
+function packetCount(n) {
+	return `${n} ${n === 1 ? "packet" : "packets"}`;
+}
+
+function renderOrderItems(customer) {
+	const {rows, pending} = state;
+	const label = n => n === 1 ? "item" : "items";
+	$("item-count").textContent = `${rows.length} draft ${label(rows.length)}`;
+	$("pack-legend").hidden = !rows.length;
+	$("items").replaceChildren(...rows.map(r => itemLine(r.name, `${r.quantity} × ${packSize(r)}`)));
+	const list = $("request-list");
+	const actions = $("request-actions");
+	list.replaceChildren();
+	actions.replaceChildren();
+	if (pending?.kind === "choose-pack") {
+		const {choices, quantity} = pending;
+		list.append(itemLine(choices[0].name, packetCount(quantity), "Choose a pack size"));
+		for (const choice of choices) {
+			const button = document.createElement("button");
+			button.type = "button";
+			button.textContent = packSize(choice);
+			button.disabled = busy || recording;
+			button.addEventListener("click", () => handle(`${choice.pack} ${choice.unit}`));
+			actions.append(button);
+		}
+	} else if (pending?.kind === "missing-quantity") {
+		for (const r of pending.changes) list.append(itemLine(r.name, `${r.quantity} × ${packSize(r)}`));
+		list.append(itemLine(pending.item.name, packSize(pending.item), "Quantity needed"));
+	} else {
+		for (const r of requestedItems) {
+			list.append(itemLine(r.product, packetCount(r.quantity), r.supported ? "Pack size needed" : "Outside catalog · Pack size unknown"));
+		}
+	}
+	const n = list.childElementCount;
+	$("request-summary").hidden = !n;
+	$("request-disposition").hidden = Boolean(pending);
+	$("request-heading").textContent = pending ? `${n} ${label(n)} awaiting clarification` : `${n} requested ${label(n)}`;
+	$("empty-items").hidden = Boolean(rows.length || n);
+	$("empty-items").textContent = customer ? "Customer details can be saved without items." : "Speak or type to add your first item.";
+}
+
 function render() {
   drafts[mode].state = state;
   const customer = mode === "customer";
@@ -73,39 +139,12 @@ function render() {
   $("intro-copy").textContent = customer ? "Remember a customer request separately from the stock you need to buy." : "Running low? Speak while you’re at the counter. We’ll help you make a draft for Sharma ji.";
   $("order-label").textContent = customer ? "CUSTOMER ORDER" : "ORDER FOR";
   $("order-for").textContent = customer ? (drafts.customer.name || "Customer not named") : "Sharma ji";
-  $("draft-note").textContent = customer ? "This draft stays on this device when saved. Nothing is sent to the customer." : "This is a draft. Nothing is sent to your supplier.";
+  $("draft-note").textContent = customer ? "This draft stays on this device when saved. No message is sent to the customer." : "This list stays on this device when saved. No order is sent to Sharma ji.";
   $("example-text").textContent = customer ? "“Customer ka naam Anita” · “Note kal subah lena hai”" : "“Chai ke sau gram wale chaar packet aur paanch sau gram wale do packet likho.”";
-	const items = $("items");
-	items.replaceChildren();
-	if (!state.rows.length) {
-		const empty = document.createElement("div");
-		empty.className = "empty";
-		const title = document.createElement("strong");
-		title.textContent = customer ? "No items yet" : "Aapka draft khaali hai";
-		empty.append(
-			title,
-			document.createTextNode(customer ? "Customer details can be saved without items." : "Speak to add your first item."),
-		);
-		items.append(empty);
-	}
-	for (const row of state.rows) {
-		const div = document.createElement("div");
-		div.className = "item";
-		const name = document.createElement("div"),
-			strong = document.createElement("strong"),
-			small = document.createElement("small"),
-			qty = document.createElement("span");
-		strong.textContent = row.name;
-		small.textContent = row.pack === 1000 ? "1 kg pack" : `${row.pack} g pack`;
-		qty.className = "quantity";
-		qty.textContent = `${row.quantity} packets`;
-		name.append(strong, small);
-		div.append(name, qty);
-		items.append(div);
-	}
+	renderOrderItems(customer);
 	$("save-state").textContent = state.pending ? "AWAITING CLARIFICATION" : state.saved ? "SAVED ON DEVICE" : "NOT SAVED";
 	$("save").disabled = !!state.pending || busy || recording || (!customer && restockStorageError) || (customer && storageError);
-	$("review-readback").hidden = !state.needsReadback || busy || recording;
+	$("review-readback").hidden = !state.needsReadback || !!state.pending || busy || recording;
 }
 let speechRetries = 0, speechRetryTimer = null, checkingSpeech = false;
 async function refreshSpeechProvider() {
@@ -140,6 +179,13 @@ function status(message) {
 }
 function reply(text, requiresReadback = false, speechText = text) {
 	$("reply").textContent = text;
+	if (!$("spoken-replies").checked) {
+		$("voice-output").textContent = "Spoken replies off.";
+		state = settleReadback(state, requiresReadback, false);
+		status(requiresReadback ? "Review the draft on screen and confirm before saving." : "Ready when you are");
+		render();
+		return;
+	}
 	if (readbackTimer) clearTimeout(readbackTimer);
 	if ("speechSynthesis" in window) speechSynthesis.cancel();
 	busy = true;
@@ -215,16 +261,19 @@ async function handle(text) {
 		status("Please wait until the current turn finishes.");
 		return;
 	}
+	requestedItems = [];
 	$("heard").textContent = text || "No speech captured";
-  if (mode === "restock") {
-    const details = parseCustomerDetails(text);
-    if (details && !details.error) {
-      reply("Customer order chuniye, phir naam ya note dobara boliye.");
-      return;
-    }
+  const details = parseCustomerDetails(text);
+  if (mode === "restock" && details && !details.error) {
+    switchMode("customer");
+    $("transcript").value = text;
+    $("heard").textContent = text;
+    $("reply").textContent = "Customer details heard. Check the selected customer, then press Use transcript.";
+    status("Review the transcript before applying it.");
+    $("transcript").focus();
+    return;
   }
   if (mode === "customer") {
-    const details = parseCustomerDetails(text);
     if (details) {
       if (state.pending) { reply("Pehle pack size batayein."); return; }
       if (details.error) { reply("Naam ya note alag batayein. Koi badlav nahi hua."); return; }
@@ -238,6 +287,7 @@ async function handle(text) {
   }
 	const result = processCommand(state, text, {hasCustomerDetails: mode === 'customer' && Boolean(currentCustomer.name.trim() || currentCustomer.note.trim())});
 	state = result.state;
+	requestedItems = result.requestedItems || [];
 	if (result.save) {
       const savedState = state;
       state = {...state, saved:false};
@@ -272,10 +322,15 @@ async function handle(text) {
     }
 	render();
 	reply(result.reply, result.changed, toHindiSpeech(result.reply) ? result.reply : (result.speech || result.reply));
+	if (result.changed || state.pending || requestedItems.length) {
+		const summary = $("request-summary").hidden ? $("order-items") : $("request-summary");
+		summary.scrollIntoView({block: "nearest"});
+	}
 }
 function selectCustomer(order) {
   if (busy || recording) return;
   drafts.customer.state = state;
+  requestedItems = [];
   currentCustomer = order;
   drafts.customer = order;
   state = order.state;
@@ -295,6 +350,7 @@ $("new-customer").addEventListener("click", () => {
 function switchMode(next) {
   if (busy || recording || next === mode) return;
   drafts[mode].state = state;
+  requestedItems = [];
   mode = next;
   state = drafts[mode].state;
   $("customer-name").value = drafts.customer.name;
@@ -339,7 +395,7 @@ function resetMic() {
   $("mic-label").textContent = "Start recording";
   $("mic-device").disabled = false;
 }
-function failVoice(message) {
+function failVoice(message, focusId = "transcript") {
   captureGuard.invalidate();
   if (recordingTimer) clearTimeout(recordingTimer);
   recordingTimer = null;
@@ -350,14 +406,15 @@ function failVoice(message) {
   resetMic();
   $("status").classList.add("error");
   status(message);
-  $("transcript").focus();
+  $(focusId).focus();
   render();
 }
-async function listMicrophones(activeId) {
+async function listMicrophones(attempt) {
   try {
     const devices = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput");
+    if (!captureGuard.isCurrent(attempt)) return;
     const select = $("mic-device");
-    const selected = select.value || activeId || "";
+    const selected = select.value;
     select.replaceChildren(new Option("System default", ""));
     devices.forEach((device, i) => select.add(new Option(device.label || `Microphone ${i + 1}`, device.deviceId)));
     if ([...select.options].some(option => option.value === selected)) select.value = selected;
@@ -400,7 +457,7 @@ async function startRecording() {
     const captured = await navigator.mediaDevices.getUserMedia({audio: selected ? {deviceId: {exact: selected}} : true});
     if (!captureGuard.isCurrent(attempt)) { captured.getTracks().forEach(track => track.stop()); return; }
     stream = captured;
-    await listMicrophones(captured.getAudioTracks()[0]?.getSettings().deviceId);
+    await listMicrophones(attempt);
     if (!captureGuard.isCurrent(attempt)) { captured.getTracks().forEach(track => track.stop()); return; }
     const activeRecorder = new MediaRecorder(stream);
     recorder = activeRecorder;
@@ -424,6 +481,10 @@ async function startRecording() {
       try {
         const response = await fetch("/api/transcribe", {method:"POST", headers:{"Content-Type":"application/octet-stream"}, body:audio, signal:AbortSignal.timeout(65000)});
         const result = await response.json();
+        if (response.status === 422 && result.error?.startsWith("No clear sound detected")) {
+          busy = false;
+          return failVoice("No clear sound detected. Choose your physical microphone, then check that the input level moves as you speak. You can also use the transcript field.", "mic-device");
+        }
         if (!response.ok || !result.text) throw new Error(result.error || "No speech was recognized.");
         busy = false;
         if (needsTranscriptReview(result, limitReached)) {
