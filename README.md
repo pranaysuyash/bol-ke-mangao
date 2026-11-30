@@ -14,7 +14,7 @@ Install Docker and Docker Compose, then run:
 docker compose up --build
 ```
 
-Open http://localhost:3000. The main screen starts without a `.env` file or API key. The first build downloads the pinned speech models and other dependencies, and may take time and disk space. `.env.example` lists optional configuration. Local recognition runs first, even if a key is present. Review the transcript before applying it. Operators can explicitly enable OpenAI fallback for empty local results using the key and positive limits in `.env.example`. The service reserves one call and an estimated cost in a persistent SQLite ledger before sending audio. It stops when either limit is reached. Actual billing is determined by OpenAI.
+Open http://localhost:3000. The main screen starts without a `.env` file or API key. The first build downloads the pinned speech models and other dependencies, and may take time and disk space. `.env.example` lists optional configuration. The pinned Shruti model runs locally first, even if a key is present. The Shruti build was exercised on Linux ARM64. Linux AMD64 has a configured binary but remains unverified. Review the transcript before applying it. Operators can explicitly enable OpenAI fallback for empty local results using the key and positive limits in `.env.example`. The service reserves one call and an estimated cost in a persistent SQLite ledger before sending audio. It stops when either limit is reached. Actual billing is determined by OpenAI.
 
 ## What the prototype does
 
@@ -31,4 +31,4 @@ With Node.js 20 or newer, run `npm test`. Python and speech-service integration 
 
 ## Third-party components
 
-The speech-service Dockerfile fetches pinned upstream components, including faster-whisper and tiny-voca Hindi. Their respective licenses and notices apply; the Docker image retains tiny-voca's upstream license and notice. The rights statement above applies to the original project code, not to those third-party components.
+The speech-service Dockerfile fetches pinned upstream components, including Shruti, the Cactus inference CLI, and tiny-voca Hindi. Their respective licenses and notices apply; the Docker image retains tiny-voca's upstream license and notice. The rights statement above applies to the original project code, not to those third-party components.

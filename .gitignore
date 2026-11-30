@@ -33,3 +33,9 @@ venv/
 *.log
 coverage/
 .cache/
+
+# Workspace-only review notes, recordings, and submission packages
+/docs/
+/research/
+/submission/
+/.runtime/
