@@ -1,0 +1,179 @@
+import io
+import os
+import subprocess
+import sys
+import tempfile
+import json
+import threading
+import time
+import urllib.request
+import urllib.error
+import uuid
+import wave
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import av
+import numpy as np
+from faster_whisper import WhisperModel
+from transcription import transcribe_with_fallback
+sys.path.insert(0, "/opt/tiny-voca")
+from hindi_text import normalize_hi
+
+MAX_BYTES = 8 * 1024 * 1024
+BODY_TIMEOUT_SECONDS = max(1, min(30, float(os.environ.get('BODY_TIMEOUT_SECONDS', '10'))))
+model = WhisperModel('/opt/whisper', device='cpu', compute_type='int8', local_files_only=True, cpu_threads=4)
+busy = threading.BoundedSemaphore(1)
+tts_busy = threading.BoundedSemaphore(1)
+api_key = os.environ.get('OPENAI_API_KEY', '').strip()
+provider = 'openai' if api_key else 'local'
+
+class BodyTimeout(Exception):
+    pass
+
+def openai_transcribe(samples):
+    audio = io.BytesIO()
+    with wave.open(audio, 'wb') as out:
+        out.setnchannels(1)
+        out.setsampwidth(2)
+        out.setframerate(16000)
+        out.writeframes(samples.astype('<i2').tobytes())
+    boundary = 'bol-' + uuid.uuid4().hex
+    def field(name, value):
+        return f'--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n'.encode()
+    body = (field('model', 'gpt-transcribe') +
+        field('prompt', 'Short Hindi or Hinglish shopkeeper dictation about customer name, note, chai or chini.') +
+        f'--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"audio.wav\"\r\nContent-Type: audio/wav\r\n\r\n'.encode() +
+        audio.getvalue() + f'\r\n--{boundary}--\r\n'.encode())
+    request = urllib.request.Request('https://api.openai.com/v1/audio/transcriptions', data=body, headers={
+        'Authorization': 'Bearer ' + api_key, 'Content-Type': 'multipart/form-data; boundary=' + boundary}, method='POST')
+    with urllib.request.urlopen(request, timeout=45) as response:
+        payload = json.load(response)
+    text = payload.get('text', '') if isinstance(payload, dict) else ''
+    if not isinstance(text, str) or len(text) > 4000:
+        raise ValueError('Invalid transcription response')
+    return text.strip()
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def respond(self, code, payload):
+        body = json.dumps(payload, ensure_ascii=False).encode('utf-8')
+        self.send_response(code)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        self.wfile.write(body)
+
+    def read_body(self, length):
+        deadline = time.monotonic() + BODY_TIMEOUT_SECONDS
+        chunks = []
+        remaining = length
+        while remaining:
+            timeout = deadline - time.monotonic()
+            if timeout <= 0:
+                raise BodyTimeout('Request body deadline exceeded')
+            self.connection.settimeout(timeout)
+            try:
+                chunk = self.rfile.read1(min(remaining, 65536))
+            except TimeoutError as exc:
+                raise BodyTimeout('Request body deadline exceeded') from exc
+            if not chunk:
+                raise ValueError('Incomplete request body')
+            chunks.append(chunk)
+            remaining -= len(chunk)
+        self.connection.settimeout(None)
+        return b''.join(chunks)
+
+    def do_GET(self):
+        if self.path == '/status':
+            return self.respond(200, {'provider': provider})
+        return self.respond(404, {'error': 'Not found'})
+
+    def do_POST(self):
+        if self.path not in ('/transcribe', '/speak'):
+            return self.respond(404, {'error': 'Not found'})
+        try:
+            length = int(self.headers.get('Content-Length', '0'))
+        except ValueError:
+            return self.respond(400, {'error': 'Invalid recording length'})
+        if not 0 < length <= MAX_BYTES:
+            return self.respond(413, {'error': 'Recording is empty or too large'})
+        if self.path == '/speak':
+            return self.speak(length)
+        if not busy.acquire(blocking=False):
+            return self.respond(503, {'error': 'Transcription is busy. Please try again.'})
+        try:
+            data = self.read_body(length)
+            frames = []
+            total = 0
+            with av.open(io.BytesIO(data), mode='r') as container:
+                resampler = av.AudioResampler(format='s16', layout='mono', rate=16000)
+                for frame in container.decode(audio=0):
+                    for converted in resampler.resample(frame):
+                        samples = converted.to_ndarray().reshape(-1)
+                        total += samples.size
+                        if total > 30 * 16000:
+                            return self.respond(422, {'error': 'Recording is longer than 30 seconds.'})
+                        frames.append(samples)
+            if total < 4000:
+                return self.respond(422, {'error': 'Recording was too short. Please try again.'})
+            samples = np.concatenate(frames)
+            audio = samples.astype(np.float32) / 32768.0
+            if np.sqrt(np.mean(audio * audio)) < 80 / 32768:
+                return self.respond(422, {'error': 'No clear sound detected. Please try again.'})
+            def local_transcribe():
+                segments, _ = model.transcribe(audio, language='hi', beam_size=3, condition_on_previous_text=False)
+                return ' '.join(segment.text.strip() for segment in segments).strip()
+            if provider == 'openai':
+                result = transcribe_with_fallback(lambda: openai_transcribe(samples), local_transcribe)
+            else:
+                text = local_transcribe()
+                result = {'text': text, 'provider': provider} if text else None
+            if not result:
+                return self.respond(422, {'error': 'No clear speech detected. Please try again.'})
+            return self.respond(200, result)
+        except BodyTimeout:
+            return self.respond(408, {'error': 'Recording upload timed out. Please try again.'})
+        except (urllib.error.URLError, TimeoutError):
+            return self.respond(503, {'error': 'OpenAI transcription is unavailable. Use the transcript field or try again.'})
+        except (av.error.FFmpegError, ValueError, IndexError):
+            return self.respond(422, {'error': 'Could not read recording. Please try again.'})
+        except Exception:
+            return self.respond(503, {'error': 'Local transcription failed. Please try again.'})
+        finally:
+            busy.release()
+
+    def speak(self, length):
+        if length > 4096:
+            return self.respond(413, {'error': 'Speech text is too long.'})
+        if not tts_busy.acquire(blocking=False):
+            return self.respond(503, {'error': 'Voice output is busy.'})
+        try:
+            payload = json.loads(self.read_body(length).decode('utf-8'))
+            text = payload.get('text', '') if isinstance(payload, dict) else ''
+            if not isinstance(text, str) or not text.strip() or len(text) > 500:
+                return self.respond(400, {'error': 'Invalid speech text.'})
+            text = normalize_hi(text, english=True).replace('।', '.')
+            with tempfile.TemporaryDirectory(prefix='bol-tts-') as temp:
+                output = os.path.join(temp, 'reply.wav')
+                subprocess.run(['/opt/tiny-voca/tts_hi', '--model', '/opt/tiny-voca/tts_hi_q8_0.gguf', '--text', text, '--style', 'conv', '--threads', '2', '--out', output], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20, check=True)
+                with open(output, 'rb') as audio:
+                    data = audio.read(4 * 1024 * 1024 + 1)
+                if len(data) > 4 * 1024 * 1024 or not data.startswith(b'RIFF'):
+                    return self.respond(503, {'error': 'Voice output failed.'})
+                self.send_response(200)
+                self.send_header('Content-Type', 'audio/wav')
+                self.send_header('Content-Length', str(len(data)))
+                self.send_header('Cache-Control', 'no-store')
+                self.end_headers()
+                self.wfile.write(data)
+        except BodyTimeout:
+            return self.respond(408, {'error': 'Voice request timed out. Please try again.'})
+        except (ValueError, UnicodeError, subprocess.SubprocessError, OSError):
+            return self.respond(503, {'error': 'Voice output is unavailable.'})
+        finally:
+            tts_busy.release()
+
+print('Loading local transcription model complete; listening on 8001', flush=True)
+ThreadingHTTPServer(('0.0.0.0', 8001), Handler).serve_forever()

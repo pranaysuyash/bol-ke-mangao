@@ -1,0 +1,35 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+.agent/
+docs/context/
+OPERATING_DOCTRINE.md
+
+# Local research artifacts; review separately before any public release.
+/research/tiny-voca-hindi/
+/research/.kokoro*/
+/research/kokoro-cache/
+/research/piper-hindi/
+/research/ggml-build-source/
+/research/tiny-voca-build/
+
+__pycache__/
+*.pyc
+
+# Public research audio and third-party voice samples require separate rights review.
+/research/human-speech-evaluation/*.wav
+/research/tts-auditions/piper-*.wav
+
+# Local credentials, runtime output, and private machine state
+.venv/
+venv/
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+coverage/
+.cache/

@@ -1,0 +1,10 @@
+# Manual browser fixtures
+
+These are test-only browser scripts, never loaded by the shipped page. Run each on an isolated local origin with a temporary copy of `public/`, inject its script before `app.js`, and serve it with the local Node server. Use a closed local port as `ASR_URL` for `voice-failure.js`. Do not use a real user's browser storage or physical microphone.
+
+- `speech-startup.js`: status request fails once, then succeeds. The microphone should start disabled and become available after the bounded retry.
+- `recording-limit.js`: the 29-second limit is accelerated and the microphone/provider are fakes. The transcript should be visible for review, the draft unchanged, and the draft should update only after Use transcript.
+- `recorder-race.js`: start a recording, allow the first fake recorder to fail, and immediately start a second recording. After five seconds, the old stop event must not stop the second recording. Stop or close the isolated test afterward.
+- `voice-failure.js`: force the local speech service and browser synthesis to fail. Add an item through the transcript field. The screen must request review, and an explicit review action must enable a subsequent save.
+
+Manual fixtures demonstrate UI state under injected conditions, not real microphone accuracy, production readiness or screen-reader conformance. The audit record contains the observed results.

@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    environment:
+      ASR_URL: http://asr:8001
+    ports:
+      - "127.0.0.1:3000:3000"
+  asr:
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    build:
+      context: .
+      dockerfile: asr/Dockerfile
+    expose:
+      - "8001"

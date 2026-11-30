@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Local microphone diagnostic</title>
+<h1>Local microphone diagnostic</h1>
+<p>For a short controlled sample. Recording is sent to the configured transcription service; no draft is changed.</p>
+<button id="normal">Start normal capture</button><button id="raw">Start unprocessed capture</button><button id="stop" disabled>Stop and transcribe</button>
+<p id="status" role="status">Ready</p><pre id="settings"></pre><p>Peak RMS: <span id="level">0</span></p><pre id="result"></pre>
+<script>
+let stream, recorder, context, animation, timer, peak = 0, chunks = [];
+async function start(raw) {
+  document.querySelector('#result').textContent=''; peak=0; chunks=[];
+  const audio = raw ? {echoCancellation:false, noiseSuppression:false, autoGainControl:false} : true;
+  try {
+    stream=await navigator.mediaDevices.getUserMedia({audio});
+    document.querySelector('#settings').textContent=JSON.stringify(stream.getAudioTracks()[0].getSettings(),null,2);
+    context=new AudioContext(); const analyser=context.createAnalyser(); analyser.fftSize=2048;
+    context.createMediaStreamSource(stream).connect(analyser); const values=new Float32Array(analyser.fftSize);
+    function meter(){analyser.getFloatTimeDomainData(values); let total=0; for(const v of values) total+=v*v; peak=Math.max(peak,Math.sqrt(total/values.length)); document.querySelector('#level').textContent=peak.toFixed(5); animation=requestAnimationFrame(meter)} meter();
+    recorder=new MediaRecorder(stream); recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    recorder.onstop=async()=>{clearTimeout(timer);cancelAnimationFrame(animation);stream.getTracks().forEach(t=>t.stop());await context.close();document.querySelector('#status').textContent='Transcribing';try{const r=await fetch('/api/transcribe',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:new Blob(chunks,{type:recorder.mimeType})});document.querySelector('#result').textContent=JSON.stringify(await r.json(),null,2)}catch(e){document.querySelector('#result').textContent=String(e)}document.querySelector('#status').textContent='Finished';document.querySelector('#normal').disabled=document.querySelector('#raw').disabled=false;document.querySelector('#stop').disabled=true;};
+    recorder.start();timer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop()},29000);document.querySelector('#normal').disabled=document.querySelector('#raw').disabled=true;document.querySelector('#stop').disabled=false;document.querySelector('#status').textContent='Listening';
+  }catch(e){stream?.getTracks().forEach(t=>t.stop());context?.close();document.querySelector('#status').textContent='Microphone error: '+e.name}
+}
+document.querySelector('#normal').onclick=()=>start(false);document.querySelector('#raw').onclick=()=>start(true);document.querySelector('#stop').onclick=()=>{document.querySelector('#stop').disabled=true;recorder.stop()};
+</script></html>

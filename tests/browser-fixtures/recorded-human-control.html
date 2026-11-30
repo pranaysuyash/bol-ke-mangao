@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Recorded speech control</title>
+<h1>Recorded human speech control</h1>
+<p>This test records a public audio sample inside the browser and sends it to the configured transcription service. It does not use the microphone or change a draft.</p>
+<audio id="sample" controls src="/mic-human-control.wav"></audio>
+<button id="run">Record and transcribe sample</button>
+<p id="status" role="status">Ready</p><pre id="result"></pre>
+<script>
+document.querySelector('#run').onclick=async()=>{
+  const audio=document.querySelector('#sample'), status=document.querySelector('#status'), result=document.querySelector('#result'), button=document.querySelector('#run');
+  button.disabled=true; result.textContent='';
+  let stream, recorder, timer, cancelled=false;
+  try {
+    audio.currentTime=0; stream=audio.captureStream(); recorder=new MediaRecorder(stream); const chunks=[];
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    recorder.onstop=async()=>{clearTimeout(timer);if(cancelled)return;status.textContent='Transcribing';try{const response=await fetch('/api/transcribe',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:new Blob(chunks,{type:recorder.mimeType})}); result.textContent=JSON.stringify(await response.json(),null,2)}catch(e){result.textContent=String(e)}status.textContent='Finished';button.disabled=false;stream.getTracks().forEach(t=>t.stop())};
+    audio.onended=()=>{if(recorder.state==='recording')recorder.stop()};
+    recorder.start();timer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop()},29000);status.textContent='Recording sample';await audio.play();
+  } catch(e) {cancelled=true;clearTimeout(timer);if(recorder?.state==='recording')recorder.stop();stream?.getTracks().forEach(t=>t.stop());status.textContent='Control failed: '+e.name;button.disabled=false}
+};
+</script></html>
