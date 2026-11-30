@@ -155,11 +155,11 @@ async function refreshSpeechProvider() {
   let ready = false;
   try {
     const response = await fetch('/api/speech-config', {signal:AbortSignal.timeout(4000)});
-    const {provider} = await response.json();
+    const {provider, cloud_fallback} = await response.json();
     ready = response.ok && (provider === 'openai' || provider === 'local');
     if (!ready) throw new Error('Speech service unavailable');
     $("mic").disabled = false;
-    $("speech-provider").textContent = provider === 'openai' ? 'Voice recordings are sent to OpenAI for transcription.' : 'Local recognition is experimental and may mishear. Check the transcript or use Wispr Flow below.';
+    $("speech-provider").textContent = provider === 'openai' ? 'Voice recordings are sent to OpenAI for transcription.' : cloud_fallback ? 'Local recognition runs first. If it returns no words, the recording may be sent to OpenAI. Review the transcript before applying it.' : 'Local recognition is experimental and may mishear. Check the transcript or use Wispr Flow below.';
     $("retry-speech").hidden = true;
     speechRetries = 0;
   } catch {

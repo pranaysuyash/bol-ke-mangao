@@ -7,9 +7,17 @@ RUN mkdir -p /opt/ggml && curl -fsSL https://codeload.github.com/ggml-org/ggml/t
 RUN cmake -S /opt/tiny-voca/cpp -B /opt/build -DFETCHCONTENT_SOURCE_DIR_GGML=/opt/ggml -DGGML_METAL=OFF -DGGML_OPENMP=OFF -DGGML_BLAS=OFF -DCMAKE_BUILD_TYPE=Release && cmake --build /opt/build --target tts_hi -j 2
 
 FROM python:3.11-slim
-RUN pip install --no-cache-dir 'faster-whisper==1.2.1' 'huggingface-hub==0.36.0'
-ENV HF_HUB_DISABLE_XET=1
-RUN python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-base', revision='ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66', local_dir='/opt/whisper', allow_patterns=['model.bin','config.json','tokenizer.json','vocabulary.txt'])"
+RUN pip install --no-cache-dir 'av==16.1.0' 'numpy==2.4.1'
+ARG TARGETARCH
+RUN case "$TARGETARCH" in \
+      arm64) platform=linux-arm64; engine_sha=088137b428c1be5cacb022a78a56f82815e5d60767002874afcc2ca7cf446074 ;; \
+      amd64) platform=linux-x86_64; engine_sha=d3fabf298fed9da8db319c90fbce62c898930699d87c0468b20262860b337098 ;; \
+      *) exit 1 ;; \
+    esac && mkdir /opt/shruti && \
+    python -c "from urllib.request import urlretrieve; urlretrieve('https://huggingface.co/Cactus-Compute/cactus/resolve/4e822c9036be2eb0e47ef556df32a818bb1572ef/releases/4.1.0/$platform/cactus', '/opt/shruti/cactus'); urlretrieve('https://huggingface.co/udgamlabs/Shruti/resolve/e5d9f8a8c8fa34c11e64fd0b7f6c6f7f96634efe/shruti.cact', '/opt/shruti/shruti.cact')" && \
+    echo "$engine_sha  /opt/shruti/cactus" | sha256sum -c - && \
+    echo "b189e954aaed4a9fd41acbad3ac05e486381e96325b22a4c695b9ea5153d7065  /opt/shruti/shruti.cact" | sha256sum -c - && \
+    chmod 755 /opt/shruti/cactus
 COPY --from=tts-build /opt/build/tts_hi /opt/tiny-voca/tts_hi
 COPY --from=tts-build /opt/tiny-voca/tts_hi_q8_0.gguf /opt/tiny-voca/tts_hi_q8_0.gguf
 COPY --from=tts-build /opt/tiny-voca/hindi_text /opt/tiny-voca/hindi_text
@@ -18,6 +26,7 @@ COPY --from=tts-build /opt/tiny-voca/NOTICE /opt/tiny-voca/NOTICE
 WORKDIR /app
 COPY asr/service.py ./service.py
 COPY asr/transcription.py ./transcription.py
+RUN mkdir -p /var/lib/bol-ke-mangao && chown nobody /var/lib/bol-ke-mangao
 USER nobody
 EXPOSE 8001
 CMD ["python", "-u", "service.py"]

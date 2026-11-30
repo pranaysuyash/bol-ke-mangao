@@ -8,8 +8,17 @@ services:
   asr:
     environment:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_FALLBACK_ENABLED: ${OPENAI_FALLBACK_ENABLED:-0}
+      OPENAI_FALLBACK_MAX_CALLS: ${OPENAI_FALLBACK_MAX_CALLS:-0}
+      OPENAI_FALLBACK_BUDGET_MICROUSD: ${OPENAI_FALLBACK_BUDGET_MICROUSD:-0}
+      OPENAI_FALLBACK_RESERVE_MICROUSD: ${OPENAI_FALLBACK_RESERVE_MICROUSD:-0}
+    volumes:
+      - speech-budget:/var/lib/bol-ke-mangao
     build:
       context: .
       dockerfile: asr/Dockerfile
     expose:
       - "8001"
+
+volumes:
+  speech-budget:

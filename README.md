@@ -14,7 +14,7 @@ Install Docker and Docker Compose, then run:
 docker compose up --build
 ```
 
-Open http://localhost:3000. The main screen starts without a `.env` file or API key. The first build downloads the pinned speech models and other dependencies, and may take time and disk space. `.env.example` lists optional configuration. If `OPENAI_API_KEY` is supplied to Compose, recorded speech is sent to OpenAI for transcription and may incur charges. Without it, the app uses an experimental local recognizer: review its transcript and press **Use transcript** before it changes the draft.
+Open http://localhost:3000. The main screen starts without a `.env` file or API key. The first build downloads the pinned speech models and other dependencies, and may take time and disk space. `.env.example` lists optional configuration. Local recognition runs first, even if a key is present. Review the transcript before applying it. Operators can explicitly enable OpenAI fallback for empty local results using the key and positive limits in `.env.example`. The service reserves one call and an estimated cost in a persistent SQLite ledger before sending audio. It stops when either limit is reached. Actual billing is determined by OpenAI.
 
 ## What the prototype does
 

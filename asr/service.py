@@ -13,29 +13,59 @@ import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import av
 import numpy as np
-from faster_whisper import WhisperModel
-from transcription import transcribe_with_fallback
+from transcription import reserve_cloud_call, transcribe_with_fallback
 sys.path.insert(0, "/opt/tiny-voca")
 from hindi_text import normalize_hi
 
 MAX_BYTES = 8 * 1024 * 1024
 BODY_TIMEOUT_SECONDS = max(1, min(30, float(os.environ.get('BODY_TIMEOUT_SECONDS', '10'))))
-model = WhisperModel('/opt/whisper', device='cpu', compute_type='int8', local_files_only=True, cpu_threads=4)
 busy = threading.BoundedSemaphore(1)
 tts_busy = threading.BoundedSemaphore(1)
 api_key = os.environ.get('OPENAI_API_KEY', '').strip()
-provider = 'openai' if api_key else 'local'
+def positive_setting(name):
+    value = os.environ.get(name, '')
+    return int(value) if value.isascii() and value.isdecimal() and len(value) <= 12 else 0
+
+
+max_calls = positive_setting('OPENAI_FALLBACK_MAX_CALLS')
+budget = positive_setting('OPENAI_FALLBACK_BUDGET_MICROUSD')
+cost = positive_setting('OPENAI_FALLBACK_RESERVE_MICROUSD')
+cloud_enabled = bool(api_key and os.environ.get('OPENAI_FALLBACK_ENABLED') == '1'
+                     and max_calls > 0 and 0 < cost <= budget)
 
 class BodyTimeout(Exception):
     pass
 
-def openai_transcribe(samples):
-    audio = io.BytesIO()
-    with wave.open(audio, 'wb') as out:
+def write_wav(target, samples):
+    with wave.open(target, 'wb') as out:
         out.setnchannels(1)
         out.setsampwidth(2)
         out.setframerate(16000)
         out.writeframes(samples.astype('<i2').tobytes())
+
+
+def shruti_transcribe(samples):
+    with tempfile.TemporaryDirectory(prefix='bol-shruti-') as directory:
+        audio_path = os.path.join(directory, 'recording.wav')
+        write_wav(audio_path, samples)
+        result = subprocess.run(
+            ['/opt/shruti/cactus', '--model', '/opt/shruti/shruti.cact',
+             '--audio', audio_path, '--threads', '4'],
+            capture_output=True, timeout=10, check=True,
+        )
+        try:
+            payload = json.loads(result.stdout)
+        except (ValueError, UnicodeError) as exc:
+            raise RuntimeError('Invalid Shruti output') from exc
+        text = payload.get('text') if isinstance(payload, dict) else None
+        if not isinstance(text, str) or len(text) > 4000:
+            raise RuntimeError('Invalid Shruti transcript')
+        return text
+
+
+def openai_transcribe(samples):
+    audio = io.BytesIO()
+    write_wav(audio, samples)
     boundary = 'bol-' + uuid.uuid4().hex
     def field(name, value):
         return f'--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n'.encode()
@@ -87,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == '/status':
-            return self.respond(200, {'provider': provider})
+            return self.respond(200, {'provider': 'local', 'cloud_fallback': cloud_enabled})
         return self.respond(404, {'error': 'Not found'})
 
     def do_POST(self):
@@ -122,14 +152,12 @@ class Handler(BaseHTTPRequestHandler):
             audio = samples.astype(np.float32) / 32768.0
             if np.sqrt(np.mean(audio * audio)) < 80 / 32768:
                 return self.respond(422, {'error': 'No clear sound detected. Please try again.'})
-            def local_transcribe():
-                segments, _ = model.transcribe(audio, language='hi', beam_size=3, condition_on_previous_text=False)
-                return ' '.join(segment.text.strip() for segment in segments).strip()
-            if provider == 'openai':
-                result = transcribe_with_fallback(lambda: openai_transcribe(samples), local_transcribe)
-            else:
-                text = local_transcribe()
-                result = {'text': text, 'provider': provider} if text else None
+            result = transcribe_with_fallback(
+                lambda: shruti_transcribe(samples),
+                (lambda: openai_transcribe(samples)) if cloud_enabled else None,
+                lambda: reserve_cloud_call('/var/lib/bol-ke-mangao/budget.sqlite3',
+                                           max_calls, budget, cost),
+            )
             if not result:
                 return self.respond(422, {'error': 'No clear speech detected. Please try again.'})
             return self.respond(200, result)
@@ -175,5 +203,5 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             tts_busy.release()
 
-print('Loading local transcription model complete; listening on 8001', flush=True)
+print('Speech service listening on 8001', flush=True)
 ThreadingHTTPServer(('0.0.0.0', 8001), Handler).serve_forever()

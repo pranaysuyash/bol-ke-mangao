@@ -80,7 +80,7 @@ http
                 if (!response.ok) throw new Error("Speech service is not ready");
                 const payload = await response.json();
                 if (!['openai', 'local'].includes(payload.provider)) throw new Error("Unknown speech provider");
-                return json(res, 200, {provider: payload.provider});
+                return json(res, 200, {provider: payload.provider, ...(payload.cloud_fallback === true && {cloud_fallback: true})});
             } catch { return json(res, 503, {provider: "unavailable"}); }
         }
 		if (pathname === "/api/transcribe" && req.method === "POST") {

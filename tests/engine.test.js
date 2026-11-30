@@ -200,6 +200,9 @@ test("dictation spellings for pack sizes and ambiguous follow-ups stay safe", ()
 	let c = run(b.state, "haan");
 	assert.deepEqual(c.state.rows, b.state.rows);
 	assert.ok(c.state.pending);
+	const answer = run(c.state, "सौ gram वाला");
+	assert.equal(answer.state.pending, null);
+	assert.deepEqual(answer.state.rows.map(({pack, quantity}) => [pack, quantity]), [[100, 3], [500, 2]]);
 });
 test("an incomplete joining phrase cannot partially change a draft", () => {
 	const a = run(initialState(), "chai 100 gram wale 4 packet aur");
@@ -280,4 +283,14 @@ test("a mixed unsized request exposes each quantity without changing the draft",
 	const supported = run(base, "2 packet chai aur 3 packet chini");
 	assert.deepEqual(supported.requestedItems.map(item => item.quantity), [2, 3]);
 	assert.equal(supported.state, base);
+});
+
+test('local synthetic speech variants resolve only the selected chai pack', () => {
+  const order = run(initialState(), 'Chai ke 100 gram wali, 4 paket, 500 gram wali 2 paket likho.').state;
+  const pending = run(ready(order), 'chai tín kar do').state;
+  assert.equal(pending.pending?.kind, 'choose-pack');
+  assert.deepEqual(pending.rows, order.rows);
+  const resolved = run(pending, '100 gm vali').state;
+  assert.equal(resolved.pending, null);
+  assert.deepEqual(resolved.rows.map(({pack, quantity}) => [pack, quantity]), [[100, 3], [500, 2]]);
 });

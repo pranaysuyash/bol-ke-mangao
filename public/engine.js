@@ -64,6 +64,7 @@ const hindi = {
 	वाले: "wale",
 	बाले: "wale",
 	वाली: "wali",
+	वाला: "wala",
 	कर: "kar",
 	लिखो: "likho",
 	लिख: "likh",
@@ -87,6 +88,8 @@ function normalize(input) {
 		.replace(/[०-९]/g, (c) => String("०१२३४५६७८९".indexOf(c)));
 	for (const [a, b] of Object.entries(hindi)) s = s.replaceAll(a, ` ${b} `);
 	return s
+		.replace(/\btín\b/g, "tin")
+		.replace(/\bvali\b/g, "wali")
 		.replace(/saugram/g, "sau gram")
 		.replace(/sogram/g, "so gram")
 		.replace(/\bchaay\b/g, "chai")

@@ -13,6 +13,7 @@ export function needsTranscriptReview(result, limitReached) {
 
 export function transcriptReviewMessage(result, limitReached) {
 	const prefix = limitReached ? 'Recording reached its limit. ' : '';
+	if (result?.fallback_reason === 'local_empty') return `${prefix}Local recognition returned no words. Review the OpenAI transcript and draft type, then press Use transcript.`;
 	if (result?.fallback_reason === 'primary_empty') return `${prefix}OpenAI returned no words. Local recovery may be inaccurate; review the transcript and draft type, then press Use transcript.`;
 	if (result?.provider === 'local') return `${prefix}Local recognition may be inaccurate; review the transcript and draft type, then press Use transcript.`;
 	return `${prefix}Review the transcript and draft type, then press Use transcript.`;

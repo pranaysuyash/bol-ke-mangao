@@ -1,21 +1,34 @@
+import tempfile
 import unittest
-from asr.transcription import transcribe_with_fallback
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from unittest.mock import Mock
+from asr.transcription import reserve_cloud_call, transcribe_with_fallback
 
 
 class TranscriptionFallbackTest(unittest.TestCase):
-    def test_empty_provider_result_uses_local_and_requires_review(self):
-        result = transcribe_with_fallback(lambda: '', lambda: 'ग्राहक का नाम अनीता')
-        self.assertEqual(result, {'text': 'ग्राहक का नाम अनीता', 'provider': 'local', 'requires_confirmation': True, 'fallback_reason': 'primary_empty'})
+    def test_local_result_keeps_audio_local(self):
+        cloud = Mock()
+        reserve = Mock()
+        result = transcribe_with_fallback(lambda: 'chai', cloud, reserve)
+        self.assertEqual(result, {'text': 'chai', 'provider': 'local', 'requires_confirmation': True})
+        cloud.assert_not_called()
+        reserve.assert_not_called()
 
-    def test_successful_provider_does_not_call_local(self):
-        def fail():
-            raise AssertionError('unnecessary fallback')
-        self.assertEqual(transcribe_with_fallback(lambda: 'hello', fail),
-                         {'text': 'hello', 'provider': 'openai', 'requires_confirmation': False})
+    def test_cloud_requires_budget_and_review(self):
+        cloud = Mock(return_value='chai')
+        self.assertIsNone(transcribe_with_fallback(lambda: '', cloud, lambda: False))
+        cloud.assert_not_called()
+        result = transcribe_with_fallback(lambda: '', cloud, lambda: True)
+        self.assertEqual(result, {'text': 'chai', 'provider': 'openai',
+                                 'requires_confirmation': True, 'fallback_reason': 'local_empty'})
 
-    def test_empty_fallback_is_not_an_order(self):
-        self.assertIsNone(transcribe_with_fallback(lambda: '', lambda: ''))
-
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_each_limit_survives_reopening_and_concurrency(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for name, calls, budget in [('calls', 2, 100), ('cost', 10, 25)]:
+                path = Path(directory) / name
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    results = list(pool.map(lambda _: reserve_cloud_call(path, calls, budget, 10), range(8)))
+                self.assertEqual(sum(results), 2)
+                self.assertFalse(reserve_cloud_call(path, calls, budget, 10))
+            self.assertFalse(reserve_cloud_call(Path(directory) / 'missing' / 'ledger', 2, 100, 10))
