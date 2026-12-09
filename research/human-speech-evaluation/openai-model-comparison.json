@@ -1,0 +1,33 @@
+{
+  "note": "Public dataset audio only; isolated direct controls. No billing receipt available. Not a microphone or kirana-order benchmark.",
+  "results": [
+    {
+      "model": "gpt-4o-mini-transcribe",
+      "row": 26,
+      "status": 200,
+      "seconds": 1.74,
+      "text": "हाँ हाँ बिल्कुल हमें फलों की दुकान है तो"
+    },
+    {
+      "model": "gpt-4o-mini-transcribe",
+      "row": 38,
+      "status": 200,
+      "seconds": 1.81,
+      "text": "जी मेरे पास कह रहे हैं कि जैसे आपको फूल लेना है तो एक दुकान है मेरे पास वो ज्यादा मुफ्त सस्ता रहता है मतलब कि आठ से नौ हज़ार तक मिल जाएगा आपको फूल जो लेना है वहाँ लीजिए मगर"
+    },
+    {
+      "model": "gpt-4o-transcribe",
+      "row": 26,
+      "status": 200,
+      "seconds": 1.67,
+      "text": "हाँ हाँ बिल्कुल,"
+    },
+    {
+      "model": "gpt-4o-transcribe",
+      "row": 38,
+      "status": 200,
+      "seconds": 1.9,
+      "text": "मेरे पास एक दुकान है मेरे पास, वो ज्यादा सस्ता रहता है।"
+    }
+  ]
+}

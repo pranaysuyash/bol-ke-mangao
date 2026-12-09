@@ -18,24 +18,15 @@ OPERATING_DOCTRINE.md
 __pycache__/
 *.pyc
 
+# Local-only release archives and demo recordings. The Git history holds the
+# source snapshots and YouTube holds the demonstration, so these do not belong
+# in the repository.
+/submission/*.zip
+/submission/*.mp4
+
+# All research audio stays local until its rights review is done.
+/research/**/*.wav
+
 # Public research audio and third-party voice samples require separate rights review.
 /research/human-speech-evaluation/*.wav
 /research/tts-auditions/piper-*.wav
-
-# Local credentials, runtime output, and private machine state
-.venv/
-venv/
-.envrc
-*.pem
-*.key
-*.p12
-*.pfx
-*.log
-coverage/
-.cache/
-
-# Workspace-only review notes, recordings, and submission packages
-/docs/
-/research/
-/submission/
-/.runtime/

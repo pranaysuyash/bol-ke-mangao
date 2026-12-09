@@ -1,0 +1,213 @@
+ Image scaler-wispr-hackathon-asr Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 564B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.80kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 97B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.42kB done
+#5 DONE 0.0s
+
+#6 [tts-build 1/6] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#6 CACHED
+
+#7 [stage-1  2/10] RUN pip install --no-cache-dir 'faster-whisper==1.2.1' 'huggingface-hub==0.36.0'
+#7 CACHED
+
+#8 [stage-1  3/10] RUN python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-base', revision='ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66', local_dir='/opt/whisper', allow_patterns=['model.bin','config.json','tokenizer.json','vocabulary.txt'])"
+#8 CACHED
+
+#9 [tts-build 2/6] RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ make curl ca-certificates && rm -rf /var/lib/apt/lists/*
+#9 0.180 Hit:1 http://deb.debian.org/debian trixie InRelease
+#9 0.180 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#9 0.311 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#9 0.353 Get:4 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+#9 1.737 Get:5 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+#9 1.744 Get:6 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [312 kB]
+#9 2.400 Fetched 10.0 MB in 2s (4406 kB/s)
+#9 2.400 Reading package lists...
+#9 2.751 Reading package lists...
+#9 3.107 Building dependency tree...
+#9 3.218 Reading state information...
+#9 3.369 ca-certificates is already the newest version (20250419+deb13u1).
+#9 3.369 The following additional packages will be installed:
+#9 3.369   binutils binutils-aarch64-linux-gnu binutils-common cmake-data cpp cpp-14
+#9 3.369   cpp-14-aarch64-linux-gnu cpp-aarch64-linux-gnu g++-14
+#9 3.369   g++-14-aarch64-linux-gnu g++-aarch64-linux-gnu gcc gcc-14
+#9 3.369   gcc-14-aarch64-linux-gnu gcc-aarch64-linux-gnu libarchive13t64 libasan8
+#9 3.369   libatomic1 libbinutils libbrotli1 libc-dev-bin libc6-dev libcc1-0
+#9 3.369   libcom-err2 libcrypt-dev libctf-nobfd0 libctf0 libcurl4t64 libexpat1
+#9 3.369   libgcc-14-dev libgnutls30t64 libgomp1 libgprofng0 libgssapi-krb5-2
+#9 3.369   libhwasan0 libidn2-0 libisl23 libitm1 libjansson4 libjsoncpp26 libk5crypto3
+#9 3.369   libkeyutils1 libkrb5-3 libkrb5support0 libldap2 liblsan0 libmpc3 libmpfr6
+#9 3.369   libnghttp2-14 libnghttp3-9 libp11-kit0 libproc2-0 libpsl5t64 librhash1
+#9 3.369   librtmp1 libsasl2-2 libsasl2-modules-db libsframe1 libssh2-1t64
+#9 3.369   libstdc++-14-dev libtasn1-6 libtsan2 libubsan1 libunistring5 libuv1t64
+#9 3.369   libxml2 linux-libc-dev procps rpcsvc-proto
+#9 3.370 Suggested packages:
+#9 3.370   binutils-doc gprofng-gui binutils-gold cmake-doc cmake-format
+#9 3.370   elpa-cmake-mode ninja-build cpp-doc gcc-14-locales cpp-14-doc gcc-14-doc
+#9 3.370   gcc-multilib manpages-dev autoconf automake libtool flex bison gdb gcc-doc
+#9 3.370   gdb-aarch64-linux-gnu lrzip libc-devtools glibc-doc gnutls-bin krb5-doc
+#9 3.370   krb5-user libstdc++-14-doc make-doc
+#9 3.370 Recommended packages:
+#9 3.370   bash-completion manpages manpages-dev krb5-locales libldap-common
+#9 3.370   publicsuffix libsasl2-modules psmisc linux-sysctl-defaults
+#9 3.623 The following NEW packages will be installed:
+#9 3.623   binutils binutils-aarch64-linux-gnu binutils-common cmake cmake-data cpp
+#9 3.623   cpp-14 cpp-14-aarch64-linux-gnu cpp-aarch64-linux-gnu curl g++ g++-14
+#9 3.623   g++-14-aarch64-linux-gnu g++-aarch64-linux-gnu gcc gcc-14
+#9 3.624   gcc-14-aarch64-linux-gnu gcc-aarch64-linux-gnu libarchive13t64 libasan8
+#9 3.624   libatomic1 libbinutils libbrotli1 libc-dev-bin libc6-dev libcc1-0
+#9 3.624   libcom-err2 libcrypt-dev libctf-nobfd0 libctf0 libcurl4t64 libexpat1
+#9 3.624   libgcc-14-dev libgnutls30t64 libgomp1 libgprofng0 libgssapi-krb5-2
+#9 3.624   libhwasan0 libidn2-0 libisl23 libitm1 libjansson4 libjsoncpp26 libk5crypto3
+#9 3.624   libkeyutils1 libkrb5-3 libkrb5support0 libldap2 liblsan0 libmpc3 libmpfr6
+#9 3.624   libnghttp2-14 libnghttp3-9 libp11-kit0 libproc2-0 libpsl5t64 librhash1
+#9 3.624   librtmp1 libsasl2-2 libsasl2-modules-db libsframe1 libssh2-1t64
+#9 3.624   libstdc++-14-dev libtasn1-6 libtsan2 libubsan1 libunistring5 libuv1t64
+#9 3.624   libxml2 linux-libc-dev make procps rpcsvc-proto
+#9 3.662 0 upgraded, 73 newly installed, 0 to remove and 3 not upgraded.
+#9 3.662 Need to get 82.1 MB of archives.
+#9 3.662 After this operation, 335 MB of additional disk space will be used.
+#9 3.662 Get:1 http://deb.debian.org/debian trixie/main arm64 libexpat1 arm64 2.9.0-1~deb13u1 [114 kB]
+#9 3.725 Get:2 http://deb.debian.org/debian trixie/main arm64 libproc2-0 arm64 2:4.0.4-9 [62.8 kB]
+#9 3.773 Get:3 http://deb.debian.org/debian trixie/main arm64 procps arm64 2:4.0.4-9 [871 kB]
+#9 3.958 Err:3 http://deb.debian.org/debian trixie/main arm64 procps arm64 2:4.0.4-9
+#9 3.958   Hash Sum mismatch
+#9 3.958   Hashes of expected file:
+#9 3.958    - SHA256:9afd4ad2e8da92322715114fb9555c63ce92f6c72bf72867e76ab2d6a7a3b541
+#9 3.958    - MD5Sum:3e4fc385787b0a551600ee298aaa2d83 [weak]
+#9 3.958    - Filesize:871348 [weak]
+#9 3.958   Hashes of received file:
+#9 3.958    - SHA256:d37923afc19f8a29beb52c05dd68073f8a9c111a0045b71752df98a6daf9a8bd
+#9 3.958    - MD5Sum:3f274fff21bcac133bd0c62765ae32a6 [weak]
+#9 3.958    - Filesize:871348 [weak]
+#9 3.958   Last modification reported: Wed, 30 Jul 2025 12:31:43 +0000
+#9 3.977 Get:4 http://deb.debian.org/debian trixie/main arm64 libsframe1 arm64 2.44-3 [77.8 kB]
+#9 4.033 Get:5 http://deb.debian.org/debian trixie/main arm64 binutils-common arm64 2.44-3 [2509 kB]
+#9 4.336 Get:6 http://deb.debian.org/debian trixie/main arm64 libbinutils arm64 2.44-3 [660 kB]
+#9 4.466 Get:7 http://deb.debian.org/debian trixie/main arm64 libgprofng0 arm64 2.44-3 [668 kB]
+#9 4.652 Get:8 http://deb.debian.org/debian trixie/main arm64 libctf-nobfd0 arm64 2.44-3 [152 kB]
+#9 4.708 Get:9 http://deb.debian.org/debian trixie/main arm64 libctf0 arm64 2.44-3 [84.2 kB]
+#9 4.851 Get:10 http://deb.debian.org/debian trixie/main arm64 libjansson4 arm64 2.14-2+b3 [39.2 kB]
+#9 4.929 Get:11 http://deb.debian.org/debian trixie/main arm64 binutils-aarch64-linux-gnu arm64 2.44-3 [820 kB]
+#9 5.119 Get:12 http://deb.debian.org/debian trixie/main arm64 binutils arm64 2.44-3 [262 kB]
+#9 5.215 Get:13 http://deb.debian.org/debian trixie/main arm64 cmake-data all 3.31.6-2 [2268 kB]
+#9 5.467 Get:14 http://deb.debian.org/debian trixie/main arm64 libxml2 arm64 2.12.7+dfsg+really2.9.14-2.1+deb13u3 [631 kB]
+#9 5.636 Get:15 http://deb.debian.org/debian trixie/main arm64 libarchive13t64 arm64 3.7.4-4+deb13u1 [324 kB]
+#9 5.713 Get:16 http://deb.debian.org/debian trixie/main arm64 libbrotli1 arm64 1.1.0-2+deb13u1 [294 kB]
+#9 5.815 Get:17 http://deb.debian.org/debian-security trixie-security/main arm64 libkrb5support0 arm64 1.21.3-5+deb13u2 [33.2 kB]
+#9 6.045 Get:18 http://deb.debian.org/debian trixie/main arm64 libcom-err2 arm64 1.47.2-3+b12 [24.9 kB]
+#9 6.220 Get:19 http://deb.debian.org/debian-security trixie-security/main arm64 libk5crypto3 arm64 1.21.3-5+deb13u2 [82.2 kB]
+#9 6.363 Get:20 http://deb.debian.org/debian trixie/main arm64 libkeyutils1 arm64 1.6.3-6 [9716 B]
+#9 6.420 Get:21 http://deb.debian.org/debian-security trixie-security/main arm64 libkrb5-3 arm64 1.21.3-5+deb13u2 [309 kB]
+#9 6.550 Get:22 http://deb.debian.org/debian-security trixie-security/main arm64 libgssapi-krb5-2 arm64 1.21.3-5+deb13u2 [128 kB]
+#9 6.684 Get:23 http://deb.debian.org/debian trixie/main arm64 libunistring5 arm64 1.3-2 [453 kB]
+#9 6.907 Get:24 http://deb.debian.org/debian trixie/main arm64 libidn2-0 arm64 2.3.8-2 [107 kB]
+#9 7.024 Get:25 http://deb.debian.org/debian trixie/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg1-9 [20.1 kB]
+#9 7.074 Get:26 http://deb.debian.org/debian trixie/main arm64 libsasl2-2 arm64 2.1.28+dfsg1-9 [55.6 kB]
+#9 7.158 Get:27 http://deb.debian.org/debian trixie/main arm64 libldap2 arm64 2.6.10+dfsg-1 [179 kB]
+#9 7.252 Get:28 http://deb.debian.org/debian trixie/main arm64 libnghttp2-14 arm64 1.64.0-1.1+deb13u2 [71.6 kB]
+#9 7.508 Get:29 http://deb.debian.org/debian trixie/main arm64 libnghttp3-9 arm64 1.8.0-1 [63.2 kB]
+#9 7.562 Get:30 http://deb.debian.org/debian trixie/main arm64 libpsl5t64 arm64 0.21.2-1.1+b1 [57.1 kB]
+#9 7.735 Get:31 http://deb.debian.org/debian trixie/main arm64 libp11-kit0 arm64 0.25.5-3 [409 kB]
+#9 7.828 Get:32 http://deb.debian.org/debian trixie/main arm64 libtasn1-6 arm64 4.20.0-2+deb13u1 [47.3 kB]
+#9 7.920 Get:33 http://deb.debian.org/debian trixie/main arm64 libgnutls30t64 arm64 3.8.9-3+deb13u4 [1379 kB]
+#9 8.185 Get:34 http://deb.debian.org/debian trixie/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2+b5 [56.8 kB]
+#9 8.289 Get:35 http://deb.debian.org/debian trixie/main arm64 libssh2-1t64 arm64 1.11.1-1+deb13u2 [236 kB]
+#9 8.368 Get:36 http://deb.debian.org/debian trixie/main arm64 libcurl4t64 arm64 8.14.1-2+deb13u7 [361 kB]
+#9 8.475 Get:37 http://deb.debian.org/debian trixie/main arm64 libjsoncpp26 arm64 1.9.6-3 [72.9 kB]
+#9 8.517 Get:38 http://deb.debian.org/debian trixie/main arm64 librhash1 arm64 1.4.5-1 [129 kB]
+#9 8.666 Get:39 http://deb.debian.org/debian trixie/main arm64 libuv1t64 arm64 1.50.0-2 [148 kB]
+#9 8.743 Get:40 http://deb.debian.org/debian trixie/main arm64 cmake arm64 3.31.6-2 [9906 kB]
+#9 9.315 Get:41 http://deb.debian.org/debian trixie/main arm64 libisl23 arm64 0.27-1 [601 kB]
+#9 9.414 Get:42 http://deb.debian.org/debian trixie/main arm64 libmpfr6 arm64 4.2.2-1 [685 kB]
+#9 9.692 Get:43 http://deb.debian.org/debian trixie/main arm64 libmpc3 arm64 1.3.1-1+b3 [50.5 kB]
+#9 9.742 Get:44 http://deb.debian.org/debian trixie/main arm64 cpp-14-aarch64-linux-gnu arm64 14.2.0-19 [9169 kB]
+#9 10.29 Get:45 http://deb.debian.org/debian trixie/main arm64 cpp-14 arm64 14.2.0-19 [1276 B]
+#9 10.30 Get:46 http://deb.debian.org/debian trixie/main arm64 cpp-aarch64-linux-gnu arm64 4:14.2.0-1 [4832 B]
+#9 10.31 Get:47 http://deb.debian.org/debian trixie/main arm64 cpp arm64 4:14.2.0-1 [1568 B]
+#9 10.32 Get:48 http://deb.debian.org/debian trixie/main arm64 curl arm64 8.14.1-2+deb13u7 [263 kB]
+#9 10.45 Get:49 http://deb.debian.org/debian trixie/main arm64 libcc1-0 arm64 14.2.0-19 [42.2 kB]
+#9 10.51 Get:50 http://deb.debian.org/debian trixie/main arm64 libgomp1 arm64 14.2.0-19 [124 kB]
+#9 10.60 Get:51 http://deb.debian.org/debian trixie/main arm64 libitm1 arm64 14.2.0-19 [24.2 kB]
+#9 10.68 Get:52 http://deb.debian.org/debian trixie/main arm64 libatomic1 arm64 14.2.0-19 [10.1 kB]
+#9 10.79 Get:53 http://deb.debian.org/debian trixie/main arm64 libasan8 arm64 14.2.0-19 [2578 kB]
+#9 11.19 Get:54 http://deb.debian.org/debian trixie/main arm64 liblsan0 arm64 14.2.0-19 [1161 kB]
+#9 11.39 Get:55 http://deb.debian.org/debian trixie/main arm64 libtsan2 arm64 14.2.0-19 [2383 kB]
+#9 11.64 Get:56 http://deb.debian.org/debian trixie/main arm64 libubsan1 arm64 14.2.0-19 [1039 kB]
+#9 11.93 Get:57 http://deb.debian.org/debian trixie/main arm64 libhwasan0 arm64 14.2.0-19 [1442 kB]
+#9 12.09 Get:58 http://deb.debian.org/debian trixie/main arm64 libgcc-14-dev arm64 14.2.0-19 [2359 kB]
+#9 12.40 Get:59 http://deb.debian.org/debian trixie/main arm64 gcc-14-aarch64-linux-gnu arm64 14.2.0-19 [17.7 MB]
+#9 14.07 Get:60 http://deb.debian.org/debian trixie/main arm64 gcc-14 arm64 14.2.0-19 [529 kB]
+#9 14.23 Get:61 http://deb.debian.org/debian trixie/main arm64 gcc-aarch64-linux-gnu arm64 4:14.2.0-1 [1440 B]
+#9 14.24 Get:62 http://deb.debian.org/debian trixie/main arm64 gcc arm64 4:14.2.0-1 [5136 B]
+#9 14.25 Get:63 http://deb.debian.org/debian trixie/main arm64 libc-dev-bin arm64 2.41-12+deb13u5 [59.7 kB]
+#9 14.34 Get:64 http://deb.debian.org/debian-security trixie-security/main arm64 linux-libc-dev all 6.12.118-1 [3102 kB]
+#9 14.67 Get:65 http://deb.debian.org/debian trixie/main arm64 libcrypt-dev arm64 1:4.4.38-1 [123 kB]
+#9 14.76 Get:66 http://deb.debian.org/debian trixie/main arm64 rpcsvc-proto arm64 1.4.3-1+b1 [60.5 kB]
+#9 14.82 Get:67 http://deb.debian.org/debian trixie/main arm64 libc6-dev arm64 2.41-12+deb13u5 [1627 kB]
+#9 15.16 Get:68 http://deb.debian.org/debian trixie/main arm64 libstdc++-14-dev arm64 14.2.0-19 [2295 kB]
+#9 15.66 Get:69 http://deb.debian.org/debian trixie/main arm64 g++-14-aarch64-linux-gnu arm64 14.2.0-19 [10.1 MB]
+#9 16.89 Get:70 http://deb.debian.org/debian trixie/main arm64 g++-14 arm64 14.2.0-19 [22.5 kB]
+#9 16.92 Get:71 http://deb.debian.org/debian trixie/main arm64 g++-aarch64-linux-gnu arm64 4:14.2.0-1 [1200 B]
+#9 16.92 Get:72 http://deb.debian.org/debian trixie/main arm64 g++ arm64 4:14.2.0-1 [1332 B]
+#9 16.93 Get:73 http://deb.debian.org/debian trixie/main arm64 make arm64 4.4.1-2 [452 kB]
+#9 17.00 E: Failed to fetch http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.4-9_arm64.deb  Hash Sum mismatch
+#9 17.00    Hashes of expected file:
+#9 17.00     - SHA256:9afd4ad2e8da92322715114fb9555c63ce92f6c72bf72867e76ab2d6a7a3b541
+#9 17.00     - MD5Sum:3e4fc385787b0a551600ee298aaa2d83 [weak]
+#9 17.00     - Filesize:871348 [weak]
+#9 17.00    Hashes of received file:
+#9 17.00     - SHA256:d37923afc19f8a29beb52c05dd68073f8a9c111a0045b71752df98a6daf9a8bd
+#9 17.00     - MD5Sum:3f274fff21bcac133bd0c62765ae32a6 [weak]
+#9 17.00     - Filesize:871348 [weak]
+#9 17.00    Last modification reported: Wed, 30 Jul 2025 12:31:43 +0000
+#9 17.00 E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+#9 17.00 Fetched 82.1 MB in 13s (6145 kB/s)
+#9 ERROR: process "/bin/sh -c apt-get update && apt-get install -y --no-install-recommends cmake g++ make curl ca-certificates && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+------
+ > [tts-build 2/6] RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ make curl ca-certificates && rm -rf /var/lib/apt/lists/*:
+17.00     - SHA256:9afd4ad2e8da92322715114fb9555c63ce92f6c72bf72867e76ab2d6a7a3b541
+17.00     - MD5Sum:3e4fc385787b0a551600ee298aaa2d83 [weak]
+17.00     - Filesize:871348 [weak]
+17.00    Hashes of received file:
+17.00     - SHA256:d37923afc19f8a29beb52c05dd68073f8a9c111a0045b71752df98a6daf9a8bd
+17.00     - MD5Sum:3f274fff21bcac133bd0c62765ae32a6 [weak]
+17.00     - Filesize:871348 [weak]
+17.00    Last modification reported: Wed, 30 Jul 2025 12:31:43 +0000
+17.00 E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+17.00 Fetched 82.1 MB in 13s (6145 kB/s)
+------
+Dockerfile:2
+
+--------------------
+
+   1 |     FROM python:3.11-slim AS tts-build
+
+   2 | >>> RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ make curl ca-certificates && rm -rf /var/lib/apt/lists/*
+
+   3 |     RUN pip install --no-cache-dir 'huggingface-hub==0.36.0'
+
+   4 |     ENV HF_HUB_DISABLE_XET=1
+
+--------------------
+
+failed to solve: process "/bin/sh -c apt-get update && apt-get install -y --no-install-recommends cmake g++ make curl ca-certificates && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/nrow1mjdhvocp8msn7tdze5q3
+

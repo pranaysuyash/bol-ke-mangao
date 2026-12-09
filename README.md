@@ -2,6 +2,27 @@
 
 A voice-first prototype for a kirana shopkeeper to capture and review a restocking draft, with separate customer drafts. Built for the Scaler × Wispr Flow hackathon.
 
+## Repository rules
+
+This folder is the only working copy of this project. It is a Git repository with the full history, and its remote `origin` is `https://github.com/pranaysuyash/bol-ke-mangao.git`.
+
+**Never build or publish from a temporary folder.** No `mktemp`, no `/tmp`, no `/var/folders`, no copied tree that is thrown away after the push.
+
+Why this rule exists: the first submission release was built in a macOS temp folder (`/var/folders/.../bol-ke-mangao-release-*`) that already had no Git history, and the repo was created from there with `gh repo create --source .`. The operating system later deleted that folder. The history on GitHub is all that is left of it, and the public repo does not match the work in this folder. Do not repeat this.
+
+To publish a change:
+
+1. Work in this folder only.
+2. Run `npm test`.
+3. Commit here: `git add -A` then `git commit -m "..."`.
+4. Push from here: `git push origin main`.
+
+If you need a new remote repository, create it after step 3 from this folder with `gh repo create <name> --source . --push`. Do not copy the tree somewhere else first.
+
+`git status` must be clean before you call a release done.
+
+The long, dated prototype log is in [`docs/WORKLOG.md`](docs/WORKLOG.md). Audit findings are in [`docs/AUDIT_AND_IMPLEMENTATION_PLAN.md`](docs/AUDIT_AND_IMPLEMENTATION_PLAN.md).
+
 ## Rights and use
 
 Copyright © 2026 Pranay Suyash. All rights reserved. This repository is public solely to enable hackathon submission and evaluation. It is not open-source software. Viewing and running the code for the Scaler × Wispr Flow hackathon evaluation is permitted. No other license or permission to copy, modify, redistribute, or use this project is granted, except as required by applicable law. Third-party components and models remain subject to their own licenses.

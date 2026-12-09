@@ -1,0 +1,4 @@
+Reveal after listening:
+A = Kokoro hf_alpha
+B = tiny-voca Hindi Q8
+C = Piper Hindi Pratham (research only; rights unresolved)

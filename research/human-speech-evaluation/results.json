@@ -1,0 +1,52 @@
+{
+  "dataset": "WhissleAI/Meta_STT_HI_Set1",
+  "revision": "669a2e06f050e933d747efa374acb5bcd754cc4a",
+  "split": "train",
+  "source": "https://huggingface.co/datasets/WhissleAI/Meta_STT_HI_Set1",
+  "license_as_listed": "CC BY 4.0",
+  "provider": "local faster-whisper-base, no key",
+  "results": [
+    {
+      "row": 26,
+      "duration_seconds": 3.396000000000001,
+      "sha256": "471980592e8412dc2df65a9862a6eaf7b747023dafca599f93b635988593ed0b",
+      "reference_with_dataset_tags": "हाँ हाँ हाँ बिल्कुल OTHER_INHALING वो हमें ENTITY_SERVICE फोन के दुकान END है तो INTENT_CONVERSATION AGE_18_30 GENDER_FEMALE DIALECT_UTTAR_PRADESH",
+      "transcription": {
+        "text": "आब लको। लुड में जऺाभा है।",
+        "provider": "local"
+      }
+    },
+    {
+      "row": 34,
+      "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
+      "sha256": "fb35993fe979f402b6128a6b3b4adf076c9907a1847f185e8d1990a00057a140",
+      "retry_status": 200,
+      "retry_summary": "The local recognizer produced a mostly incorrect multilingual transcript; the initial 422 remains recorded above."
+    },
+    {
+      "row": 38,
+      "duration_seconds": 13.461000000000013,
+      "sha256": "593e3187b97730b91544ad1d5aa7f0226c23cf7b2e2409d4762bf7c098cee353",
+      "reference_with_dataset_tags": "सुनिए पहेले मेरी बात कह रहे हैं OTHER_INHALING कि जैसे आपको ENTITY_DEVICE_NAME फ़ोन END लेना है तो एक बगल में दुकान है मेरे पास OTHER_INHALING वो जादा OTHER_STAMMERS बहुत सस्ता देता है मतलब कि OTHER_INHALING OTHER_UHH ENTITY_PRICE आठ से नौ हजार END तक OTHER_CLICK मिल जाएगा आपको ENTITY_DEVICE_NAME फ़ोन END OTHER_INHALING वो लेना है तो वो लीजिए मगर INTENT_CONVERSATION AGE_18_30 GENDER_FEMALE DIALECT_UTTAR_PRADESH",
+      "transcription": {
+        "text": "दूकिद्वेproofरने यही रहे तमनूहेंєuş腹 के ज�omet का दिज буд aleg बनुक hasta timeframeजका यही जठ़ही मिनेी यह मिकने हैं दो jegho 2020 वरपमनेजहीरा, य Mitsubzindur प�ी बन कन्यान सहीं हैूल BAR",
+        "provider": "local"
+      }
+    }
+  ],
+  "openai_direct_controls": [
+    {
+      "row": 26,
+      "provider": "openai",
+      "observation": "Recognized a Hindi sentence but reference phone shop was transcribed as flower shop.",
+      "status": 200
+    },
+    {
+      "row": 38,
+      "provider": "openai",
+      "observation": "Recognized a Hindi sentence but reference phone and eight to nine thousand were transcribed as suit and eight hundred/thousand.",
+      "status": 200
+    }
+  ],
+  "openai_direct_controls_note": "Two direct file controls, not microphone recordings. Source is the public dataset identified above. One request per sample, costs not returned."
+}

@@ -1,0 +1,86 @@
+{
+  "input": "Public sample or synthetic voice, resampled to mono PCM 16 kHz by ffmpeg. No user recordings.",
+  "variants": {
+    "current": {
+      "prompt": "Short Hindi or Hinglish shopkeeper dictation about customer name, note, chai or chini."
+    },
+    "hindi_no_prompt": {
+      "language": "hi"
+    }
+  },
+  "results": [
+    {
+      "sample": "human-26",
+      "variant": "current",
+      "model": "gpt-transcribe",
+      "status": 200,
+      "seconds": 1.5,
+      "text": "हाँ हाँ बिल्कुल, हमें फ्लावर की दुकान है तो।",
+      "usage": {
+        "type": "duration",
+        "seconds": 4
+      }
+    },
+    {
+      "sample": "human-26",
+      "variant": "hindi_no_prompt",
+      "model": "gpt-transcribe",
+      "status": 200,
+      "seconds": 1.26,
+      "text": "हाँ हाँ बिल्कुल, हमें फूलों की दुकान है तो।",
+      "usage": {
+        "type": "duration",
+        "seconds": 4
+      }
+    },
+    {
+      "sample": "human-38",
+      "variant": "current",
+      "model": "gpt-transcribe",
+      "status": 200,
+      "seconds": 0.98,
+      "text": "मेरे पास खबर है कि जैसे आपको फोन लेना है, तो एक दुकान है मेरे पास, वो ज़्यादा बहुत सस्ता देता है। मतलब कि आठ से नौ हज़ार तक में जाएगा आपको।",
+      "usage": {
+        "type": "duration",
+        "seconds": 14
+      }
+    },
+    {
+      "sample": "human-38",
+      "variant": "hindi_no_prompt",
+      "model": "gpt-transcribe",
+      "status": 200,
+      "seconds": 1.57,
+      "text": "मेरे पास खबर है कि जैसे आपको फूल लेना है तो एक दुकान है मेरे पास, वो ज़्यादा बहुत सस्ता देता है। मतलब कि आठ सौ, हज़ार तक में जाएगा आपको। तो वहाँ लीजिए।",
+      "usage": {
+        "type": "duration",
+        "seconds": 14
+      }
+    },
+    {
+      "sample": "synthetic-order",
+      "variant": "current",
+      "model": "gpt-transcribe",
+      "status": 200,
+      "seconds": 1.18,
+      "text": "सौ ग्राम चाय के चार पैकेट और पाँच सौ ग्राम चाय के दो पैकेट।",
+      "usage": {
+        "type": "duration",
+        "seconds": 5
+      }
+    },
+    {
+      "sample": "synthetic-order",
+      "variant": "hindi_no_prompt",
+      "model": "gpt-transcribe",
+      "status": 200,
+      "seconds": 0.78,
+      "text": "सौ ग्राम चाय के चार पैकेट और पाँच सौ ग्राम चाय के दो पैकेट।",
+      "usage": {
+        "type": "duration",
+        "seconds": 5
+      }
+    }
+  ],
+  "limitations": "Three examples; no statistically valid accuracy, latency or cost conclusion."
+}
