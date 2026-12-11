@@ -18,6 +18,10 @@ OPERATING_DOCTRINE.md
 /research/ggml-build-source/
 /research/tiny-voca-build/
 
+# The commit hook writes docs/reviews/motto_review.md for each commit. It is
+# regenerated on every commit, so tracking it would only churn.
+/docs/reviews/
+
 # Local run logs from the dev server, Docker and browser checks.
 *.log
 
