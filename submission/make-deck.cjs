@@ -1,3 +1,7 @@
+// SUPERSEDED 10 December 2026 (audit decision 50). This green builder is kept
+// only as a record. Its three unique claims moved into the canonical cobalt
+// builder at submission/pitch-refresh/make-pitch.cjs. Do not build this file
+// for submission.
 const pptxgen = require('pptxgenjs');
 const pptx = new pptxgen();pptx.layout='LAYOUT_WIDE';pptx.author='Pranay Suyash';pptx.subject='Scaler × Wispr Flow hackathon';pptx.title='Bol Ke Mangao';pptx.lang='en-IN';
 const C={green:'174D3C',light:'F7F9F5',dark:'20382E',muted:'52675B',accent:'B97334',mint:'E5EFE5',white:'FFFFFF'};

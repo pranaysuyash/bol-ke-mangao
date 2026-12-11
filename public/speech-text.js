@@ -88,3 +88,13 @@ export function toHindiSpeech(text) {
 	});
 	return valid ? result : null;
 }
+
+// The language mark for runtime text. Devanagari is Hindi, text that the app's
+// Hindi voice can speak is Roman Hindi, and anything else follows the English
+// document language. A mixed reply gets no mark because no single voice fits it.
+export function languageMark(text) {
+	const value = String(text ?? "");
+	if (!value.trim()) return null;
+	if (/[\u0900-\u097F]/.test(value)) return "hi";
+	return toHindiSpeech(value) === null ? null : "hi-Latn";
+}

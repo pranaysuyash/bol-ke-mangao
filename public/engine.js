@@ -1,4 +1,4 @@
-const catalog = [
+export const catalog = [
 	{ id: "chai-100", name: "chai", pack: 100, unit: "g" },
 	{ id: "chai-500", name: "chai", pack: 500, unit: "g" },
 	{ id: "chini-1000", name: "chini", pack: 1000, unit: "g" },
@@ -81,12 +81,22 @@ const hindi = {
 	की: "ki",
 	में: "mein",
 };
-function normalize(input) {
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Match whole Devanagari words, longest first. A substring match would rewrite a
+// mapped syllable inside a longer word and corrupt it.
+const hindiWords = new RegExp(
+	`(?<![\\p{L}\\p{M}])(${Object.keys(hindi)
+		.sort((a, b) => b.length - a.length)
+		.map(escapeRegExp)
+		.join("|")})(?![\\p{L}\\p{M}])`,
+	"gu",
+);
+export function normalize(input) {
 	let s = String(input || "")
 		.toLowerCase()
 		.normalize("NFC")
 		.replace(/[०-९]/g, (c) => String("०१२३४५६७८९".indexOf(c)));
-	for (const [a, b] of Object.entries(hindi)) s = s.replaceAll(a, ` ${b} `);
+	s = s.replace(hindiWords, (word) => ` ${hindi[word]} `);
 	return s
 		.replace(/\btín\b/g, "tin")
 		.replace(/\bvali\b/g, "wali")
@@ -104,11 +114,20 @@ const numberToken =
 function num(s) {
 	return /^\d+$/.test(s) ? Number(s) : words[s];
 }
-function itemFor(s) {
-	const items = [];
-	if (/\b(chai|tea)\b/.test(s)) items.push("chai");
-	if (/\b(chini|cheeni|sugar|shakkar)\b/.test(s)) items.push("chini");
-	return items;
+// Spoken synonyms map onto a catalog name. A new SKU needs no new regex: its
+// catalog name is matched automatically, and a synonym is one line here.
+// Input aliases only. They map speech onto a catalog name; they are never
+// spoken back, so they do not need a Devanagari entry in speech-text.js.
+export const itemSynonyms = {
+	chai: ["tea"],
+	chini: ["cheeni", "sugar", "shakkar"],
+};
+export function itemFor(s) {
+	return [...new Set(catalog.map((item) => item.name))].filter((name) =>
+		new RegExp(
+			`\\b(?:${[name, ...(itemSynonyms[name] || [])].map(escapeRegExp).join("|")})\\b`,
+		).test(s),
+	);
 }
 // Only classify simple, complete quantity / packet / product clauses. Other
 // wording remains unresolved rather than being guessed or partially applied.
@@ -131,8 +150,12 @@ const allowedWords = new Set((
 	"sharma ji ke ka ki ko mein me order draft chai tea chini cheeni sugar shakkar likho likhna add jodo aur and wale wali wala kaise gram grams gm g kilo kilogram kg packet packets pack packs pkt kar karo kardo badlo badal do change set please mujhe chahiye chahie de dena dijiye rakh lo likh haan ha theek thik okay ok cancel radd undo 100 500 1000 sau so hundred five panch paanch 1 ek one " +
 	Object.keys(words).join(" ")
 ).split(" "));
+// A catalog name is valid input by definition. The matcher answers that
+// question, so a new SKU never needs a second word list here.
 function hasUnexpectedWords(s) {
-	return s.split(" ").some(x => !allowedWords.has(x) && !/^\d+$/.test(x));
+	return s
+		.split(" ")
+		.some((x) => !/^\d+$/.test(x) && !allowedWords.has(x) && !itemFor(x).length);
 }
 function packs(s) {
 	const hits = [];
@@ -188,31 +211,73 @@ function quantities(s, packHits) {
 	}
 	return found;
 }
+// One spelling of a pack size for every sentence. The unit comes from the
+// catalog row, so a new unit or a loose-goods SKU changes data, not prose.
+function packText(item) {
+	return item.unit === "g" && item.pack >= 1000
+		? "1 kilo"
+		: `${item.pack} ${item.unit === "g" ? "gram" : item.unit}`;
+}
+// Reply examples come from the catalog, so a fourth SKU appears in the sentence
+// that asks for it. A new catalog name needs a Devanagari entry in
+// speech-text.js; tests/speech-text.test.js enforces that rule.
+function catalogNames() {
+	return [...new Set(catalog.map((item) => item.name))].join(" ya ");
+}
+function packSizes() {
+	return [...new Set(catalog.map(packText))].join(", ").replace(/, ([^,]*)$/, " ya $1");
+}
+function capitalize(text) {
+	return text.charAt(0).toUpperCase() + text.slice(1);
+}
+function packLabel(item) {
+	return `${packText(item)} wale`;
+}
 function packQuestion(choices) {
-	return choices.map(c => c.pack === 1000 ? "1 kilo wale" : `${c.pack} gram wale`).join(" ya ") + "?";
+	return choices.map(packLabel).join(" ya ") + "?";
 }
 function readback(rows) {
 	return rows.length
 		? rows
-				.map(
-					(r) =>
-						`${r.pack === 1000 ? "1 kilo" : r.pack + " gram"} ${r.name} ke ${r.quantity} packet`,
-				)
+				.map((r) => `${packText(r)} ${r.name} ke ${r.quantity} packet`)
 				.join(", ") + "."
 		: "Draft abhi khaali hai.";
 }
 const unchanged = (state, reply) => ({ state, reply, changed: false });
-export function initialState(saved, mode = "restock") {
-	return {
-		rows: saved?.rows || [],
-		pending: null,
-		needsReadback: false,
-		id: saved?.id || (mode === "customer" ? "customer-draft" : "sharma-draft"),
-		saved: !!saved,
-	};
+// A saved draft is a trust boundary. Validate it here so a caller cannot load
+// rows that no order path would have written.
+export function initialState(saved = null, mode = "restock") {
+	const id = mode === "customer" ? "customer-draft" : "sharma-draft";
+	if (saved == null)
+		return { rows: [], pending: null, needsReadback: false, id, saved: false };
+	const valid = validateSaved(saved, id);
+	if (!valid) throw new Error("Saved draft is invalid");
+	return { rows: valid.rows, pending: null, needsReadback: false, id: valid.id, saved: true };
 }
+// The page shows a reply before the user speaks, and again after a mode switch.
+// That reply must agree with the draft that is already on screen: a saved draft
+// that greets the user with "say your first item" reads as an empty draft.
+export function openingReply(state, mode = "restock") {
+	const count = state.rows.length;
+	if (!count)
+		return mode === "customer"
+			? "Customer ka item batayein. Review this draft before saving."
+			: "Bolkar apna pehla item batayein. Your draft will appear here.";
+	const items = `Draft mein ${count} item ${count === 1 ? "hai" : "hain"}`;
+	return state.saved
+		? `${items}, aur yeh isi device par save hai. Neeche list dekhein.`
+		: `${items}, par yeh abhi save nahi hua. Neeche list dekhein.`;
+}
+
+// Live speech carries hesitation sounds. They carry no order content, so drop
+// them before the unexpected-word guard instead of rejecting a good order.
+const fillers = new Set(["umm", "uhh", "uh", "hmm", "arre", "arey", "accha", "acha", "yaar", "zara", "matlab"]);
+function withoutFillers(s) {
+	return s.split(" ").filter((word) => !fillers.has(word)).join(" ").trim();
+}
+
 export function processCommand(state, raw, {hasCustomerDetails = false} = {}) {
-	const s = normalize(raw);
+	const s = withoutFillers(normalize(raw));
 	if (
 		!s ||
 		(/\b(aur|and|ke|ka|ki|wale|wali|kar)\s*$/.test(s) && !state.pending)
@@ -273,7 +338,7 @@ export function processCommand(state, raw, {hasCustomerDetails = false} = {}) {
 			)
 				return unchanged(
 					state,
-					`${state.pending.item.pack === 1000 ? "1 kilo" : state.pending.item.pack + " gram"} ${state.pending.item.name} ke kitne packet?`,
+					`${packText(state.pending.item)} ${state.pending.item.name} ke kitne packet?`,
 				);
 			const changes = [
 				...state.pending.changes,
@@ -327,13 +392,13 @@ export function processCommand(state, raw, {hasCustomerDetails = false} = {}) {
 	if (!items.length)
 		return unchanged(
 			state,
-			"Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein.",
+			`Koi order samajh nahi aaya. ${capitalize(catalogNames())} ka pack aur kitne packet batayein.`,
 		);
 	// Reject unsupported products, supplier names and numbers rather than silently replacing them.
 	if (hasUnexpectedWords(s))
 		return unchanged(
 			state,
-			"Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein.",
+			`Samaan samajh nahi aaya. ${capitalize(catalogNames())} ka pack aur quantity dobara batayein.`,
 		);
 	if (
 		/\b(kar|karo|kardo|badlo|change|set)\b/.test(s) &&
@@ -379,7 +444,7 @@ export function processCommand(state, raw, {hasCustomerDetails = false} = {}) {
 		if (requestedItems) {
 			return { ...unchanged(state, "Ek samaan ka pack size aur quantity dobara batayein."), requestedItems };
 		}
-		return unchanged(state, "Kaun sa pack size? 100 gram, 500 gram ya 1 kilo batayein.");
+		return unchanged(state, `Kaun sa pack size? ${packSizes()} batayein.`);
 	}
 	if (p.length > 3 || q.length > p.length || items.length > 1)
 		return unchanged(
@@ -415,7 +480,7 @@ export function processCommand(state, raw, {hasCustomerDetails = false} = {}) {
 				...state,
 				pending: { kind: "missing-quantity", item: missing, changes },
 			},
-			reply: `${missing.pack === 1000 ? "1 kilo" : missing.pack + " gram"} ${missing.name} ke kitne packet?`,
+			reply: `${packText(missing)} ${missing.name} ke kitne packet?`,
 			changed: false,
 		};
 	const rows = apply(state.rows, changes);
@@ -439,6 +504,23 @@ function apply(rows, changes) {
 export function acknowledgeReadback(state) {
 	return { ...state, needsReadback: false };
 }
+// Explicit removal needs no speech and no clarification: the screen shows the
+// result, and the draft becomes unsaved until the user saves it again.
+export function removeRow(state, id) {
+	const rows = state.rows.filter((row) => row.id !== id);
+	return rows.length === state.rows.length ? state : { ...state, rows, pending: null, saved: false };
+}
+// A quantity corrected on screen follows the same rule as removal: the draft is
+// unsaved again, and a clarification about the old value is stale. The pack
+// size is not editable here, because it is a catalog row, not a free value.
+export function setRowQuantity(state, id, quantity) {
+	if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999) return state;
+	const rows = state.rows.map((row) =>
+		row.id === id && row.quantity !== quantity ? { ...row, quantity } : row,
+	);
+	if (rows.every((row, index) => row === state.rows[index])) return state;
+	return { ...state, rows, pending: null, saved: false };
+}
 export function settleReadback(state, required, played) {
 	return required && played ? acknowledgeReadback(state) : state;
 }
@@ -447,7 +529,7 @@ export function validateSaved(value, expectedId = "sharma-draft") {
 		!value ||
 		value.id !== expectedId ||
 		!Array.isArray(value.rows) ||
-		value.rows.length > 3
+		value.rows.length > catalog.length
 	)
 		return null;
 	const ids = new Set();

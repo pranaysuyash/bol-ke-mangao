@@ -36,10 +36,10 @@ Scope: source, local runtime, speech input/output, drafts, submission artifacts 
 - [x] B. Implement atomic save handling and restock preservation using canonical storage paths. Tests and an isolated two-tab browser check verify the observed conflict; localStorage's simultaneous-write race remains documented.
 - [x] C. Repair reproduced recorder ownership race, recording-limit review, playback-failure recovery and voice-source visibility. Browser fixtures verified the selected failure paths; actual human microphone validation remains open.
 - [x] D. Review local API browser-origin, payload, timeout and failure boundaries; add isolated integration checks. Controlled proxy timeouts and direct service busy/deadline/recovery are verified. This is not authentication, exhaustive load testing, or an internet-facing security review.
-- [ ] E. Review customer draft lifecycle, accessibility and UX, implement safe improvements and document decisions requiring user input. Added unsaved-work warning; browser close-dialog and assistive technology verification still open.
+- [x] E. Review customer draft lifecycle, accessibility and UX, implement safe improvements and document decisions requiring user input. Status 10 December 2026: the draft rule is recorded (3), the legacy key is removed after migration (42), delete and undo exist (43), runtime text carries a language mark (46, 64), fonts name a Devanagari family (47), the delete-all confirm is modal for the keyboard (65) and the delete-all trigger announces a dialog (77). The person-dependent part (a real keyboard and screen-reader pass) is item 16, not this plan line.
 - [x] F. Reconcile existing TTS candidate research, evaluation, rights, disk/dependency constraints and missing listening evidence in the reference record and exploration map. No best-sounding model was established.
-- [ ] G. Test unit, service, browser and keyless Docker paths; include failure-path and regression evidence and preserve user data.
-- [ ] H. Reconcile README, status, deck/demo, source archive, exploration map and this task list with actual results; verify archive excludes secrets and reproduce clean package build.
+- [ ] G. Test unit, service, browser and keyless Docker paths; include failure-path and regression evidence and preserve user data. Status 10 December 2026: `npm test` runs 94 tests, all passing, with static guards for the bind opt-in, the language marks, the dialog contract, the element ids and the edit and remove paths. The only part still open is a clean uncached build from a fresh clone, which is backlog item 13 and needs another machine or network.
+- [x] H. Reconcile README, status, deck/demo, source archive, exploration map and this task list with actual results. Status 10 December 2026: README has a submission-artifact section, `SUBMISSION-STATUS.md` carries a dated artifact map, the deck claims were read against the code, and the exploration map and this list were refreshed. The archive retention rule is 51 and its one-disk copy is 67; the stale deck PDF is 60. Each of those is now a numbered backlog item.
 - [x] I. Run correctness, architecture and doctrine/evidence review passes; report remaining hard gates and unknowns. Do not publish or submit without named authorization.
 
 ## Decisions and user-owned gates
@@ -171,3 +171,84 @@ Audited against the public clone `pranaysuyash/bol-ke-mangao` (HEAD `b1d05b8`) w
 - **38. Hindi and Hinglish text is not marked for language (source, Tier 1).** `public/index.html` sets `<html lang="en">` and every Hindi phrase, reply and label is plain text inside English markup. Screen readers will read Devanagari and Romanized Hindi with an English voice. This is a WCAG 3.1.2 gap, not a claim that the app fails other criteria. Fix: mark the Hindi regions with `lang="hi"` and give the document the language that matches the main reading task. Verify with one screen reader before claiming improvement.
 
 Also observed, no action requested: the public repository contains no `docs/`, `research/` or `submission/` directory, so the audit record, exploration map and deck exist only on this disk. That is a real loss risk, separate from the judged artifact set.
+
+## Implementation of findings 34–38 — 9 December 2026
+
+Scope: the five findings above. No product behaviour, catalog, parser or storage semantics changed. No Git mutation, publish or deploy. Instruction stack read first: `/Users/pranay/AGENTS.md`, `/Users/pranay/Projects/AGENTS.md`, `OPERATING_DOCTRINE.md` v8.3, the generated context pack, and this plan. No repo-local `AGENTS.md` exists; that is a gap, not an instruction source.
+
+- **34. Bind host.** `server.js` now exports `resolveBindHost(env)`, which returns `127.0.0.1` unless `HOST` is set to a non-blank value. The request handler moved into `createAppServer()`, and the `listen` call runs only when the file is the entry point, so tests can import the module without opening a port. The container must still accept calls from the host, so `Dockerfile` sets `ENV HOST=0.0.0.0` and `docker-compose.yml` repeats it in the app environment; the published port stays `127.0.0.1:3000`. README documents the default and the opt-in. Evidence: the pre-change file, loaded with a patched `http.createServer`, requested bind host `"0.0.0.0"`; the new module opens no socket on import (S2 for the value). Tier 4: `PORT=39999 node server.js` logged `bound to 127.0.0.1`, `lsof` showed `TCP 127.0.0.1:39999 (LISTEN)`, `curl http://127.0.0.1:39999/` returned 200, and `curl http://192.168.1.4:39999/` failed to connect. `HOST=0.0.0.0` still yields `TCP *:39998 (LISTEN)` and a 200 on the LAN address, so the opt-in works. `tests/server-bind.test.js` asserts the default, the opt-in, the socket address family, and a served page. `docker compose config --quiet` passes.
+- **35. LAN-origin start.** New `public/ids.js` exports `createUid(source = globalThis.crypto)`. It uses `randomUUID` when present and otherwise builds an RFC 4122 version 4 id from `getRandomValues`, which MDN confirms is the one `Crypto` member available in an insecure context (https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues). `makeCustomer()` now calls it. `tests/ids.test.js` covers the preferred path, the fallback shape, uniqueness, the default argument, and the explicit error when neither member exists. Tier 4 browser check on `http://192.168.1.4:39998/` (the opt-in bind): `isSecureContext` was `false`, `typeof crypto.randomUUID` was `"undefined"`, the page still rendered, Customer order created a second draft, a saved draft stored `uid` `1f652d4f-007c-414d-8154-...` and the reload restored the name. Before this change the same origin threw at module start, because `randomUUID` was called unconditionally (S2, reproduced from source in the pre-change file and by the browser's own `typeof` result).
+- **36. Deck rebuild.** `submission/pitch-refresh/package.json` now declares `pptxgenjs` and `build`, `pdf` and `render` scripts. The folder README lists Node 20+ and LibreOffice (`soffice`) as prerequisites instead of the two absolute paths. Limits of this pass: `npm install` failed with `UNABLE_TO_GET_ISSUER_CERT_LOCALLY` from this machine's certificate chain, so the published-PPTX build path is unverified here; the same script ran successfully against the already-cached `pptxgenjs` in `~/.cache/codex-runtimes/...`, which proves the source and dependency are the only inputs. The PDF step is unverified because `soffice` is not installed on this machine. The rebuilt PPTX has the same content and a different byte hash, which is normal for PPTX; the original 30 November PPTX was restored after the check (`sha256 51c37e64…`).
+- **37. Stale pitch provenance.** The README no longer says the deck uses a monochrome image; it states that the cover uses the cobalt revision. A new “Preserved, not used by the current deck” table names `kirana-editorial.png`, `kirana-monochrome.png` and `kirana-counter.jpg` and forbids deletion without an owner decision. Nothing was removed.
+- **38. Language of parts.** The document stays `lang="en"` because the labels and instructions are English. Hindi phrases carry `lang="hi"` and Romanized Hindi carries `lang="hi-Latn"`; the 9 December browser check returned `["en","hi","hi-Latn",…]` from the live page. `hi-Latn` is a valid BCP 47 tag because IANA lists Devanagari, not Latin, as Hindi's suppress-script (https://www.iana.org/assignments/language-subtag-registry). A comment in `index.html` records the rule. Limits: text that `app.js` writes at run time (`#reply`, `#status`, `#heard`, item lines) still inherits English, and no screen reader was run, so WCAG 3.1.2 compliance is not claimed. Marking generated Hindi per sentence is a follow-up, not part of this change.
+
+Regression: `npm test` passed 58/58 after the change (50 before; the 8 new checks are 5 id checks and 3 bind checks). Python and speech-service checks were not run because they need their own environment; this change touches neither. Compose configuration validates. The deck PDF, PowerPoint-device rendering and screen-reader behaviour remain unverified.
+
+Decisions for the owner:
+1. Should the three preserved pitch assets stay in the repository, or be archived with the submission zips?
+2. Is a per-sentence `lang` marking of runtime replies worth the complexity, or is the static marking enough?
+3. Do you want a screen-reader pass recorded before the accessibility claim is written anywhere public?
+
+## Backlog — 9 December 2026
+
+The ordered list of open work moved to [`AUDIT_BACKLOG.md`](AUDIT_BACKLOG.md). That file carries findings 1–38 from this record, opens findings 39–58 from a first-principles review, gives each item a state, and holds the dependency-aware plan and the agent task list. This file stays the dated evidence record; the backlog owns priority and status.
+
+The three unchecked items in the dependency-aware TODO above are carried into the backlog as findings 58 and are not closed.
+
+## Deck comparison at the semantic-unit level — 10 December 2026
+
+Item 50 asked for a comparison before any choice. The earlier pick was made from
+file dates, which is not evidence. This pass read both builders and extracted
+the text of every slide from both `.pptx` files.
+
+Both decks have 8 slides. Both PDFs have 8 pages. Neither mentions the customer
+order mode, the delete or undo work (43), or the cost policy (17).
+
+**Claims that exist only in the green deck** (`submission/make-deck.cjs`):
+
+- The market figure: 7.92 crore establishments, ASUSE 2025, with the source URL
+  and the caveat that it is context, not a market count. The cobalt deck has no
+  market number and no source.
+- The card "A safe draft, not an automatic order", which states the trust
+  boundary: save never sends, places an order or takes payment.
+- The status line that a synthetic microphone test was garbled and that real
+  shopkeeper and device checks remain open.
+
+**Claims that exist only in the cobalt deck**
+(`submission/pitch-refresh/make-pitch.cjs`):
+
+- The interaction diagram: current draft, app asks, user answers, only the
+  chosen row changes.
+- A ₹100 per shop per month price hypothesis with a named first-customer
+  segment and a stated test method.
+- Concrete pilot numbers: 5 shops, 50 utterances, 14 days of return use.
+- A reconstructed app screen built from a real typed transcript, and two
+  generated concept images with provenance in the folder README.
+
+**Rebuild state.** `submission/pitch-refresh/make-pitch.cjs` was last changed on
+30 November 21:00 and its PPTX was rebuilt on 9 December 12:05, but
+`Bol-Ke-Mangao-Pitch-Professional.pdf` is still the 30 November 21:00 file, so
+the PDF a reviewer opens is not the current deck. The green pair
+(`Bol-Ke-Mangao-Pitch.pptx` and `.pdf`) is internally consistent but both are
+the 30 November 00:28 files.
+
+**Build reproducibility.** The cobalt folder has `package.json`, build scripts
+and a README with portable prerequisites. The green builder has none of these:
+it declares no dependency, uses a path relative to the repository root, and has
+no documented build step, so it cannot be rebuilt on another machine.
+
+**Recommendation for the owner (50).** The cobalt builder becomes canonical
+after the three green claims move into it. Then rebuild the PPTX, rebuild the
+PDF, compare the new slide text against this list, and keep the green builder as
+an archive. Nothing was deleted or edited in this pass, per the supersession
+rule. The merge changes wording only, so no code behaviour is at risk.
+
+**What this pass did not check.** Which video `submission/DEMO-SCRIPT.md` treats
+as the live take, whether every cobalt image is present in `assets/`, and how
+the deck renders in PowerPoint. The ROI of a real PowerPoint render is left open
+in 36.
+
+**New findings from this pass.** Backlog 59–68 record the stale PDF, the claim
+drift between the decks, the unreproducible green builder, the missing demo
+beats, the runtime language gap, the dialog boundary, the missing delete
+fixture, the one-copy retention risk and the off-machine record gap.

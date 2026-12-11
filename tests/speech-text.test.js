@@ -1,7 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { toHindiSpeech } from "../public/speech-text.js";
-import { initialState, processCommand, acknowledgeReadback } from "../public/engine.js";
+import { languageMark, toHindiSpeech } from "../public/speech-text.js";
+import { initialState, processCommand, acknowledgeReadback, catalog } from "../public/engine.js";
+// A reply that names the catalog must stay speakable. Input synonyms are not
+// spoken, so only catalog names need a Devanagari entry. A new SKU fails here
+// until its word is added, which is the documented rule for the output table.
+test("every catalog name has a Hindi voice word", () => {
+  for (const name of new Set(catalog.map((item) => item.name)))
+    assert.ok(toHindiSpeech(name), `add a Devanagari word for ${name} to speech-text.js`);
+});
 test("actual save confirmations are fully mapped to Hindi speech", () => {
   const restock = acknowledgeReadback(processCommand(initialState(), 'chai 100 gram 4 packet').state);
   const customer = initialState(null, 'customer');
@@ -51,6 +58,15 @@ test("all app messages used for uncertainty are supported by Hindi voice", () =>
 		"Pack aur quantity dobara batayein.",
 	];
 	for (const message of messages) assert.ok(toHindiSpeech(message), message);
+});
+
+test("runtime text gets the language mark that a reader needs", () => {
+  assert.equal(languageMark("चाय सौ ग्राम"), "hi");
+  assert.equal(languageMark("Draft save ho gaya."), "hi-Latn");
+  assert.equal(languageMark("Draft not saved. Check device storage."), null);
+  assert.equal(languageMark("100 gram chai ke 2 packet"), "hi-Latn");
+  assert.equal(languageMark(""), null);
+  assert.equal(languageMark(null), null);
 });
 
  test("customer reply and save use the local Hindi voice", () => {

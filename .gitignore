@@ -4,6 +4,9 @@ node_modules/
 !.env.example
 .DS_Store
 .agent/
+# Generated, machine-local agent context. It holds absolute paths on this machine
+# and it changes on every agent-start run. Keep it local: do not un-ignore it.
+# To share agent setup, write a portable docs/AGENT_SETUP.md instead.
 docs/context/
 OPERATING_DOCTRINE.md
 
@@ -14,6 +17,13 @@ OPERATING_DOCTRINE.md
 /research/piper-hindi/
 /research/ggml-build-source/
 /research/tiny-voca-build/
+
+# Local run logs from the dev server, Docker and browser checks.
+*.log
+
+# Screenshot scratch from a check. A capture that a document cites stays tracked
+# under docs/evidence; this pattern only catches throwaway ones.
+/docs/evidence/scratch-*.png
 
 __pycache__/
 *.pyc

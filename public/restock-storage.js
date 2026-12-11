@@ -11,6 +11,12 @@ export function readRestock(storage) {
   return {snapshot, state: initialState(saved)};
 }
 
+// Used only by the explicit "delete all saved data" action. The caller owns
+// the draft lock; a concurrent tab then fails its own snapshot check.
+export function clearRestock(storage) {
+  storage.removeItem(key);
+}
+
 // Detect an already observed change in another tab before writing.
 export function writeRestock(storage, snapshot, state) {
   if (storage.getItem(key) !== snapshot) throw new Error('Restock draft changed in another tab');

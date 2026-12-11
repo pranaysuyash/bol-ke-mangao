@@ -1,0 +1,14 @@
+{
+  "name": "bol-ke-mangao-pitch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Editable source for the nine-slide Bol Ke Mangao pitch deck.",
+  "scripts": {
+    "build": "node make-pitch.cjs",
+    "pdf": "soffice --headless --convert-to pdf --outdir . Bol-Ke-Mangao-Pitch-Professional.pptx",
+    "render": "npm run build && npm run pdf"
+  },
+  "dependencies": {
+    "pptxgenjs": "^3.12.0"
+  }
+}

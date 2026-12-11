@@ -35,6 +35,13 @@ export function parseCustomerDetails(input) {
   return { field, value };
 }
 
+// Applies one parsed metadata command to a customer order. A rejected or
+// ambiguous transcript, or a draft with an open clarification, changes nothing.
+export function applyCustomerDetails(order, details) {
+  if (!details || details.error || order.state.pending) return order;
+  return { ...order, [details.field]: details.value, state: { ...order.state, saved: false } };
+}
+
 function validRecord(raw) {
   const value = validateSaved(raw, 'customer-draft');
   if (!value || typeof raw.uid !== 'string' || !raw.uid || raw.uid.length > 100 ||
@@ -57,4 +64,54 @@ export function readCustomerOrders(stored, legacy) {
 }
 export function serializeCustomerOrders(records) {
   return JSON.stringify(records.map(({ uid, state, name, note }) => ({ uid, id: 'customer-draft', rows: state.rows, name, note })));
+}
+
+// Reads both keys once at startup. A legacy draft is copied to the current key
+// before the legacy key is removed, so the customer name and note stop living on
+// the device under two names. If the copy cannot be written, the records are
+// still returned and the legacy key stays, so nothing is lost.
+// Per-record deletion and restore. The uid is the identity; row order is kept.
+export function removeCustomerOrder(records, uid) {
+  return records.filter((record) => record.uid !== uid);
+}
+
+// Keeps the record in its list position when one field changes, so the selected
+// order and the list entry stay the same order.
+export function replaceCustomerOrder(records, updated) {
+  const index = records.findIndex((record) => record.uid === updated.uid);
+  if (index < 0) return records;
+  const next = records.slice();
+  next[index] = updated;
+  return next;
+}
+
+export function restoreCustomerOrder(records, record) {
+  if (records.some((existing) => existing.uid === record.uid)) return records;
+  return [...records, record];
+}
+
+// Removes both keys that can hold a customer draft. The caller owns the lock and
+// the restock key; this function deliberately touches only customer storage.
+export function clearCustomerStorage(storage, keys) {
+  storage.removeItem(keys.customer);
+  storage.removeItem(keys.legacy);
+}
+
+export function readCustomerStorage(storage, keys) {
+  const stored = storage.getItem(keys.customer);
+  const legacy = storage.getItem(keys.legacy);
+  const records = readCustomerOrders(stored, legacy);
+  if (stored !== null) {
+    if (legacy !== null) storage.removeItem(keys.legacy);
+    return {records, snapshot: stored};
+  }
+  if (legacy === null) return {records, snapshot: null};
+  const snapshot = serializeCustomerOrders(records);
+  try {
+    storage.setItem(keys.customer, snapshot);
+    storage.removeItem(keys.legacy);
+  } catch {
+    return {records, snapshot: null};
+  }
+  return {records, snapshot};
 }

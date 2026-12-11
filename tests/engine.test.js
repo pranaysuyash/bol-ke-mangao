@@ -34,6 +34,33 @@ test('save replies describe the correct draft and say what was not sent', () => 
   assert.equal(run(restock, 'draft save karo').reply, 'Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja.');
   assert.equal(processCommand(customer, 'draft save karo', {hasCustomerDetails:true}).reply, 'Customer ka draft isi device par save ho gaya. Customer ko koi message nahi bheja.');
 });
+// A saved draft whose rows did not change keeps the storage word. An ambiguous
+// request opens a question; that must not look like a new save, and it must not
+// throw the saved state away either.
+test('an ambiguous request keeps a saved draft saved and its rows untouched', () => {
+  const saved = run(ready(run(initialState(), 'chai 100 gram 4 packet likho').state), 'draft save karo').state;
+  assert.equal(saved.saved, true);
+  const asked = run(saved, 'chai 4 packet');
+  assert.equal(asked.state.pending.kind, 'choose-pack');
+  assert.deepEqual(asked.state.rows, saved.rows, 'the rows on the device stay as they were');
+  assert.equal(asked.state.saved, true, 'nothing on the device changed, so the badge may keep SAVED ON DEVICE');
+  assert.equal(asked.changed, false);
+  assert.match(asked.reply, /100 gram|500 gram/);
+  // The answer applies the change, and the draft is not saved again.
+  const answered = run(asked.state, '100 gram');
+  assert.equal(answered.state.pending, null);
+  assert.equal(answered.state.saved, false);
+});
+
+// A saved draft that really changes must lose the storage word.
+test('a clear change to a saved draft asks for a new save', () => {
+  const saved = run(ready(run(initialState(), 'chai 100 gram 4 packet likho').state), 'draft save karo').state;
+  const changed = run(saved, 'chai 100 gram 6 packet');
+  assert.equal(changed.state.pending, null);
+  assert.equal(changed.state.saved, false);
+  assert.notDeepEqual(changed.state.rows, saved.rows);
+});
+
 test('recognizes a packet count directly after the pack unit', () => {
   const result = run(initialState(), 'chai 100 gram 5 packet likho');
   assert.deepEqual(result.state.rows.map(row => [row.pack, row.quantity]), [[100, 5]]);

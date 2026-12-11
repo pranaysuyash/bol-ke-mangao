@@ -1,10 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readRestock, writeRestock} from '../public/restock-storage.js';
+import {clearRestock, readRestock, writeRestock} from '../public/restock-storage.js';
 
 function storage(initial = null) {
   let value = initial;
-  return {getItem() {return value;}, setItem(_key, next) {value = next;}, get value() {return value;}};
+  return {getItem() {return value;}, setItem(_key, next) {value = next;}, removeItem() {value = null;}, get value() {return value;}};
 }
 const valid = JSON.stringify({id: 'sharma-draft', rows: []});
 test('invalid saved restock data remains untouched', () => {
@@ -19,6 +19,14 @@ test('stale restock snapshot cannot overwrite another tab', () => {
   assert.throws(() => writeRestock(store, loaded.snapshot, loaded.state));
   assert.equal(store.value, 'different');
 });
+test('clearing restock storage removes the saved draft only on request', () => {
+  const store = storage(valid);
+  assert.equal(store.value, valid);
+  clearRestock(store);
+  assert.equal(store.value, null);
+  assert.deepEqual(readRestock(store).state.rows, []);
+});
+
 test('valid restock draft saves and restores', () => {
   const store = storage();
   const loaded = readRestock(store);

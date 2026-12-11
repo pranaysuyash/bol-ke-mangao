@@ -3,6 +3,9 @@ services:
     build: .
     environment:
       ASR_URL: http://asr:8001
+      # The container must accept calls from the host; Compose publishes it on
+      # loopback only, so the host exposure stays 127.0.0.1.
+      HOST: 0.0.0.0
     ports:
       - "127.0.0.1:3000:3000"
   asr:

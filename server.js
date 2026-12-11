@@ -1,6 +1,7 @@
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { resolve, extname } from "node:path";
+import { pathToFileURL } from "node:url";
 const root = resolve("public");
 const maxRecording = 8 * 1024 * 1024;
 const port = Number(process.env.PORT || 3000);
@@ -12,8 +13,20 @@ const types = {
 	".css": "text/css; charset=utf-8",
 	".svg": "image/svg+xml",
 };
+// The page needs no remote code, no framing and no camera or location. Send
+// these on every response so a later markup change cannot widen the surface by
+// accident. The speech API is same-origin only.
+const securityHeaders = {
+	"Content-Security-Policy":
+		"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+	"Referrer-Policy": "no-referrer",
+	"X-Frame-Options": "DENY",
+	"Permissions-Policy": "microphone=(self), camera=(), geolocation=()",
+	"Cross-Origin-Resource-Policy": "same-origin",
+};
 function json(res, code, data) {
 	res.writeHead(code, {
+		...securityHeaders,
 		"Content-Type": "application/json; charset=utf-8",
 		"Cache-Control": "no-store",
 	});
@@ -59,8 +72,23 @@ function upstreamSignal(res, timeout) {
   res.once('close', () => { if (!res.writableEnded) controller.abort(); });
   return AbortSignal.any([controller.signal, AbortSignal.timeout(timeout)]);
 }
-http
-	.createServer(async (req, res) => {
+// The app holds an unauthenticated, possibly billable speech route. It must not
+// be reachable from other devices by accident, so the default bind is loopback.
+// Set HOST to listen more widely, for example HOST=0.0.0.0 inside a container.
+export function resolveBindHost(env = process.env) {
+	return (env.HOST || "").trim() || "127.0.0.1";
+}
+
+// App files change on rebuild, so a cached copy can run old code against new
+// markup. Serve them uncached, like the API.
+const staticHeaders = {
+	...securityHeaders,
+	"Cache-Control": "no-store",
+	"X-Content-Type-Options": "nosniff",
+};
+
+export function createAppServer() {
+	return http.createServer(async (req, res) => {
 		const pathname = new URL(req.url, "http://localhost").pathname;
 		// Browser pages hosted elsewhere must not trigger local, potentially
 		// billable speech requests. Non-browser local clients may omit Origin.
@@ -133,6 +161,7 @@ http
 				)
 					throw new Error("Invalid audio");
 				res.writeHead(200, {
+					...securityHeaders,
 					"Content-Type": "audio/wav",
 					"Cache-Control": "no-store",
 				});
@@ -151,15 +180,25 @@ http
 			if (!file.startsWith(root + "/")) throw new Error("Invalid path");
 			const body = await readFile(file);
 			res.writeHead(200, {
+				...staticHeaders,
 				"Content-Type": types[extname(file)] || "application/octet-stream",
-				"X-Content-Type-Options": "nosniff",
 			});
 			res.end(req.method === "HEAD" ? undefined : body);
 		} catch {
-			res.writeHead(404, { "Content-Type": "text/plain" });
+			res.writeHead(404, {
+				...securityHeaders,
+				"Cache-Control": "no-store",
+				"Content-Type": "text/plain",
+			});
 			res.end("Not found");
 		}
-	})
-	.listen(port, "0.0.0.0", () =>
-		console.log(`Bol Ke Mangao on http://localhost:${port}`),
-	);
+	});
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+	const host = resolveBindHost();
+	createAppServer().listen(port, host, () => {
+		const shown = host === "0.0.0.0" || host === "::" ? "localhost" : host;
+		console.log(`Bol Ke Mangao on http://${shown}:${port} (bound to ${host})`);
+	});
+}

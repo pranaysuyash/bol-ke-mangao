@@ -6,5 +6,6 @@ These are test-only browser scripts, never loaded by the shipped page. Run each 
 - `recording-limit.js`: the 29-second limit is accelerated and the microphone/provider are fakes. The transcript should be visible for review, the draft unchanged, and the draft should update only after Use transcript.
 - `recorder-race.js`: start a recording, allow the first fake recorder to fail, and immediately start a second recording. After five seconds, the old stop event must not stop the second recording. Stop or close the isolated test afterward.
 - `voice-failure.js`: force the local speech service and browser synthesis to fail. Add an item through the transcript field. The screen must request review, and an explicit review action must enable a subsequent save.
+- `delete-undo.js`: seeds two saved customer orders and one saved restock draft, and shortens the ten-second undo window to 1.2 s. Delete an order, undo it, and watch a second delete lose its undo after the window. Then arm, cancel and confirm "Delete all saved data". The list, the undo row, the reply and the stored keys must agree at each step.
 
 Manual fixtures demonstrate UI state under injected conditions, not real microphone accuracy, production readiness or screen-reader conformance. The audit record contains the observed results.

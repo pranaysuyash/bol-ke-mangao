@@ -1,14 +1,55 @@
 :root {
-	font-family: "DM Sans", system-ui, sans-serif;
+	font-family: system-ui, -apple-system, "Noto Sans Devanagari", "Devanagari MT", sans-serif;
 	color: #1e302a;
 	background: #f7f5ee;
 	font-synthesis: none;
+	/* Two muted text tones. Both reach 4.5:1 on every surface the page uses
+	   (page, card, example, reply, orders, supplier, badge, pressed mode).
+	   Hierarchy comes from size and weight, not from low contrast.
+	   tests/style-contrast.test.js holds this rule. */
+	--ink: #1e302a;
+	--muted: #5b6b61;
+	--muted-strong: #4f5f55;
 }
 * {
 	box-sizing: border-box;
 }
 body {
 	margin: 0;
+}
+/* A counter phone is used with one thumb and in a hurry, so every control gets
+   a 44 px hit area. A checkbox keeps its small box and takes the height from
+   its label, so the target grows without the graphic growing. */
+button,
+select,
+textarea,
+summary,
+input:not([type="checkbox"]):not([type="radio"]) {
+	min-height: 44px;
+}
+summary {
+	padding-block: 12px;
+	cursor: pointer;
+}
+label:has(input[type="checkbox"]),
+label:has(input[type="radio"]) {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	min-height: 44px;
+	cursor: pointer;
+}
+input[type="checkbox"],
+input[type="radio"] {
+	width: 20px;
+	height: 20px;
+	margin: 0;
+}
+/* One focus rule for the whole page. A keyboard user must always see where
+   the next key goes, on buttons, fields and disclosures alike. */
+:where(a, button, select, input, textarea, summary, [tabindex]):focus-visible {
+	outline: 2px solid #2f6b52;
+	outline-offset: 2px;
 }
 button,
 input,
@@ -51,7 +92,7 @@ button {
 }
 .brand small {
 	font-size: 11px;
-	color: #738079;
+	color: var(--muted);
 	margin-top: 2px;
 }
 .location,
@@ -59,7 +100,7 @@ button {
 	font-size: 10px;
 	letter-spacing: 0.14em;
 	font-weight: 700;
-	color: #728078;
+	color: var(--muted-strong);
 }
 .location {
 	border: 1px solid #e1e4d9;
@@ -93,7 +134,7 @@ main {
 	line-height: 1.1;
 }
 .intro h1 em {
-	font-family: "Playfair Display", Georgia, serif;
+	font-family: Georgia, "Noto Serif Devanagari", "Devanagari MT", serif;
 	font-weight: 600;
 	color: #267257;
 }
@@ -101,7 +142,7 @@ main {
 	max-width: 560px;
 	font-size: 15px;
 	line-height: 1.6;
-	color: #6c7971;
+	color: var(--muted);
 	margin: 0;
 }
 .supplier {
@@ -133,7 +174,7 @@ main {
 .supplier-line small {
 	font-size: 9px;
 	letter-spacing: 0.13em;
-	color: #8a9489;
+	color: var(--muted-strong);
 }
 .supplier strong {
 	font-size: 14px;
@@ -141,12 +182,16 @@ main {
 }
 .supplier span:not(.avatar) {
 	font-size: 11px;
-	color: #89928a;
+	color: var(--muted);
 }
 .layout {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 20px;
+	/* Each card keeps its own height. On a wide screen the draft card used to
+	   stretch to match the taller record card, which left Save in the middle
+	   of an empty half-panel. */
+	align-items: start;
 }
 .card {
 	background: #fffefa;
@@ -177,7 +222,7 @@ main {
 }
 .section-head p {
 	font-size: 12px;
-	color: #8a958d;
+	color: var(--muted);
 	margin: 0;
 }
 .microphone {
@@ -214,13 +259,37 @@ main {
 }
 .microphone p {
 	font-size: 12px;
-	color: #87928a;
+	color: var(--muted);
 	margin: 7px auto;
 	line-height: 1.5;
 }
 .microphone .status {
 	color: #337454;
 	font-weight: 700;
+	margin: 12px auto 4px;
+	max-width: 360px;
+}
+/* One disclosure holds the reference text: how to record, the device and level
+   controls, the provider facts and the reply voice. These are setup and policy,
+   not state, so they stay reachable without competing with the status line. */
+.voice-help {
+	text-align: left;
+	max-width: 360px;
+	margin: 14px auto 0;
+	border-top: 1px solid #e7e8df;
+}
+.voice-help summary {
+	font-size: 12px;
+	font-weight: 700;
+	color: #2f5c48;
+}
+.voice-help .input-controls {
+	margin-top: 2px;
+}
+/* The try-saying example and the transcript field moved into the disclosure on
+   11 December 2026, so the open card is one action and one state line. */
+.voice-help .example {
+	margin-top: 14px;
 }
 .example {
 	background: #f7f7ee;
@@ -233,11 +302,11 @@ main {
 	font-size: 9px;
 	letter-spacing: 0.12em;
 	font-weight: 700;
-	color: #8b988d;
+	color: var(--muted-strong);
 }
 .example p {
 	font-size: 12px;
-	color: #65766c;
+	color: var(--muted);
 	line-height: 1.5;
 	margin: 6px 0 0;
 }
@@ -252,7 +321,7 @@ main {
 }
 .fallback p {
 	font-size: 11px;
-	color: #87928a;
+	color: var(--muted);
 	line-height: 1.5;
 }
 input,
@@ -284,7 +353,7 @@ textarea {
 .badge {
 	margin-left: auto;
 	background: #f4f0e6;
-	color: #9b774e;
+	color: #7c5a2c;
 	border-radius: 20px;
 	padding: 6px 9px;
 	font-size: 9px;
@@ -306,10 +375,6 @@ textarea {
 	font-size: 14px;
 	margin-top: 4px;
 }
-.supplier-line > span {
-	font-size: 11px;
-	color: #839088;
-}
 .order-items {
 	padding: 18px 0;
 	scroll-margin-block: 16px;
@@ -327,7 +392,7 @@ textarea {
 }
 .item-heading span, .empty, .item small {
 	font-size: 12px;
-	color: #56695d;
+	color: var(--muted);
 }
 .empty {
 	margin: 8px 0 0;
@@ -352,6 +417,52 @@ textarea {
 }
 .item small {
 	grid-column: 1 / -1;
+}
+.item:has(.row-remove) {
+	grid-template-columns: minmax(0, 1fr) auto auto;
+}
+/* A row with a quantity field keeps the same three tracks: the field and the
+   pack size sit together, so a phone does not lose the item name column. */
+.item:has(.row-quantity) {
+	grid-template-columns: minmax(0, 1fr) auto auto auto;
+	align-items: center;
+}
+.row-quantity {
+	justify-self: end;
+	width: 58px;
+	background: #fffefa;
+	border: 1px solid #d8ded2;
+	border-radius: 8px;
+	color: #185c45;
+	font: inherit;
+	font-size: 15px;
+	font-variant-numeric: tabular-nums;
+	padding: 4px 6px;
+}
+.row-quantity:focus-visible {
+	border-color: #4f8868;
+}
+.privacy-note {
+	color: var(--muted);
+	font-size: 11px;
+	line-height: 1.5;
+	margin: 10px auto 0;
+	max-width: 360px;
+}
+.row-remove {
+	align-self: center;
+	background: none;
+	border: 1px solid #d8ded2;
+	border-radius: 999px;
+	color: #5a6759;
+	font: inherit;
+	font-size: 12px;
+	padding: 4px 10px;
+}
+.row-remove:hover,
+.row-remove:focus-visible {
+	border-color: #9c3b2e;
+	color: #9c3b2e;
 }
 .quantity {
 	color: #185c45;
@@ -413,7 +524,7 @@ textarea {
 	padding: 16px 0;
 }
 .last p {
-	color: #839087;
+	color: var(--muted);
 	font-size: 12px;
 }
 .save {
@@ -433,13 +544,13 @@ textarea {
 .note {
 	text-align: center;
 	font-size: 11px;
-	color: #89968c;
+	color: var(--muted);
 	line-height: 1.5;
 	margin: 12px 0 0;
 }
 footer {
 	text-align: center;
-	color: #a3ada2;
+	color: var(--muted);
 	letter-spacing: 0.12em;
 	font-size: 9px;
 	font-weight: 700;
@@ -501,20 +612,36 @@ footer span {
 .customer-fields { padding: 16px 0 2px; }
 .customer-fields[hidden] { display: none; }
 .customer-fields label { display: block; font-size: 12px; font-weight: 700; margin: 0 0 6px; }
-.customer-fields label span { color: #839088; font-weight: 400; }
+.customer-fields label span { color: var(--muted); font-weight: 400; }
 .customer-fields input, .customer-fields textarea { margin-bottom: 12px; }
-.customer-fields p { font-size: 11px; color: #6c7971; margin: 0; }
+.customer-fields p { font-size: 11px; color: var(--muted); margin: 0; }
 @media (max-width: 500px) { .mode-picker button { min-width: 0; flex: 1; } }
 
 .supplier[hidden] { display: none; }
 
 .customer-orders { margin-top: 18px; padding: 14px; border: 1px solid #dfe8dd; border-radius: 10px; background: #f8faf5; }
+.customer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button.subtle { border: 1px solid #d5ded3; border-radius: 8px; background: #fff; color: #7a3f2c; padding: 7px 11px; font-weight: 700; font-size: 12px; }
+button.subtle:disabled { opacity: .55; }
+.undo-row { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #40514a; margin: 10px 0 0; }
+.undo-row button { border: 1px solid #3c8060; border-radius: 8px; background: #e5f0e5; color: #185c45; padding: 6px 12px; font-weight: 700; font-size: 12px; }
+.undo-row[hidden] { display: none; }
+.saved-data { margin-top: 22px; padding-top: 16px; border-top: 1px solid #e7e8df; }
+.saved-data[hidden] { display: none; }
+.saved-data h3 { font-size: 13px; margin: 0 0 4px; letter-spacing: 0.02em; }
+.saved-data-note { font-size: 11px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
+.confirm-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: #513025; margin: 8px 0 0; }
+.confirm-row[hidden] { display: none; }
+#storage-reset { margin-top: 8px; }
+#storage-reset[hidden] { display: none; }
+#copy-recovery { margin-top: 8px; }
+#copy-recovery-status { min-height: 1em; font-size: 11px; color: var(--muted); margin: 6px 0 0; }
 .customer-orders[hidden], .storage-error[hidden] { display: none; }
 .customer-order-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
 .customer-order-head button, .customer-choice { border: 1px solid #bfd2c1; border-radius: 8px; padding: 8px 10px; color: #225d46; background: white; font-size: 12px; }
 .customer-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .customer-choice[aria-pressed="true"] { background: #dcebdc; border-color: #4f8868; font-weight: 700; }
-.customer-orders p { font-size: 11px; color: #6c7971; margin: 10px 0 0; line-height: 1.5; }
+.customer-orders p { font-size: 11px; color: var(--muted); margin: 10px 0 0; line-height: 1.5; }
 .customer-orders .storage-error { color: #8c3324; }
 
 .input-controls { text-align: left; max-width: 360px; margin: 14px auto 0; }
@@ -524,3 +651,27 @@ footer span {
 .input-controls p { font-size: 11px; margin: 4px 0; }
 
 #spoken-replies { width: auto; }
+
+/* Direction A, `Counter mode`: on a phone the task comes first. The mode tabs
+   and then the record card open the page, and the banner (title, copy, supplier)
+   closes it below the draft. The document order is unchanged, so a screen reader
+   still meets the title first. Appended here because the base `.mode-picker`
+   rule comes after the other media block and would win the margin. */
+@media (max-width: 700px) {
+	main { display: flex; flex-direction: column; padding-top: 16px; }
+	.mode-picker { order: 1; margin-bottom: 12px; }
+	.layout { order: 2; }
+	.intro { order: 3; margin: 22px 0 0; }
+	.microphone { padding-top: 16px; }
+}
+
+/* Direction A, task order: the `APP REPLY` and `LAST HEARD` blocks left the draft
+   card and sit under the record card, so a shopkeeper meets the reply one screen
+   below the record control, not after the whole draft. On a wide screen the draft
+   card spans the right column and each card keeps its own height. */
+.heard-reply { margin: 0; }
+@media (min-width: 701px) {
+	.voice { grid-column: 1; grid-row: 1; }
+	.heard-reply { grid-column: 1; grid-row: 2; }
+	.order { grid-column: 2; grid-row: 1 / span 2; }
+}

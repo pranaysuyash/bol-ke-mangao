@@ -36,3 +36,30 @@ staleness. This is a new file; no ledger existed before 2026-12-09.
 ### Findings index
 
 See `docs/AUDIT_AND_IMPLEMENTATION_PLAN.md` findings 34–38 (added 2026-12-09).
+
+### Implementation close-out — 2026-12-09
+
+Findings 34–38 were implemented the same day. Re-audited artifacts:
+
+| Artifact | Note |
+| --- | --- |
+| server.js | bind default moved to loopback; handler extracted for tests |
+| public/ids.js | new; `getRandomValues` fallback for insecure origins |
+| public/app.js | `makeCustomer` uses the helper |
+| public/index.html | language-of-parts marking |
+| Dockerfile, docker-compose.yml, README.md | container bind opt-in and its documentation |
+| submission/pitch-refresh/package.json, README.md | portable rebuild, corrected provenance |
+| tests/server-bind.test.js, tests/ids.test.js | new regression checks |
+
+Staleness weighting: these artifacts are now Tier 2 (audited and changed 2026-12-09). The deck PDF, the built PPTX and the pitch assets keep their 30 November date and stay Tier 1 until they are rebuilt or reviewed.
+
+### Inventory pass — 2026-12-09
+
+A full first-principles review read every front-end module, `asr/transcription.py`,
+`docs/SHOPKEEPER_PERSPECTIVE.md`, `submission/SUBMISSION-STATUS.md` and the
+directory layout. It opened findings 39–58 and wrote `docs/AUDIT_BACKLOG.md`.
+No item from that pass was implemented, so the Tier 2 marking above stands.
+Newly audited artifacts: `public/ids.js`, `public/draft-safety.js`,
+`public/style.css`, `submission/make-deck.cjs`, `tests/*.test.js`,
+`docs/SHOPKEEPER_PERSPECTIVE.md`, `submission/SUBMISSION-STATUS.md`, and the
+contents of `submission/` (11 archives, 4 videos).
