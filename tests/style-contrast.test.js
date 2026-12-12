@@ -92,3 +92,56 @@ test("a checkbox takes its hit area from the label, not from the box", () => {
 test("one focus-visible rule covers every control", () => {
 	assert.match(css, /:where\(a, button, select, input, textarea, summary, \[tabindex\]\):focus-visible\s*\{\s*\n\s*outline:\s*2px solid/);
 });
+
+// Finding 193: the 86 contract must cover the post-December surfaces. The
+// request-summary panel is a new surface; the pack chip and the row/noted
+// pill borders are control boundaries, which WCAG 1.4.11 holds to 3:1.
+// Council 5's Access seat measured #bfa780 at 2.10:1 and #d8ded2 at 1.36:1.
+test("new surfaces and the token block stay in step (finding 193)", () => {
+	const withSummary = { ...surfaces, requestSummary: "#faf3e5" };
+	for (const name of ["muted", "muted-strong"]) {
+		const color = token(name);
+		for (const [surface, hex] of Object.entries(withSummary)) {
+			const ratio = contrast(color, hex);
+			assert.ok(ratio >= 4.5, `--${name} ${color} on ${surface} ${hex} is ${ratio.toFixed(2)}:1, needs 4.5:1`);
+		}
+	}
+});
+
+test("post-December text colors measure at least 4.5:1 on their surfaces (finding 193)", () => {
+	const pairs = [
+		// [color, surface, where]
+		["#33473a", "#fffefa", "draft-status bar text"],
+		["#185c45", "#fffefa", "draft-status link / row-add / pressed mode"],
+		["#405b4b", "#f7f5ee", "mode picker unpressed"],
+		["#7a3f2c", "#fffefa", "subtle destructive buttons"],
+		["#64451f", "#faf3e5", "request-summary text"],
+		["#694c29", "#faf3e5", "request-summary quantity"],
+		["#60431c", "#faf3e5", "pack chip text"],
+		["#40514a", "#fffefa", "undo-row text"],
+		["#225d46", "#fffefa", "customer-choice chip text"],
+	];
+	for (const [color, surface, where] of pairs) {
+		const ratio = contrast(color, surface);
+		assert.ok(ratio >= 4.5, `${where}: ${color} on ${surface} is ${ratio.toFixed(2)}:1, needs 4.5:1`);
+	}
+});
+
+test("control boundaries reach 3:1 non-text contrast (finding 193)", () => {
+	// The literal must stay in style.css — a revert to the old muted values
+	// (#bfa780 / #d8ded2) fails both this presence check and the ratio check.
+	const boundaries = [
+		// [css color literal, surfaces it sits on, what it bounds]
+		["#96702e", ["#faf3e5"], "pack chip border"],
+		["#7d8f7a", ["#fffefa", "#faf3e5"], "row / noted-tag pill borders"],
+	];
+	for (const [color] of boundaries) {
+		assert.ok(css.toLowerCase().includes(color), `${color} must be declared in style.css`);
+	}
+	for (const [color, surfacesFor, where] of boundaries) {
+		for (const surface of surfacesFor) {
+			const ratio = contrast(color, surface);
+			assert.ok(ratio >= 3, `${where}: ${color} on ${surface} is ${ratio.toFixed(2)}:1, needs 3:1 non-text`);
+		}
+	}
+});

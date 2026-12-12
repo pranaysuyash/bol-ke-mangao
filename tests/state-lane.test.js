@@ -24,6 +24,14 @@ test("the draft card holds one badge and it is the storage word", () => {
   assert.match(html.slice(badge, badge + 60), />NOT SAVED</);
 });
 
+test("a typed customer name or note uses the one record rule", () => {
+  // The typed path goes through the tested copy-sync seam, which reads the copy
+  // for that record and compares the whole record.
+  assert.match(app, /editCustomerField\(deviceCopies, \{\.\.\.currentCustomer, state\}/, "the typed path compares the whole record");
+  assert.match(app, /applyCustomerDetails\(currentCustomer, details, deviceCopy\(\)\)/, "the spoken path does the same");
+  assert.doesNotMatch(app, /deviceCopies\.forget\(currentCustomer\.uid\)/, "a detail edit keeps the copy and compares it");
+});
+
 test("the badge is written from the saved flag only", () => {
   assert.match(app, /\$\("save-state"\)\.textContent = state\.saved \? "SAVED ON DEVICE" : "NOT SAVED";/);
   assert.doesNotMatch(app, /AWAITING CLARIFICATION/, "a pending question is not a storage state");

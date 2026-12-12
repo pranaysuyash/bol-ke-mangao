@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -32,3 +33,20 @@ class TranscriptionFallbackTest(unittest.TestCase):
                 self.assertEqual(sum(results), 2)
                 self.assertFalse(reserve_cloud_call(path, calls, budget, 10))
             self.assertFalse(reserve_cloud_call(Path(directory) / 'missing' / 'ledger', 2, 100, 10))
+
+
+class PromptCatalogIndependenceTest(unittest.TestCase):
+    def test_prompt_names_no_catalog_sku(self):
+        source = Path(__file__).resolve().parent.parent.joinpath("asr/service.py").read_text()
+        self.assertIn("TRANSCRIPTION_PROMPT", source)
+        self.assertNotIn("chai or chini", source)
+        self.assertIn("ordered items", source)
+        # Stronger contract guard (finding 167 reconciliation): extract the
+        # prompt literal itself and reject every known SKU name or input
+        # synonym, so a reworded prompt cannot reintroduce stale vocabulary.
+        match = re.search(r"TRANSCRIPTION_PROMPT\s*=\s*'([^']+)'", source)
+        self.assertIsNotNone(match, "TRANSCRIPTION_PROMPT must stay a single-quoted literal")
+        prompt = match.group(1).lower()
+        for word in ("chai", "chini", "cheeni", "tea", "sugar", "shakkar",
+                     "namak", "besan", "jeera", "tata", "lipton"):
+            self.assertNotIn(word, prompt, f"prompt enumerates catalog vocabulary: {word}")

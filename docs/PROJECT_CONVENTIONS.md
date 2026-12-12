@@ -47,10 +47,18 @@ speech reliability. Do not describe the product as production-ready.
 
 ```sh
 npm test                      # node --test tests/*.test.js (the count is not fixed here)
+python3 -m unittest discover -s tests -p 'test_*.py'   # Python suite (unittest; pytest is not required)
 npm start                     # node server.js, 127.0.0.1:3000 by default
 docker compose up --build     # app + local speech service, port published on loopback
 (cd submission/pitch-refresh && npm run build)   # deck PPTX
 ```
+
+- Run the Python suite from the repository root with the unittest command above
+  (3 tests as of 11 December 2026). Running `python3 tests/test_transcription.py`
+  directly fails on the `asr` import because the script directory, not the root,
+  lands on `sys.path`; the module form (`python3 -m unittest tests.test_transcription`)
+  is equivalent. `tests/integration/asr-body-boundaries.py` is a container-only
+  script, not part of either suite.
 
 - The app has no dependencies. Do not run `npm install` at the repository root.
 - `HOST=0.0.0.0` is an explicit opt-in for LAN access. Keep the default loopback.
@@ -68,6 +76,9 @@ docker compose up --build     # app + local speech service, port published on lo
 | `public/restock-storage.js` | Restock storage snapshot semantics and `clearRestock` |
 | `public/app.js` | DOM, speech capture, playback, mode switching, save orchestration |
 | `public/ids.js` | Draft id creation with the insecure-context fallback |
+| `public/speech-text.js` | Spoken-word table (every catalog name needs an explicit Devanagari entry; test-guarded) and reply language marks |
+| `public/voice-errors.js` | Speech status/error/navigation strings, the fallback counter, capture guard and engine choice. One module carrying several small concerns: split at next touch, not as a rewrite (finding 164) |
+| `public/copy-sync.js`, `public/device-copy.js`, `public/draft-lock.js`, `public/draft-safety.js` | The device-copy store and the copy/lock/unsaved-work decisions beside storage. Contract edges (written(null), uid charset, the dead `बीस` entry) are recorded as backlog finding 165, not fixed ad hoc |
 | `public/index.html`, `public/style.css` | Markup and styles; Hindi text needs `lang` marks |
 | `server.js` | Static files, API, Origin check, bind resolution |
 | `asr/` | Local speech service (Docker only) |

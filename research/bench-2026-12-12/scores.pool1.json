@@ -1,0 +1,2523 @@
+{
+  "summary": {
+    "shruti": {
+      "exact": 7,
+      "miss": 20,
+      "clarification": 2,
+      "save-ok": 1,
+      "safe-reject": 20
+    },
+    "openai": {
+      "exact": 17,
+      "miss": 8,
+      "clarification": 3,
+      "save-ok": 2,
+      "safe-reject": 20
+    },
+    "whisper_base": {
+      "miss": 18,
+      "safe-reject": 12
+    },
+    "whisper_base_hi": {
+      "miss": 18,
+      "safe-reject": 12
+    },
+    "maya": {
+      "exact": 15,
+      "clarification": 2,
+      "miss": 12,
+      "save-ok": 1,
+      "safe-reject": 20
+    }
+  },
+  "detail": {
+    "01-kokoro.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के सौ ग्राम वाली चार पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "openai": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_base": {
+          "transcript": "چائی کی سو گراموالی چار پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چائی کی سو گراموالی چار پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        }
+      }
+    },
+    "01-lekha.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "उच्चायक इस सौ ग्राम वाले चार प्राकेत लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کی سو گرام بالے چار پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کی سو گرام بالے چار پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        }
+      }
+    },
+    "01-piper.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के सौ gram वाले चार packet लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "openai": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کے 100 gram والی چار پیکٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کے 100 gram والی چار پیکٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        }
+      }
+    },
+    "02-kokoro.wav": {
+      "utterance": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के पाँच सौ gram वाले दो packet लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "चाय के पांच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چائی کے پانچھ سو گراموالی دو پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چائی کے پانچھ سو گراموالی دو پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "02-lekha.wav": {
+      "utterance": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के पाँच सौ gram वाले दो प्राकृत लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "openai": {
+          "transcript": "चाय के 500 ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "اچھائے کے 5 ھو بھالے دو پاککٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "اچھائے کے 5 ھو بھالے دو پاککٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "02-piper.wav": {
+      "utterance": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के पाँच सौ gram वाले दो packet लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "चाय के 500 ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کے 500g والے دو پیکٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کے 500g والے دو پیکٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "03-kokoro.wav": {
+      "utterance": "चीनी एक किलो के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चीनी एक kilo के दो packet लिखा",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "openai": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چینی ایک کلو کے دو پیکٹ لکھا",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چینی ایک کلو کے دو پیکٹ لکھا",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        }
+      }
+    },
+    "03-lekha.wav": {
+      "utterance": "चीनी एक किलो के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चीनी एक खेलों के दो packet लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "openai": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چینی ایک کلو کے دو پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چینی ایک کلو کے دو پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        }
+      }
+    },
+    "03-piper.wav": {
+      "utterance": "चीनी एक किलो के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चीनी एक किलो के दो packet लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "openai": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چینی ایک کلو کے دو پیکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چینی ایک کلو کے دو پیکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        }
+      }
+    },
+    "04-kokoro.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के सौ gram वाली चार packet और पाँच सौ gram वाली दो packet लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "चाय के सौ ग्राम वाली चार पैकेट और पांच सौ ग्राम वाली दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چائکی سو گراموالی چار پیکیٹ اور پانچ سو گراموالی دو پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چائکی سو گراموالی چار پیکیٹ اور پانچ سو گراموالی دو پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "04-lekha.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय किस सौ gram वाले चार प्राकेट और पाँच सौ gram वाले दो प्राकेट लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "openai": {
+          "transcript": "छह सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کی 100 gram والے چار پاکٹ اور 500 gram والے 2 پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کی 100 gram والے چار پاکٹ اور 500 gram والے 2 پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "04-piper.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کے سوگرام والے چار پیکٹ اور 5 سوگرام والے دو پیکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کے سوگرام والے چار پیکٹ اور 5 سوگرام والے دو پیکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "05-kokoro.wav": {
+      "utterance": "चाय चार पैकेट।",
+      "engines": {
+        "shruti": {
+          "transcript": "jai charpekibd",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "चाय चार पैकेट।",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 500 gram wale?"
+        },
+        "whisper_base": {
+          "transcript": "چای چار پکید",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چای چار پکید",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय चार पैकेट",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 500 gram wale?"
+        }
+      }
+    },
+    "05-lekha.wav": {
+      "utterance": "चाय चार पैकेट।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय चार packet",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 500 gram wale?"
+        },
+        "openai": {
+          "transcript": "चाय चार पैकेट।",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 500 gram wale?"
+        },
+        "whisper_base": {
+          "transcript": "Chai Chai Paket.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Kaun sa pack size? 100 gram, 500 gram ya 1 kilo batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہی چاہت باکیت",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय चाट पैकेट",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        }
+      }
+    },
+    "05-piper.wav": {
+      "utterance": "चाय चार पैकेट।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय चार पैकेट",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 500 gram wale?"
+        },
+        "openai": {
+          "transcript": "चाय चार पैकेट।",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 500 gram wale?"
+        },
+        "whisper_base": {
+          "transcript": "I charge packet.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہی چار پکٹ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय चार पैकेट",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 500 gram wale?"
+        }
+      }
+    },
+    "06-kokoro.wav": {
+      "utterance": "ड्राफ्ट सेव करो।",
+      "engines": {
+        "shruti": {
+          "transcript": "ड्राप्त सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "ड्राफ्ट सेव करो।",
+          "outcome": "save-ok",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja."
+        },
+        "whisper_base": {
+          "transcript": "Drop to save Karo.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "Drop to save Karo.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "ड्राप्ट सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "06-lekha.wav": {
+      "utterance": "ड्राफ्ट सेव करो।",
+      "engines": {
+        "shruti": {
+          "transcript": "draft सेव करो",
+          "outcome": "save-ok",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja."
+        },
+        "openai": {
+          "transcript": "ग्राफ सेव करो।",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "transcript": "براف سے کرو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "براف سے کرو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "ग्राफ सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "06-piper.wav": {
+      "utterance": "ड्राफ्ट सेव करो।",
+      "engines": {
+        "shruti": {
+          "transcript": "jaft सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "ड्राफ्ट सेव करो।",
+          "outcome": "save-ok",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja."
+        },
+        "whisper_base": {
+          "transcript": "Jhaft Sivkar al.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "Jhaft Sivkar al.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "ड्राफ्ट सेव करो",
+          "outcome": "save-ok",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja."
+        }
+      }
+    },
+    "07-kokoro.wav": {
+      "utterance": "नमक के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "2 packet namak. Namak catalog mein nahi hai. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "नमक के दो पैकेट लिखो।",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "2 packet namak. Namak catalog mein nahi hai. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "transcript": "نمک کے دو پیکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "نمک کے دو پیکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "2 packet namak. Namak catalog mein nahi hai. Koi badlav nahi hua."
+        }
+      }
+    },
+    "07-lekha.wav": {
+      "utterance": "नमक के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "नमक के दो packet लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "2 packet namak. Namak catalog mein nahi hai. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "नमक के दो पैकेट लिखो।",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "2 packet namak. Namak catalog mein nahi hai. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "transcript": "نمک کے دو پاکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "نمک کے دو پاکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "2 packet namak. Namak catalog mein nahi hai. Koi badlav nahi hua."
+        }
+      }
+    },
+    "07-piper.wav": {
+      "utterance": "नमक के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "नमक के दो packet लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "2 packet namak. Namak catalog mein nahi hai. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "नमक के दो पैकेट लिखो।",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "2 packet namak. Namak catalog mein nahi hai. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "transcript": "نمق کے دو پیکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "نمق کے دو پیکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "2 packet namak. Namak catalog mein nahi hai. Koi badlav nahi hua."
+        }
+      }
+    },
+    "08-kokoro.wav": {
+      "utterance": "चाय के चार नहीं छह कर दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के चार नहीं छह कर दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "openai": {
+          "transcript": "चाय के चार नहीं छह कर दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "whisper_base": {
+          "transcript": "چائکی چار نہیں چھہ کر دو۔",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چائکی چار نہیں چھہ کر دو۔",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के चार नहीं छह कर दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        }
+      }
+    },
+    "08-lekha.wav": {
+      "utterance": "चाय के चार नहीं छह कर दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के चार नहीं छः कर दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "openai": {
+          "transcript": "चाय के चार नहीं छह कर दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کے چار نہیں چھے کر دو",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کے چار نہیں چھے کر دو",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय के चार नहीं छः कर दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        }
+      }
+    },
+    "08-piper.wav": {
+      "utterance": "चाय के चार नहीं छह कर दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के चार नहीं छः कर दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "openai": {
+          "transcript": "चाय के चार नहीं छह कर दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "whisper_base": {
+          "transcript": "چاہی کچار نہیں چھے کر دو",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہی کچار نہیں چھے کر دو",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "चाय की चार नहीं छह कर दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        }
+      }
+    },
+    "09-kokoro.wav": {
+      "utterance": "दस पैकेट और जोड़ दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "दस पैकेट और जोड़ दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "transcript": "10 PAKET OR JORDO",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "10 PAKET OR JORDO",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "09-lekha.wav": {
+      "utterance": "दस पैकेट और जोड़ दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "दस packet और जोर दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "दस पैकेट और जोड़ दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "transcript": "this packet or Jordan.",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "this packet or Jordan.",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "09-piper.wav": {
+      "utterance": "दस पैकेट और जोड़ दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "दस पैकेट और जोड़ दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "transcript": "thus packet or Jordo.",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "thus packet or Jordo.",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "10-kokoro.wav": {
+      "utterance": "पहला वाला हटा दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "पहला वाला हटा दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "transcript": "پہلا والا ہتا دو",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "پہلا والا ہتا دو",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "10-lekha.wav": {
+      "utterance": "पहला वाला हटा दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "पहला वाला हटा दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "transcript": "فهلا بلاحة دعو",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "پہلہ بہلہ حدادو",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "10-piper.wav": {
+      "utterance": "पहला वाला हटा दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "पहला वाला हटा दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "transcript": "پہلا والا ہتا دو",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "پہلا والا ہتا دو",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "maya": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "row-26.wav": {
+      "utterance": "(human row)",
+      "engines": {
+        "shruti": {
+          "transcript": "हाँ हाँ बिल्कुल वह हमें film का जुकान है तो",
+          "outcome": "human-row (transcript only)"
+        },
+        "openai": {
+          "transcript": "हाँ हाँ बिल्कुल, हमें फ्लावर की दुकान है तो।",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base": {
+          "transcript": "ہاں ہاں گلکہ ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہا",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base_hi": {
+          "transcript": "ہاں ہاں گلکہ ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہا",
+          "outcome": "human-row (transcript only)"
+        },
+        "maya": {
+          "transcript": "हाँ हाँ बिल्कुल बो हमें फ़िल्म की दुकान है तो",
+          "outcome": "human-row (transcript only)"
+        }
+      }
+    },
+    "row-34.wav": {
+      "utterance": "(human row)",
+      "engines": {
+        "shruti": {
+          "transcript": "तो तो हई हर एक phone की quality अलग अलग होती है अरे दुकानों में quality अलग है इसका phone का price भी अलग होता है हम लोग का कि हम लोग का दुकान मतलब कि main road पर है तो चलता है तो हमेशा आती है हम लोग उन्हें तो ऐसी महंगा मिलता है",
+          "outcome": "human-row (transcript only)"
+        },
+        "openai": {
+          "transcript": "तो हर फोन की क्वालिटी अलग-अलग होती है। हर दुकानों में क्वालिटी अलग है, उसका फोन का प्राइस भी अलग होता है। हम लोग का दुकान मतलब कि मेन रोड पे है, तो चलता है, तो हमेशा आते हैं हम लोगों ने, तो ऐसी महंगा मिलता है।",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base": {
+          "transcript": "तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base_hi": {
+          "transcript": "तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं",
+          "outcome": "human-row (transcript only)"
+        },
+        "maya": {
+          "transcript": "तो तो हर हर एक फ़ोन की क्वालिटी अलग अलग होती है हर दुकानों में क्वालिटी अलग है उसका फ़ोन का प्राइस भी अलग होता है हम लोग का कि हम लोग का दुकान मतलब कि मेन रोड पर है तो चलता है तो हमेशा आते हैं सब लोगों ने तो ऐसे ही महँगा मिलता है",
+          "outcome": "human-row (transcript only)"
+        }
+      }
+    },
+    "row-38.wav": {
+      "utterance": "(human row)",
+      "engines": {
+        "shruti": {
+          "transcript": "नहीं पहले बात कह रहे हैं कि जैसे आपको फूल लेना है तो एक मतलब दिनुकान है मेरे पास वो ज़्यादा मुर्ग मुर्ग सस्ता रहता है मतलब कि आठ से दो हज़ार करके मिल जाएगा आपको है वह लेना है तो वह नीचे मतलब",
+          "outcome": "human-row (transcript only)"
+        },
+        "openai": {
+          "transcript": "मेरे पास खबर है कि जैसे आपको फूल लेना है, तो एक दुकान है मेरे पास, वो ज़्यादा बहुत सस्ता देता है। मतलब कि आठ से नौ हज़ार तक में जाएगा आपको। तो वहाँ लीजिए।",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base": {
+          "transcript": "यह परे तरे तरे हैं तरे तरे हैं तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तर",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base_hi": {
+          "transcript": "यह परे तरे तरे हैं तरे तरे हैं तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तर",
+          "outcome": "human-row (transcript only)"
+        },
+        "maya": {
+          "transcript": "ये पहले बात कह रहे हैं कि जैसे आपको फूल लेना है तो एक बगल में दुकान है मेरे पास वो ज़्यादा बहुत सस्ता देता है मतलब कि आठ से नौ हज़ार तक मिल जाएगा आपको फूल लेना है तो वहाँ लीजिए मगर",
+          "outcome": "human-row (transcript only)"
+        }
+      }
+    },
+    "01-fishk.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "charger so gromme oh it s your packet wicker",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "चाइके, सौ ग्राम वाले चार पैकेट लिखो।",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम और चार पैकेट में खाओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        }
+      }
+    },
+    "01-fishn.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "chek is so granully cheer packet licko",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "Chai ke sau gram wale चार पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "छः के सौ ग्राम वाले चार पैकेट लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "02-fishk.wav": {
+      "utterance": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "trike a punch so grow molly don t pack it reco",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट रखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        }
+      }
+    },
+    "02-fishn.wav": {
+      "utterance": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "chike a punch so groan molly don t pack it lick ho",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखाओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        }
+      }
+    },
+    "03-fishk.wav": {
+      "utterance": "चीनी एक किलो के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "जी नहीं एक चलो कि दो pack इतने को",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "जिमी, एक किलो के दो पैकेट लिखो।",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        }
+      }
+    },
+    "03-fishn.wav": {
+      "utterance": "चीनी एक किलो के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "chenee egg kilo kettle packet licko",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "छीनी एक खिलो खेत्तो पैकेट लिख हो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "04-fishk.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "check a sole ground वाले चार packet और पांच sole ground वाले दो packet लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "Chai ke sau gram wale चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "04-fishn.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "chi kiss so grandmully chi paket or punch so grandmully don t paket licko",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "Chai ke so gram wali chaar packet aur paanch, so gram wali do packet likho.",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "05-fishk.wav": {
+      "utterance": "चाय चार पैकेट।",
+      "engines": {
+        "shruti": {
+          "transcript": "try to a packet",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "Try to unpack it.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "छः छः पैकेट",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "05-fishn.wav": {
+      "utterance": "चाय चार पैकेट।",
+      "engines": {
+        "shruti": {
+          "transcript": "छाई छाप थे के",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Saaf nahi suna. Phir se boliye."
+        },
+        "openai": {
+          "transcript": "Chai, charpaykin.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ka pack aur quantity dobara batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "छाई छाप फेंके",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "06-fishk.wav": {
+      "utterance": "ड्राफ्ट सेव करो।",
+      "engines": {
+        "shruti": {
+          "transcript": "truft safe carol",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "Draft saved, Karo.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "ड्राफ्ट सेव कराओ",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Saaf nahi samajh aaya. Koi badlav nahi hua."
+        }
+      }
+    },
+    "06-fishn.wav": {
+      "utterance": "ड्राफ्ट सेव करो।",
+      "engines": {
+        "shruti": {
+          "transcript": "draft save curl",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Saaf nahi samajh aaya. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "Giraffe, save Kuro.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "ड्राफ्ट सेव खराब",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Saaf nahi samajh aaya. Koi badlav nahi hua."
+        }
+      }
+    },
+    "07-fishk.wav": {
+      "utterance": "नमक के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "namak keddho packet with how",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "नमक के दो पैकेट लिखो।",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "2 packet namak. Namak catalog mein nahi hai. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "नमक के दो पैकेट रखाओ",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "07-fishn.wav": {
+      "utterance": "नमक के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "nam a kettle packet lick ho",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "नमक है तो पैकेट लिखो।",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "नमक हेतो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "08-fishk.wav": {
+      "utterance": "चाय के चार नहीं छह कर दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "did i get your knee chucker though",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "जाएंगे चार नहीं जगह दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "जाएंगे चार नहीं जाकर दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "08-fishn.wav": {
+      "utterance": "चाय के चार नहीं छह कर दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "छाए के छाड़ नहीं छेड़ कर दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "छाय के छार नहीं छेड़तो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "छाए के छार नहीं छै खरत",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "09-fishk.wav": {
+      "utterance": "दस पैकेट और जोड़ दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "thus packet or judo",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "दस पैकेट और जोड़ दो।",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "09-fishn.wav": {
+      "utterance": "दस पैकेट और जोड़ दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "thus packet are jored though",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "That's Packard are jord though.",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "10-fishk.wav": {
+      "utterance": "पहला वाला हटा दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "pay on the mallah hatha though",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "Tell him about Lahata, though.",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "त्यहाँ न बाबा हटा दो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    },
+    "10-fishn.wav": {
+      "utterance": "पहला वाला हटा दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "फैलावा लहछा तो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "openai": {
+          "transcript": "天啊，我了很差的。",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "फैला वाला हत्था तो",
+          "outcome": "safe-reject",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ka pack aur kitne packet batayein."
+        }
+      }
+    }
+  }
+}

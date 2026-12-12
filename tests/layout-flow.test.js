@@ -120,3 +120,70 @@ test("the markup keeps the banner before the record card", async () => {
   assert.ok(intro >= 0 && voice >= 0);
   assert.ok(intro < voice, "the intro section must stay before the record card in the DOM");
 });
+
+// Finding 92 follow-up (C-06): the draft card starts below the record card at
+// phone widths by design (task order), so draft state stays visible in a fixed
+// bar instead of forcing the card into the first screen.
+test("the draft-status bar is fixed, clears the home indicator, and jumps to the draft", async () => {
+  const html = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
+  assert.match(html, /id="draft-status-text"/);
+  assert.match(html, /class="draft-status-link" href="#order-card"/);
+  assert.match(html, /<section class="order card" id="order-card" tabindex="-1">/);
+  const bar = rule(css, ".draft-status");
+  assert.match(bar, /position: fixed;/);
+  assert.match(bar, /bottom: 0;/);
+  assert.match(bar, /env\(safe-area-inset-bottom/);
+  assert.match(rule(css, ".draft-status-link"), /min-height: 44px;/);
+  // Room at the foot of the page so the bar never covers the last controls.
+  assert.match(rule(css, "main"), /padding-bottom:/);
+});
+
+// One state lane: the bar text is written by render() from the same state as
+// the save badge, and it is not a live region competing with #status.
+test("the draft-status bar reads the render state and stays out of the live channels", async () => {
+  const html = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
+  const app = await readFile(new URL("../public/app.js", import.meta.url), "utf8");
+  assert.match(app, /\$\("draft-status-text"\)\.textContent = `\$\{statusItems\}/);
+  const barTag = html.match(/<div class="draft-status"[^>]*>/)?.[0] ?? "";
+  assert.ok(barTag, "the draft-status bar exists");
+  assert.doesNotMatch(barTag, /aria-live|role="status"/, "the bar is not a live channel");
+  assert.match(html, /id="status" role="status"/, "the record card keeps its status line");
+});
+
+// Finding 184: the hand-off block is device plumbing, not task content — it
+// renders only when there is a draft worth copying or exporting, mirroring
+// the #saved-data gate. Council 5 measured 241 px of hand-off plumbing
+// inside the empty fresh draft card (38% of the card) before this gate.
+test("the draft-handoff block gates on draft content like the other new blocks", async () => {
+  const html = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../public/style.css", import.meta.url), "utf8");
+  const app = await readFile(new URL("../public/app.js", import.meta.url), "utf8");
+  assert.match(
+    app,
+    /\$\("draft-handoff"\)\.hidden = !\(state\.rows\.length > 0 \|\| \(customer && \(currentCustomer\.name \|\| currentCustomer\.note\)\)\);/,
+    "render() must gate #draft-handoff on rows or captured customer details",
+  );
+  // The block's flex display would defeat the hidden attribute without the
+  // explicit [hidden] guard — the same rule .saved-data needs. Tier-4 pair:
+  // docs/evidence/finding-184-handoff-{fresh,draft}-390.png.
+  assert.match(html, /<div id="draft-handoff" class="draft-handoff">/);
+  assert.match(css, /\.draft-handoff\[hidden\] \{ display: none; \}/);
+});
+
+// Finding 189: replaceChildren destroys the focused control, so every row
+// edit (Remove, noted Add/Remove, pack chip) drops keyboard focus to <body>
+// (Tier-4 measured by Council 5: document.activeElement === BODY after a
+// focused Remove click). The render paths must capture where focus lived and
+// restore it to the successor row, chip, or the container itself.
+test("row-level re-renders restore keyboard focus (finding 189)", async () => {
+  const html = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
+  const app = await readFile(new URL("../public/app.js", import.meta.url), "utf8");
+  for (const id of ["items", "request-actions", "customer-list"]) {
+    const tag = html.match(new RegExp(`<(?:ul|div)[^>]*id="${id}"[^>]*>`))?.[0] ?? "";
+    assert.ok(tag, `${id} exists`);
+    assert.match(tag, /tabindex="-1"/, `${id} is a focus fallback target`);
+  }
+  assert.match(app, /focusInItems|focusItemsIndex/, "renderOrderItems captures item-list focus");
+  assert.match(app, /focusInActions/, "renderOrderItems captures pack-chip focus");
+  assert.match(app, /focusInList/, "the customer list render captures chip focus");
+});

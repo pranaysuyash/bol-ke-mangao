@@ -1,6 +1,7 @@
 import {initialState, validateSaved} from './engine.js';
 
-const key = 'bol-ke-mangao-draft';
+export const restockKey = 'bol-ke-mangao-draft';
+const key = restockKey;
 
 // A malformed or unreadable saved draft must never be replaced by an empty one.
 export function readRestock(storage) {

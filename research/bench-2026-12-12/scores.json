@@ -1,0 +1,3456 @@
+{
+  "summary": {
+    "shruti": {
+      "exact": 15,
+      "miss": 27,
+      "clarification": 2,
+      "save-ok": 1,
+      "safe-reject": 5
+    },
+    "openai": {
+      "exact": 27,
+      "miss": 13,
+      "clarification": 3,
+      "save-ok": 2,
+      "safe-reject": 5
+    },
+    "whisper_base": {
+      "miss": 27,
+      "safe-reject": 3
+    },
+    "whisper_base_hi": {
+      "miss": 27,
+      "safe-reject": 3
+    },
+    "maya": {
+      "exact": 26,
+      "clarification": 3,
+      "miss": 15,
+      "save-ok": 1,
+      "safe-reject": 5
+    },
+    "whisper_turbo": {
+      "exact": 14,
+      "miss": 28,
+      "clarification": 2,
+      "save-ok": 1,
+      "safe-reject": 5
+    },
+    "indicconformer": {
+      "exact": 18,
+      "miss": 26,
+      "clarification": 1,
+      "safe-reject": 5
+    }
+  },
+  "detail": {
+    "01-kokoro.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के सौ ग्राम वाली चार पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "openai": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_base": {
+          "transcript": "چائی کی سو گراموالی چار پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چائی کی سو گراموالی چار پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाई के 100 ग्राम वाले 4 पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "indicconformer": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        }
+      }
+    },
+    "01-lekha.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "उच्चायक इस सौ ग्राम वाले चार प्राकेत लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کی سو گرام بالے چار پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کی سو گرام بالے چار پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाय की 100 ग्राम वाले चार पैकेट लिखो.",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "indicconformer": {
+          "transcript": "चाय किस्सो ग्राम वाले चार पैकेट लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "01-piper.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के सौ gram वाले चार packet लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "openai": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کے 100 gram والی چار پیکٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کے 100 gram والی چار پیکٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाय के 100 ग्राम वाले 4 पैकेट लिखो.",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "indicconformer": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        }
+      }
+    },
+    "02-kokoro.wav": {
+      "utterance": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के पाँच सौ gram वाले दो packet लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "चाय के पांच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چائی کے پانچھ سو گراموالی دو پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چائی کے پانچھ سو گراموالی دو پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाई के 500 ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "indicconformer": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "02-lekha.wav": {
+      "utterance": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के पाँच सौ gram वाले दो प्राकृत लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "चाय के 500 ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "اچھائے کے 5 ھو بھالے دو پاککٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "اچھائے کے 5 ھو بھالے دو پاککٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाय के 500 ग्राम वाले दो पैकेट लिखो.",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "indicconformer": {
+          "transcript": "चाय के पांच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "02-piper.wav": {
+      "utterance": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के पाँच सौ gram वाले दो packet लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "चाय के 500 ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کے 500g والے دو پیکٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کے 500g والے دو پیکٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाय के 500 ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "indicconformer": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "03-kokoro.wav": {
+      "utterance": "चीनी एक किलो के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चीनी एक kilo के दो packet लिखा",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چینی ایک کلو کے دو پیکٹ لکھا",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چینی ایک کلو کے دو پیکٹ لکھا",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "indicconformer": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        }
+      }
+    },
+    "03-lekha.wav": {
+      "utterance": "चीनी एक किलो के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चीनी एक खेलों के दो packet लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چینی ایک کلو کے دو پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چینی ایک کلو کے دو پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चीनी एक किलो के दो पाकेट लिखो.",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "indicconformer": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        }
+      }
+    },
+    "03-piper.wav": {
+      "utterance": "चीनी एक किलो के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चीनी एक किलो के दो packet लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "openai": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چینی ایک کلو کے دو پیکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چینی ایک کلو کے دو پیکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो.",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "indicconformer": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        }
+      }
+    },
+    "04-kokoro.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के सौ gram वाली चार packet और पाँच सौ gram वाली दो packet लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "चाय के सौ ग्राम वाली चार पैकेट और पांच सौ ग्राम वाली दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چائکی سو گراموالی چار پیکیٹ اور پانچ سو گراموالی دو پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چائکی سو گراموالی چار پیکیٹ اور پانچ سو گراموالی دو پیکیٹ لکھو.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाय की 100 ग्राम वाली 4 पेकीट और 500 ग्राम वाली 2 पेकीट लिखू।",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "04-lekha.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय किस सौ gram वाले चार प्राकेट और पाँच सौ gram वाले दो प्राकेट लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "छह सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کی 100 gram والے چار پاکٹ اور 500 gram والے 2 پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کی 100 gram والے چار پاکٹ اور 500 gram والے 2 پاکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाय की 100 ग्राम वाले 4 पैकेट और 500 ग्राम वाले 2 पैकेट लिखो.",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "indicconformer": {
+          "transcript": "चाय किस सौ ग्राम वाले चार पैकेट और पांच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "04-piper.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کے سوگرام والے چار پیکٹ اور 5 سوگرام والے دو پیکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کے سوگرام والے چار پیکٹ اور 5 سوگرام والے دو پیکٹ لکھو",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाहे के 100 ग्राम वाले 4 पैकेट और 500 ग्राम वाले 2 पैकेट लिखो.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पांच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "05-kokoro.wav": {
+      "utterance": "चाय चार पैकेट।",
+      "engines": {
+        "shruti": {
+          "transcript": "jai charpekibd",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "चाय चार पैकेट।",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 250 gram wale ya 500 gram wale?"
+        },
+        "whisper_base": {
+          "transcript": "چای چار پکید",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چای چار پکید",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय चार पैकेट",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 250 gram wale ya 500 gram wale?"
+        },
+        "whisper_turbo": {
+          "transcript": "चाई चार पेकीट",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 250 gram wale ya 500 gram wale?"
+        },
+        "indicconformer": {
+          "transcript": "चाय चार पैकेटथ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "05-lekha.wav": {
+      "utterance": "चाय चार पैकेट।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय चार packet",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 250 gram wale ya 500 gram wale?"
+        },
+        "openai": {
+          "transcript": "चाय चार पैकेट।",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 250 gram wale ya 500 gram wale?"
+        },
+        "whisper_base": {
+          "transcript": "Chai Chai Paket.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Kaun sa pack size? 100 gram, 250 gram, 500 gram, 1 kilo, 500 ml, 1 litre, 5 wala, 10 wala ya 5 kilo batayein."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہی چاہت باکیت",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय चाट पैकेट",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "चाइचार पाकिट",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "चाय चार पऐकेट",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "05-piper.wav": {
+      "utterance": "चाय चार पैकेट।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय चार पैकेट",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 250 gram wale ya 500 gram wale?"
+        },
+        "openai": {
+          "transcript": "चाय चार पैकेट।",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 250 gram wale ya 500 gram wale?"
+        },
+        "whisper_base": {
+          "transcript": "I charge packet.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہی چار پکٹ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय चार पैकेट",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 250 gram wale ya 500 gram wale?"
+        },
+        "whisper_turbo": {
+          "transcript": "चाहे चार पैकेट",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "4 packet चाहे. चाहे catalog mein nahi hai. Koi badlav nahi hua. Add kar dun?"
+        },
+        "indicconformer": {
+          "transcript": "चाय चार पैकेट",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "100 gram wale ya 250 gram wale ya 500 gram wale?"
+        }
+      }
+    },
+    "06-kokoro.wav": {
+      "utterance": "ड्राफ्ट सेव करो।",
+      "engines": {
+        "shruti": {
+          "transcript": "ड्राप्त सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "ड्राफ्ट सेव करो।",
+          "outcome": "save-ok",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja."
+        },
+        "whisper_base": {
+          "transcript": "Drop to save Karo.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "Drop to save Karo.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "ड्राप्ट सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "Draft सेव करो",
+          "outcome": "save-ok",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja."
+        },
+        "indicconformer": {
+          "transcript": "ड्राप्ट सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "06-lekha.wav": {
+      "utterance": "ड्राफ्ट सेव करो।",
+      "engines": {
+        "shruti": {
+          "transcript": "draft सेव करो",
+          "outcome": "save-ok",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja."
+        },
+        "openai": {
+          "transcript": "ग्राफ सेव करो।",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "transcript": "براف سے کرو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "براف سے کرو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "ग्राफ सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "ग्राफ्ट सेव करो.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "ड्राफ्ट सवे करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "06-piper.wav": {
+      "utterance": "ड्राफ्ट सेव करो।",
+      "engines": {
+        "shruti": {
+          "transcript": "jaft सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "ड्राफ्ट सेव करो।",
+          "outcome": "save-ok",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja."
+        },
+        "whisper_base": {
+          "transcript": "Jhaft Sivkar al.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "Jhaft Sivkar al.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "ड्राफ्ट सेव करो",
+          "outcome": "save-ok",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan ki list isi device par save ho gayi. Sharma ji ko order nahi bheja."
+        },
+        "whisper_turbo": {
+          "transcript": "जाफ्ट सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "ड्राफ़्ट सेव करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "07-kokoro.wav": {
+      "utterance": "नमक के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "openai": {
+          "transcript": "नमक के दो पैकेट लिखो।",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "whisper_base": {
+          "transcript": "نمک کے دو پیکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "نمک کے دو پیکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "whisper_turbo": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "indicconformer": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        }
+      }
+    },
+    "07-lekha.wav": {
+      "utterance": "नमक के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "नमक के दो packet लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "openai": {
+          "transcript": "नमक के दो पैकेट लिखो।",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "whisper_base": {
+          "transcript": "نمک کے دو پاکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "نمک کے دو پاکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "whisper_turbo": {
+          "transcript": "नमक के दो काकेट लिखो.",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        }
+      }
+    },
+    "07-piper.wav": {
+      "utterance": "नमक के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "नमक के दो packet लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "openai": {
+          "transcript": "नमक के दो पैकेट लिखो।",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "whisper_base": {
+          "transcript": "نمق کے دو پیکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "نمق کے دو پیکٹ لکھو",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "whisper_turbo": {
+          "transcript": "नमक के दू पैकेट लिखो.",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "नमक के दो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        }
+      }
+    },
+    "08-kokoro.wav": {
+      "utterance": "चाय के चार नहीं छह कर दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के चार नहीं छह कर दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        },
+        "openai": {
+          "transcript": "चाय के चार नहीं छह कर दो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        },
+        "whisper_base": {
+          "transcript": "چائکی چار نہیں چھہ کر دو۔",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چائکی چار نہیں چھہ کر دو۔",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के चार नहीं छह कर दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाय के चार नहीं चह कर दो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "चाय के चार नहीं छह कर दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        }
+      }
+    },
+    "08-lekha.wav": {
+      "utterance": "चाय के चार नहीं छह कर दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के चार नहीं छः कर दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        },
+        "openai": {
+          "transcript": "चाय के चार नहीं छह कर दो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        },
+        "whisper_base": {
+          "transcript": "چاہے کے چار نہیں چھے کر دو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہے کے چار نہیں چھے کر دو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय के चार नहीं छः कर दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाय के चार नहीं चेक कर दो.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "चाय के चार नहीं छे कर दो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "08-piper.wav": {
+      "utterance": "चाय के चार नहीं छह कर दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "चाय के चार नहीं छः कर दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        },
+        "openai": {
+          "transcript": "चाय के चार नहीं छह कर दो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        },
+        "whisper_base": {
+          "transcript": "چاہی کچار نہیں چھے کر دو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "چاہی کچار نہیں چھے کر دو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "चाय की चार नहीं छह कर दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाय के चार नहीं चे कर दो.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "चाय कि चार नहीं छह कर दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              6
+            ]
+          ],
+          "reply": "100 gram chai ke 6 packet."
+        }
+      }
+    },
+    "09-kokoro.wav": {
+      "utterance": "दस पैकेट और जोड़ दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "openai": {
+          "transcript": "दस पैकेट और जोड़ दो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "whisper_base": {
+          "transcript": "10 PAKET OR JORDO",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "10 PAKET OR JORDO",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "indicconformer": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        }
+      }
+    },
+    "09-lekha.wav": {
+      "utterance": "दस पैकेट और जोड़ दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "दस packet और जोर दो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "दस पैकेट और जोड़ दो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "whisper_base": {
+          "transcript": "this packet or Jordan.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "this packet or Jordan.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "10 पैकेट और जोर दो.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "दस पकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        }
+      }
+    },
+    "09-piper.wav": {
+      "utterance": "दस पैकेट और जोड़ दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "openai": {
+          "transcript": "दस पैकेट और जोड़ दो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "whisper_base": {
+          "transcript": "thus packet or Jordo.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "thus packet or Jordo.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "indicconformer": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        }
+      }
+    },
+    "10-kokoro.wav": {
+      "utterance": "पहला वाला हटा दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "पहला वाला हटा दो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "پہلا والا ہتا دو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "پہلا والا ہتا دو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "indicconformer": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "10-lekha.wav": {
+      "utterance": "पहला वाला हटा दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "पहला वाला हटा दो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "فهلا بلاحة دعو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "پہلہ بہلہ حدادو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "पहला बाला हतादो.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "10-piper.wav": {
+      "utterance": "पहला वाला हटा दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "openai": {
+          "transcript": "पहला वाला हटा दो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "transcript": "پہلا والا ہتا دو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base_hi": {
+          "transcript": "پہلا والا ہتا دو",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "maya": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        },
+        "indicconformer": {
+          "transcript": "पहला वाला हटा दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "500 gram chai ke 2 packet."
+        }
+      }
+    },
+    "row-26.wav": {
+      "utterance": "(human row)",
+      "engines": {
+        "shruti": {
+          "transcript": "हाँ हाँ बिल्कुल वह हमें film का जुकान है तो",
+          "outcome": "human-row (transcript only)"
+        },
+        "openai": {
+          "transcript": "हाँ हाँ बिल्कुल, हमें फ्लावर की दुकान है तो।",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base": {
+          "transcript": "ہاں ہاں گلکہ ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہا",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base_hi": {
+          "transcript": "ہاں ہاں گلکہ ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہاں ہا",
+          "outcome": "human-row (transcript only)"
+        },
+        "maya": {
+          "transcript": "हाँ हाँ बिल्कुल बो हमें फ़िल्म की दुकान है तो",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_turbo": {
+          "transcript": "हाँ हाँ विल्कूस वो हमें फ्लान के जोगान है तो",
+          "outcome": "human-row (transcript only)"
+        },
+        "indicconformer": {
+          "transcript": "हाँ हाँ बिल्कुल हमें पूलंम की दुकान है तो",
+          "outcome": "human-row (transcript only)"
+        }
+      }
+    },
+    "row-34.wav": {
+      "utterance": "(human row)",
+      "engines": {
+        "shruti": {
+          "transcript": "तो तो हई हर एक phone की quality अलग अलग होती है अरे दुकानों में quality अलग है इसका phone का price भी अलग होता है हम लोग का कि हम लोग का दुकान मतलब कि main road पर है तो चलता है तो हमेशा आती है हम लोग उन्हें तो ऐसी महंगा मिलता है",
+          "outcome": "human-row (transcript only)"
+        },
+        "openai": {
+          "transcript": "तो हर फोन की क्वालिटी अलग-अलग होती है। हर दुकानों में क्वालिटी अलग है, उसका फोन का प्राइस भी अलग होता है। हम लोग का दुकान मतलब कि मेन रोड पे है, तो चलता है, तो हमेशा आते हैं हम लोगों ने, तो ऐसी महंगा मिलता है।",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base": {
+          "transcript": "तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base_hi": {
+          "transcript": "तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं तो हैं",
+          "outcome": "human-row (transcript only)"
+        },
+        "maya": {
+          "transcript": "तो तो हर हर एक फ़ोन की क्वालिटी अलग अलग होती है हर दुकानों में क्वालिटी अलग है उसका फ़ोन का प्राइस भी अलग होता है हम लोग का कि हम लोग का दुकान मतलब कि मेन रोड पर है तो चलता है तो हमेशा आते हैं सब लोगों ने तो ऐसे ही महँगा मिलता है",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_turbo": {
+          "transcript": "तो हरी फून के क्वाल्टी अलग होती है, दुकानें के फून का प्राइस भी अलग होता है, अमनों का दुकान में ब्लग की में रोड पे है, तो चलता है, तो हमें साथ हैं कि अब लोगों ने, तो ऐसी मांगा मिलता है",
+          "outcome": "human-row (transcript only)"
+        },
+        "indicconformer": {
+          "transcript": "तो तो हर हर एक फ़ोन की क्वालिटी अलग अलग होती है हरे दुकानों में क्वालिटी अलग है उसका फ़ोन का प्राइस भी अलग होता है हम लोग का हम लोग का दुकान मतलब कि मेन रोड पे है तो चलता है तो हमेशा आते हैं सब लोगों तो ऐसे ही महंगा मिलता है",
+          "outcome": "human-row (transcript only)"
+        }
+      }
+    },
+    "row-38.wav": {
+      "utterance": "(human row)",
+      "engines": {
+        "shruti": {
+          "transcript": "नहीं पहले बात कह रहे हैं कि जैसे आपको फूल लेना है तो एक मतलब दिनुकान है मेरे पास वो ज़्यादा मुर्ग मुर्ग सस्ता रहता है मतलब कि आठ से दो हज़ार करके मिल जाएगा आपको है वह लेना है तो वह नीचे मतलब",
+          "outcome": "human-row (transcript only)"
+        },
+        "openai": {
+          "transcript": "मेरे पास खबर है कि जैसे आपको फूल लेना है, तो एक दुकान है मेरे पास, वो ज़्यादा बहुत सस्ता देता है। मतलब कि आठ से नौ हज़ार तक में जाएगा आपको। तो वहाँ लीजिए।",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base": {
+          "transcript": "यह परे तरे तरे हैं तरे तरे हैं तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तर",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_base_hi": {
+          "transcript": "यह परे तरे तरे हैं तरे तरे हैं तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तरे तर",
+          "outcome": "human-row (transcript only)"
+        },
+        "maya": {
+          "transcript": "ये पहले बात कह रहे हैं कि जैसे आपको फूल लेना है तो एक बगल में दुकान है मेरे पास वो ज़्यादा बहुत सस्ता देता है मतलब कि आठ से नौ हज़ार तक मिल जाएगा आपको फूल लेना है तो वहाँ लीजिए मगर",
+          "outcome": "human-row (transcript only)"
+        },
+        "whisper_turbo": {
+          "transcript": "पहरे हैं तो आपको फूल लेना है तो इक बगद में उकान है मेरे पास ज्यादा मुख्ट सस्ता जेता है अलों कि आज से नोहजार सब्सक्राइब को लेना तुमान इसे मज़ा रहा है",
+          "outcome": "human-row (transcript only)"
+        },
+        "indicconformer": {
+          "transcript": "नहीं पहले बात कह रहे हैं कि जैसे आपको फ़ोन लेना है तो एक दुकान है मेरे पास वो ज़्यादा बहुत सस्ता रहता है मतलब कि आठ से नौ हज़ार तक मिल जाएगा आपको फ़ोन वो लेना है तो म लीजिए मगर",
+          "outcome": "human-row (transcript only)"
+        }
+      }
+    },
+    "01-fishk.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "charger so gromme oh it s your packet wicker",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "चाइके, सौ ग्राम वाले चार पैकेट लिखो।",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम और चार पैकेट में खाओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "चाइक वो जो ग्राम वाल अचार पकेट लिको",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "सौ ग्रामारट वेक",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "01-fishn.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "chek is so granully cheer packet licko",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "Chai ke sau gram wale चार पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "छः के सौ ग्राम वाले चार पैकेट लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "चाहिके सो ग्रामा ले चाहर पके लेको",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "छाय के सौ ग्राम मालट छार पैकेट लिखओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "02-fishk.wav": {
+      "utterance": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "trike a punch so grow molly don t pack it reco",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट रखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "चाइके पंच, सो ग्राम वाले, दो पकेट लको",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "चाय के पांच सौ ग्राम मवाई दो पैकेट रखाओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "02-fishn.wav": {
+      "utterance": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "chike a punch so groan molly don t pack it lick ho",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चाय के पाँच सौ ग्राम वाले दो पैकेट लिखाओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "चाई के पांच, सो क्राम वाले तो पकेट लिको",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "छाय के पांच सौ ग्राम वाले दो पैकेट लिखाओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "03-fishk.wav": {
+      "utterance": "चीनी एक किलो के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "जी नहीं एक चलो कि दो pack इतने को",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "जिमी, एक किलो के दो पैकेट लिखो।",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "जी एकिलो कि दो पकेट लको",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "चीनी एक किलो के दो पैकेट लखाओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "03-fishn.wav": {
+      "utterance": "चीनी एक किलो के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "chenee egg kilo kettle packet licko",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "चीनी एक किलो के दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chini-1000",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 1 kilo chini ke 2 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "छीनी एक खिलो खेत्तो पैकेट लिख हो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "ची ने एकिलो के तो पके लिक हो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "चीनी एक खिलो ख तो पैकेट म खाओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "04-fishk.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "check a sole ground वाले चार packet और पांच sole ground वाले दो packet लिखो",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "Chai ke sau gram wale चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाइक इसो गराम वाले चर पाकट, और पाँच इसो गराम वाले दो पाकट लिक हो.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "छह के सौ ग्राम वांगई छह पैकेट और पांच सौ ग्राम वांगई दो पैकेट में खाओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "04-fishn.wav": {
+      "utterance": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "chi kiss so grandmully chi paket or punch so grandmully don t paket licko",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "Chai ke so gram wali chaar packet aur paanch, so gram wali do packet likho.",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "चाय के सौ ग्राम वाले चार पैकेट और पाँच सौ ग्राम वाले दो पैकेट लिखो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Sharma ji ke draft mein 100 gram chai ke 4 packet, 500 gram chai ke 2 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "चाहिके सो ग्रामाली चाहर पेकिट और पाँच्च सो ग्रामाली तो पेकिट लिको",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "चाय के सौ ग्राम वाले छह फेकेट और पांच सौ ग्राम वाले द फेकेट दिखाओ",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "05-fishk.wav": {
+      "utterance": "चाय चार पैकेट।",
+      "engines": {
+        "shruti": {
+          "transcript": "try to a packet",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "Try to unpack it.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "छः छः पैकेट",
+          "outcome": "clarification",
+          "rows": [],
+          "reply": "6 packet che. Che catalog mein nahi hai. Koi badlav nahi hua. Add kar dun?"
+        },
+        "whisper_turbo": {
+          "transcript": "चाइचर पकट",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "च चोक",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "05-fishn.wav": {
+      "utterance": "चाय चार पैकेट।",
+      "engines": {
+        "shruti": {
+          "transcript": "छाई छाप थे के",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Saaf nahi suna. Phir se boliye."
+        },
+        "openai": {
+          "transcript": "Chai, charpaykin.",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "छाई छाप फेंके",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "चाई चार पाकट",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "छाई छा थेंकेें",
+          "outcome": "miss",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "06-fishk.wav": {
+      "utterance": "ड्राफ्ट सेव करो।",
+      "engines": {
+        "shruti": {
+          "transcript": "truft safe carol",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "Draft saved, Karo.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "ड्राफ्ट सेव कराओ",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Saaf nahi samajh aaya. Draft save karo kahiye. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "द्रफ्ट सेफकरो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "ड्रफ्ट सव़े करो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "06-fishn.wav": {
+      "utterance": "ड्राफ्ट सेव करो।",
+      "engines": {
+        "shruti": {
+          "transcript": "draft save curl",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Saaf nahi samajh aaya. Draft save karo kahiye. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "Giraffe, save Kuro.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "ड्राफ्ट सेव खराब",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Saaf nahi samajh aaya. Draft save karo kahiye. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "जराफ्ट सेफकर्ल",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "ड्रैफ्ट सेव खाओ",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "07-fishk.wav": {
+      "utterance": "नमक के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "namak keddho packet with how",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "नमक के दो पैकेट लिखो।",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "1 kilo wale?"
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "नमक के दो पैकेट रखाओ",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "नमकेड़ पाकेड़ को",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "नमक के्य धूप है किटम खाओ",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "07-fishn.wav": {
+      "utterance": "नमक के दो पैकेट लिखो।",
+      "engines": {
+        "shruti": {
+          "transcript": "nam a kettle packet lick ho",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "नमक है तो पैकेट लिखो।",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "नमक हेतो पैकेट लिखो",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "नमकेतो पाकेत लेको",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "नमक हैे तो थाक लिखाऊ",
+          "outcome": "safe-reject",
+          "rows": [],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "08-fishk.wav": {
+      "utterance": "चाय के चार नहीं छह कर दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "did i get your knee chucker though",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "जाएंगे चार नहीं जगह दो।",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "जाएंगे चार नहीं जाकर दो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "जढग चार ने जगर दो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "जा के चार नहीं चाय करताओ",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "08-fishn.wav": {
+      "utterance": "चाय के चार नहीं छह कर दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "छाए के छाड़ नहीं छेड़ कर दो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "छाय के छार नहीं छेड़तो।",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "छाए के छार नहीं छै खरत",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "चाय के चार नहीं चै कर दो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Samaan samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur quantity dobara batayein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "छए खछाड़ नहीं छे खरतओ",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "09-fishk.wav": {
+      "utterance": "दस पैकेट और जोड़ दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "thus packet or judo",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "दस पैकेट और जोड़ दो।",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "तस पकेट और जोर दो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "दस पैक एक और जोड़ दओ",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "09-fishn.wav": {
+      "utterance": "दस पैकेट और जोड़ दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "thus packet are jored though",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "That's Packard are jord though.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "दस पैकेट और जोड़ दो",
+          "outcome": "exact",
+          "rows": [
+            [
+              "chai-100",
+              14
+            ]
+          ],
+          "reply": "100 gram chai ke 14 packet."
+        },
+        "whisper_turbo": {
+          "transcript": "तस पकट अर जूर्ट तो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "दस पैकेट और जोड़ द",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "10-fishk.wav": {
+      "utterance": "पहला वाला हटा दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "pay on the mallah hatha though",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "Tell him about Lahata, though.",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "त्यहाँ न बाबा हटा दो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "पहां लगा लगा है चाओ दो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "ह मब हठा दओ",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    },
+    "10-fishn.wav": {
+      "utterance": "पहला वाला हटा दो।",
+      "engines": {
+        "shruti": {
+          "transcript": "फैलावा लहछा तो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "openai": {
+          "transcript": "天啊，我了很差的。",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_base": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "whisper_base_hi": {
+          "outcome": "error",
+          "error": "missing"
+        },
+        "maya": {
+          "transcript": "फैला वाला हत्था तो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "whisper_turbo": {
+          "transcript": "पहला वाला हच चाटो",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        },
+        "indicconformer": {
+          "transcript": "ठैगा वांग छात",
+          "outcome": "miss",
+          "rows": [
+            [
+              "chai-100",
+              4
+            ],
+            [
+              "chai-500",
+              2
+            ]
+          ],
+          "reply": "Koi order samajh nahi aaya. Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ka pack aur kitne packet batayein. Screen par list check karein. Koi badlav nahi hua."
+        }
+      }
+    }
+  }
+}

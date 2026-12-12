@@ -2,6 +2,16 @@
 const words = {
 	naam: "नाम",
 	namak: "नमक",
+	tata: "टाटा",
+	aashirvaad: "आशिर्वाद",
+	fortune: "फॉर्च्यून",
+	parle: "पारले",
+	britannia: "ब्रिटेनिया",
+	lipton: "लिप्टन",
+	atta: "आटा",
+	dal: "दाल",
+	tel: "तेल",
+	biscuit: "बिस्कुट",
 	alag: "अलग",
 	order: "ऑर्डर",
 	note: "नोट",
@@ -33,6 +43,10 @@ const words = {
 	radd: "रद्द",
 	kiya: "किया",
 	draft: "ड्राफ्ट",
+	add: "ऐड",
+	kar: "कर",
+	dun: "दूँ",
+	karun: "करूँ",
 	abhi: "अभी",
 	khaali: "खाली",
 	gram: "ग्राम",
@@ -64,6 +78,16 @@ const words = {
 	bheja: "भेजा",
 	koi: "कोई",
 	hua: "हुआ",
+	wapas: "वापस",
+	toota: "टूटा",
+	paas: "पास",
+	bika: "बिका",
+	galat: "गलत",
+	kam: "कम",
+	expiry: "एक्सपायर",
+	samay: "समय",
+	khatam: "खत्म",
+	bhi: "भी",
 	pack: "पैक",
 	size: "साइज़",
 	aur: "और",
@@ -72,14 +96,33 @@ const words = {
 	ek: "एक",
 	uske: "उसके",
 	quantity: "मात्रा",
+	full: "फुल",
 	yeh: "यह",
 	mein: "में",
 	dobara: "दोबारा",
+	jawab: "जवाब",
+	likho: "लिखो",
+	baad: "बाद",
+	hoga: "होगा",
+	paya: "पाया",
+	// Finding 172: the help reply's own words — the onboarding line must not
+	// demote to the browser voice (finding-80 rule applies to every spoken
+	// string, not only catalog names).
+	bolo: "बोलो",
+	jaise: "जैसे",
+	sunne: "सुनने",
+	liye: "लिए",
+	sunao: "सुनाओ",
+	add: "ऐड",
 };
-export function toHindiSpeech(text) {
+// `extra` carries runtime vocabulary (finding 168): the catalog's captured
+// Devanagari forms, so a runtime-added SKU speaks from the schema instead of
+// demoting the whole reply to the browser voice. Static curated words keep
+// priority — a runtime form can never replace a hand-checked pronunciation.
+export function toHindiSpeech(text, extra = {}) {
 	let valid = true;
 	const result = String(text).replace(/[A-Za-z]+/g, (token) => {
-		const value = words[token.toLowerCase()];
+		const value = words[token.toLowerCase()] ?? extra[token.toLowerCase()];
 		if (!value) {
 			valid = false;
 			return token;

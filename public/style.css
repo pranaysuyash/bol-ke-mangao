@@ -431,7 +431,7 @@ textarea {
 	justify-self: end;
 	width: 58px;
 	background: #fffefa;
-	border: 1px solid #d8ded2;
+	border: 1px solid #7d8f7a;
 	border-radius: 8px;
 	color: #185c45;
 	font: inherit;
@@ -452,7 +452,7 @@ textarea {
 .row-remove {
 	align-self: center;
 	background: none;
-	border: 1px solid #d8ded2;
+	border: 1px solid #7d8f7a;
 	border-radius: 999px;
 	color: #5a6759;
 	font: inherit;
@@ -499,7 +499,7 @@ textarea {
 	gap: 8px;
 }
 .pack-options button {
-	border: 1px solid #bfa780;
+	border: 1px solid #96702e;
 	border-radius: 8px;
 	background: #fffefa;
 	color: #60431c;
@@ -520,6 +520,17 @@ textarea {
 	margin: 6px 0 0;
 	color: #3c5c49;
 }
+.stop-reply {
+	margin-top: 8px;
+	width: auto;
+	border: 1px solid #c9d8cc;
+	border-radius: 9px;
+	background: #fff;
+	color: #225d46;
+	font-weight: 700;
+	padding: 10px 14px;
+}
+.stop-reply[hidden] { display: none; }
 .last {
 	padding: 16px 0;
 }
@@ -630,6 +641,12 @@ button.subtle:disabled { opacity: .55; }
 .saved-data[hidden] { display: none; }
 .saved-data h3 { font-size: 13px; margin: 0 0 4px; letter-spacing: 0.02em; }
 .saved-data-note { font-size: 11px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
+.draft-handoff { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+/* The flex display would defeat the hidden attribute without this guard,
+   the same rule .saved-data needs (finding 184's render gate). */
+.draft-handoff[hidden] { display: none; }
+.draft-handoff p { flex-basis: 100%; margin: 0; }
+#speech-provider { margin: 6px 0 0; font-size: 13px; color: var(--muted-strong); }
 .confirm-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: #513025; margin: 8px 0 0; }
 .confirm-row[hidden] { display: none; }
 #storage-reset { margin-top: 8px; }
@@ -674,4 +691,77 @@ button.subtle:disabled { opacity: .55; }
 	.voice { grid-column: 1; grid-row: 1; }
 	.heard-reply { grid-column: 1; grid-row: 2; }
 	.order { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* Fixed draft-status bar (finding 92 follow-up, C-06 resolution): the draft
+   card legitimately starts below the record card at phone widths, so draft
+   state stays visible without scrolling. It reads the same render() state as
+   the save badge and is not a live region. `main` gains bottom room so the
+   bar never covers the last controls; the safe-area inset keeps it clear of
+   the phone home indicator. */
+.draft-status {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 20;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding: 6px max(16px, calc((100vw - 1120px) / 2 + 24px)) calc(6px + env(safe-area-inset-bottom, 0px));
+	background: #fffefa;
+	border-top: 1px solid #d9e2d7;
+	box-shadow: 0 -2px 12px rgba(51, 71, 58, 0.10);
+	font-size: 13px;
+	font-weight: 700;
+	color: #33473a;
+}
+.draft-status-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 6px 8px;
+	color: #185c45;
+	font-weight: 700;
+	white-space: nowrap;
+}
+main { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+
+/* A noted row keeps what the customer asked for without mapping it to the
+   catalog (T33): a dashed rule and a muted tag mark it as heard, not ordered.
+   It never carries a quantity field, so it shares the plain row grid. */
+.item.noted {
+	border-bottom-style: dashed;
+}
+.item.noted strong {
+	font-style: italic;
+	text-transform: none;
+}
+.noted-tag {
+	grid-column: 1 / -1;
+	justify-self: start;
+	font-size: 11px;
+	color: var(--muted-strong);
+	border: 1px solid #7d8f7a;
+	border-radius: 999px;
+	padding: 2px 8px;
+}
+/* The noted row's promotion affordance (T33): an Add beside Remove, in the
+   same 44px-class control style, using the verified ink green. */
+.item.noted:has(.row-add) {
+	grid-template-columns: minmax(0, 1fr) auto auto auto;
+}
+.row-add {
+	align-self: center;
+	background: none;
+	border: 1px solid #7d8f7a;
+	border-radius: 999px;
+	color: #185c45;
+	font: inherit;
+	font-size: 12px;
+	padding: 4px 10px;
+}
+.row-add:focus-visible {
+	border-color: #4f8868;
 }

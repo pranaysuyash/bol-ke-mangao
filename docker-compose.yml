@@ -6,6 +6,9 @@ services:
       # The container must accept calls from the host; Compose publishes it on
       # loopback only, so the host exposure stays 127.0.0.1.
       HOST: 0.0.0.0
+      BOL_ALLOWED_ORIGINS: ${BOL_ALLOWED_ORIGINS:-}
+      BOL_TLS_CERT: ${BOL_TLS_CERT:-}
+      BOL_TLS_KEY: ${BOL_TLS_KEY:-}
     ports:
       - "127.0.0.1:3000:3000"
   asr:

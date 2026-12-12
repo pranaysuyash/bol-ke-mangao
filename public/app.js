@@ -1,21 +1,34 @@
-import { applyCustomerDetails, clearCustomerStorage, parseCustomerDetails, readCustomerOrders, readCustomerStorage, removeCustomerOrder, replaceCustomerOrder, restoreCustomerOrder, serializeCustomerOrders } from "./customer-orders.js";
+import { applyCustomerDetails, applySavedDraftImport, clearCustomerStorage, parseCustomerDetails, parseSavedDraftExport, readCustomerOrders, readCustomerStorage, removeCustomerOrder, replaceCustomerOrder, restoreCustomerOrder, serializeCustomerOrders } from "./customer-orders.js";
+import { editCustomerField, savedCopy, seedCopies, storageRefreshPlan } from "./copy-sync.js";
 import { languageMark, toHindiSpeech } from "./speech-text.js";
-import { clearRestock, readRestock, writeRestock } from "./restock-storage.js";
-import { needsTranscriptReview, transcriptReviewMessage, createCaptureGuard, playbackStatus, chooseRecognitionEngine, recognitionStatus, engineStatusChange, voiceErrorMessage } from "./voice-errors.js";
+import { clearRestock, readRestock, restockKey, writeRestock } from "./restock-storage.js";
+import { needsTranscriptReview, transcriptReviewMessage, createCaptureGuard, createFallbackCounter, playbackStatus, chooseRecognitionEngine, recognitionStatus, engineStatusChange, voiceErrorMessage, voiceNavigation, voiceCustomerSelect } from "./voice-errors.js";
 import { hasUnsavedWork, formatDraftForRecovery } from "./draft-safety.js";
 import { withDraftLock } from "./draft-lock.js";
 import { createUid } from "./ids.js";
+import { createDeviceCopies } from "./device-copy.js";
+import { loadCatalog, persistCatalog } from "./catalog-storage.js";
+import { spokenCatalogWords } from "./catalog.js";
+import { recordObservation, readObservations, clearObservations } from "./observations.js";
 import {
 	initialState,
 	openingReply,
+	structuredRows,
+	promoteNotedRow,
 	processCommand,
 	acknowledgeReadback,
 	removeRow,
+	rowKey,
 	setRowQuantity,
 	settleReadback,
+	recordMatches,
 } from "./engine.js";
 const $ = (id) => document.getElementById(id);
 const keys = { customer: "bol-ke-mangao-customer-orders", legacy: "bol-ke-mangao-customer-draft" };
+// Runtime-added catalog items must load BEFORE any draft read validates
+// rows against the catalog, or saved drafts using added SKUs fail startup
+// validation on every reload (review blocker, round 6).
+loadCatalog(localStorage);
 let restockSnapshot = null, restockStorageError = false, restockState = initialState();
 try {
   const loaded = readRestock(localStorage);
@@ -35,6 +48,17 @@ let currentCustomer = customers[0];
 let mode = "restock";
 const drafts = { restock: {state: restockState}, customer: currentCustomer };
 let state = drafts.restock.state;
+// The rows this tab last read from or wrote to storage, one entry per record.
+// This is a storage fact, not draft data, so it stays out of the draft state and
+// travels into the engine as an argument.
+const deviceCopies = seedCopies(createDeviceCopies(), {
+  restockSaved: restockSnapshot !== null,
+  restockState,
+  customers: storedCustomers,
+});
+const copyKey = () => mode === "restock" ? "restock" : currentCustomer.uid;
+const deviceCopy = () => deviceCopies.read(copyKey());
+const currentDetails = () => mode === "customer" ? {name: currentCustomer.name, note: currentCustomer.note} : null;
 // Undo holds one removed order in memory for ten seconds. It never survives a
 // reload, so a deletion is final once the page closes.
 let undoEntry = null, deleteAllArmed = false, copyTimer = null;
@@ -56,16 +80,31 @@ let busy = false,
 	stream = null,
 	aborted = false,
 	recordingTimer = null,
-	readbackTimer = null;
+	readbackTimer = null,
+	// A reply plays for as long as the voice takes. `speaking` shows the one
+	// stop control; `stopSpeaking` is the finish path of the reply on screen.
+	speaking = false,
+	stopSpeaking = null;
 // Rejected, recognizable requests belong to the last turn only. Saved rows and
 // outstanding clarifications always come from the active draft.
 let requestedItems = [];
+// One-tap cloud retry (product-gaps batch): the last microphone recording
+// is retained ONLY so a parse-rejected local transcript can be re-heard
+// by the budgeted cloud fallback on an explicit tap. Cleared on use.
+let cloudFallbackAvailable = false;
+let lastMicAudio = null;
+let lastMicTranscript = null;
+function clearMicRetry() {
+  lastMicAudio = null;
+  lastMicTranscript = null;
+  $("retry-cloud").hidden = true;
+}
 
 function packSize({pack, unit}) {
 	return unit === "g" && pack === 1000 ? "1 kg" : `${pack} ${unit}`;
 }
 
-function itemLine(name, amount, detail = "", {onRemove = null, onQuantity = null} = {}) {
+function itemLine(name, amount, detail = "", {onRemove = null, onQuantity = null, onAdd = null} = {}) {
 	const line = document.createElement("li");
 	line.className = "item";
 	const product = document.createElement("strong");
@@ -106,13 +145,33 @@ function itemLine(name, amount, detail = "", {onRemove = null, onQuantity = null
 		remove.addEventListener("click", onRemove);
 		line.append(remove);
 	}
+	if (onAdd) {
+		const add = document.createElement("button");
+		add.type = "button";
+		add.className = "row-remove";
+		add.textContent = "Add to catalog";
+		add.setAttribute("aria-label", `Add ${name} to the catalog`);
+		add.disabled = busy || recording;
+		add.addEventListener("click", onAdd);
+		line.append(add);
+	}
 	return line;
 }
 
 // A misheard quantity is fixed on screen, without another spoken turn.
-function removeDraftRow(id) {
+// Screen twin of the voice add offer (T30): same pending the engine sets,
+// same pack question next. Nothing is added until a pack size is spoken.
+function startCatalogAdd(name, quantity) {
 	if (busy || recording) return;
-	const next = removeRow(state, id);
+	if (state.pending?.kind?.startsWith("catalog-add")) return;
+	state = {...state, pending: {kind: "catalog-add", name, quantity}};
+	render();
+	reply(`${name} catalog mein nahi hai. Add kar dun?`);
+}
+
+function removeDraftRow(id, key) {
+	if (busy || recording) return;
+	const next = removeRow(state, id, key);
 	if (next === state) return;
 	state = next;
 	render();
@@ -122,35 +181,97 @@ function removeDraftRow(id) {
 
 // An invalid entry leaves the draft unchanged and the render restores the value
 // that was on screen, so a typo cannot save a bad quantity.
-function setDraftRowQuantity(id, quantity) {
+function setDraftRowQuantity(id, quantity, key) {
 	if (busy || recording) return;
-	const next = setRowQuantity(state, id, quantity);
+	const next = setRowQuantity(state, id, quantity, deviceCopy(), currentDetails(), key);
 	if (next === state) { render(); return; }
 	state = next;
 	render();
 	status("Quantity changed. Nothing was sent.");
-	setText("reply", "Quantity changed on screen. Save the draft again.");
+	setText("reply", next.saved
+		? "Quantity changed on screen. The draft matches the copy on this device again."
+		: "Quantity changed on screen. Save the draft again.");
 }
 
 function packetCount(n) {
 	return `${n} ${n === 1 ? "packet" : "packets"}`;
 }
 
+// A noted row is what the customer asked for (T33): visually distinct from an
+// order line, never an editable item. The quantity is the count that was
+// heard, shown as text — it is not bound to any pack. The Add affordance is
+// the promotion path (T33): it starts the same catalog-add flow carrying the
+// note's id, and on success the note graduates into the structured row.
+function notedLine(row) {
+	const line = document.createElement("li");
+	line.className = "item noted";
+	const tag = document.createElement("span");
+	tag.className = "noted-tag";
+	tag.textContent = "Noted";
+	line.append(tag);
+	const product = document.createElement("strong");
+	product.textContent = row.name;
+	line.append(product);
+	const quantity = document.createElement("span");
+	quantity.className = "quantity";
+	quantity.textContent = row.quantity ? packetCount(row.quantity) : "";
+	line.append(quantity);
+	const add = document.createElement("button");
+	add.type = "button";
+	add.className = "row-add";
+	add.textContent = "Add";
+	add.setAttribute("aria-label", `Add ${row.name} to the catalog`);
+	add.disabled = busy || recording || Boolean(state.pending);
+	add.addEventListener("click", () => {
+		if (busy || recording) return;
+		state = promoteNotedRow(state, row.id);
+		render();
+		reply(`${row.name} catalog mein nahi hai. Add kar dun?`);
+	});
+	line.append(add);
+	const remove = document.createElement("button");
+	remove.type = "button";
+	remove.className = "row-remove";
+	remove.textContent = "Remove";
+	remove.setAttribute("aria-label", `Remove the noted ${row.name}`);
+	remove.disabled = busy || recording;
+	remove.addEventListener("click", () => removeDraftRow(row.id));
+	line.append(remove);
+	return line;
+}
+
 function renderOrderItems(customer) {
 	const {rows, pending} = state;
+	const items = structuredRows(rows);
+	const noted = rows.filter((row) => row.kind === "noted");
 	const label = n => n === 1 ? "item" : "items";
-	$("item-count").textContent = `${rows.length} draft ${label(rows.length)}`;
-	$("pack-legend").hidden = !rows.length;
-	$("items").replaceChildren(
+	// Finding 189: replaceChildren destroys the focused control, so remember
+	// where keyboard focus lived — the row's index in the item list, or the
+	// pack-chip row — and restore it after the rebuild.
+	const itemList = $("items");
+	const focusInItems = itemList.contains(document.activeElement) ? document.activeElement : null;
+	const focusItemsIndex = focusInItems ? [...itemList.children].indexOf(focusInItems.closest("li")) : -1;
+	const actions = $("request-actions");
+	const focusInActions = actions.contains(document.activeElement);
+	// Noted rows (T33) are shown and removable but never counted as items.
+	$("item-count").textContent = `${items.length} draft ${label(items.length)}${noted.length ? ` · ${noted.length} noted` : ""}`;
+	$("pack-legend").hidden = !items.length;
+	itemList.replaceChildren(
 		...rows.map((r) =>
-			itemLine(r.name, `× ${packSize(r)}`, "", {
-				onRemove: () => removeDraftRow(r.id),
-				onQuantity: { value: r.quantity, change: (quantity) => setDraftRowQuantity(r.id, quantity) },
-			}),
+			r.kind === "noted"
+				? notedLine(r)
+				: r.kind === "return"
+					? itemLine(r.name, `× ${packSize(r)}`, `Return · ${r.reason}${r.batch ? ` · ${r.batch}` : ""}`, {
+						onRemove: () => removeDraftRow(r.id, rowKey(r)),
+						onQuantity: { value: r.quantity, change: (quantity) => setDraftRowQuantity(r.id, quantity, rowKey(r)) },
+					})
+					: itemLine(r.name, `× ${packSize(r)}`, "", {
+						onRemove: () => removeDraftRow(r.id, rowKey(r)),
+						onQuantity: { value: r.quantity, change: (quantity) => setDraftRowQuantity(r.id, quantity, rowKey(r)) },
+					}),
 		),
 	);
 	const list = $("request-list");
-	const actions = $("request-actions");
 	list.replaceChildren();
 	actions.replaceChildren();
 	if (pending?.kind === "choose-pack") {
@@ -160,6 +281,8 @@ function renderOrderItems(customer) {
 			const button = document.createElement("button");
 			button.type = "button";
 			button.textContent = packSize(choice);
+			// Finding 190: a bare "1 kg" chip is context-free for a reader.
+			button.setAttribute("aria-label", `Choose ${packSize(choice)} pack for ${choices[0].name}`);
 			button.disabled = busy || recording;
 			button.addEventListener("click", () => handle(`${choice.pack} ${choice.unit}`));
 			actions.append(button);
@@ -167,17 +290,47 @@ function renderOrderItems(customer) {
 	} else if (pending?.kind === "missing-quantity") {
 		for (const r of pending.changes) list.append(itemLine(r.name, `${r.quantity} × ${packSize(r)}`));
 		list.append(itemLine(pending.item.name, packSize(pending.item), "Quantity needed"));
+	} else if (pending?.kind === "choose-pack-multi") {
+		// T26 queue: staged items are resolved but not yet in the draft;
+		// the current item gets the pack buttons, the rest wait their turn.
+		for (const r of pending.staged) list.append(itemLine(r.name, `${r.quantity} × ${packSize(r)}`));
+		const [current, ...rest] = pending.queue;
+		if (current) {
+			list.append(itemLine(current.name, packetCount(current.quantity), "Choose a pack size"));
+			for (const choice of current.choices) {
+				const button = document.createElement("button");
+				button.type = "button";
+				button.textContent = packSize(choice);
+				button.setAttribute("aria-label", `Choose ${packSize(choice)} pack for ${current.name}`);
+				button.disabled = busy || recording;
+				button.addEventListener("click", () => handle(`${choice.pack} ${choice.unit}`));
+				actions.append(button);
+			}
+		}
+		for (const q of rest) list.append(itemLine(q.name, packetCount(q.quantity), "Pack size needed"));
 	} else {
 		for (const r of requestedItems) {
-			list.append(itemLine(r.product, packetCount(r.quantity), r.supported ? "Pack size needed" : "Outside catalog · Pack size unknown"));
+			list.append(itemLine(r.product, packetCount(r.quantity), r.supported ? "Pack size needed" : "Outside catalog · Pack size unknown", r.supported ? {} : {onAdd: () => startCatalogAdd(r.product, r.quantity)}));
 		}
 	}
 	const n = list.childElementCount;
 	$("request-summary").hidden = !n;
 	$("request-disposition").hidden = Boolean(pending);
-	$("request-heading").textContent = pending ? `${n} ${label(n)} awaiting clarification` : `${n} requested ${label(n)}`;
+	const awaiting = pending?.kind === "choose-pack-multi" ? pending.queue.length : n;
+	$("request-heading").textContent = pending ? `${awaiting} ${label(awaiting)} awaiting clarification` : `${n} requested ${label(n)}`;
 	$("empty-items").hidden = Boolean(rows.length || n);
 	$("empty-items").textContent = customer ? "Customer details can be saved without items." : "Speak or type to add your first item.";
+	// Finding 189: hand focus back. The row at the same index (or the last
+	// surviving row) takes it via its first control; a pack-chip focus lands
+	// on the first chip while the panel lives, else the draft card — which
+	// already carries tabindex="-1" as the draft-status anchor target.
+	if (focusItemsIndex >= 0) {
+		const row = itemList.children[Math.min(focusItemsIndex, itemList.children.length - 1)];
+		(row?.querySelector("button, input") ?? row ?? itemList).focus();
+	} else if (focusInActions) {
+		const chip = actions.checkVisibility() ? actions.querySelector("button") : null;
+		(chip ?? $("order-card")).focus();
+	}
 }
 
 function render() {
@@ -191,9 +344,17 @@ function render() {
   $("new-customer").disabled = busy || recording || storageError;
   $("delete-customer").disabled = busy || recording || storageError;
   $("delete-all").disabled = busy || recording;
+  // The stop control follows playback only, so it stays available while the
+  // rest of the screen waits for the reply.
+  $("stop-reply").hidden = !speaking;
   $("undo-delete").disabled = busy || recording;
   $("delete-all").setAttribute("aria-expanded", String(deleteAllArmed));
   const list = $("customer-list");
+  // Finding 189: the chip rebuild destroys the focused chip; remember where
+  // focus lived so it can return to the same or successor chip.
+  const focusInList = list.contains(document.activeElement)
+    ? [...list.children].indexOf(document.activeElement)
+    : -1;
   list.replaceChildren();
   customers.forEach((order, index) => {
     const button = document.createElement("button");
@@ -205,12 +366,27 @@ function render() {
     button.addEventListener("click", () => selectCustomer(order));
     list.append(button);
   });
+  if (focusInList >= 0) {
+    const target = list.children[Math.min(focusInList, list.children.length - 1)];
+    (target ?? list).focus();
+  }
   $("customer-storage-error").hidden = !storageError;
   $("restock-storage-error").hidden = customer || !restockStorageError;
   $("storage-reset").hidden = !(storageError || restockStorageError);
   // One block owns every data-reset action, and it appears only when a reset can
   // act: in customer mode, or on a storage error that needs the escape path.
   $("saved-data").hidden = !(customer || storageError || restockStorageError);
+  // Finding 184: the hand-off block is device plumbing, not task content —
+  // it appears only when there is a draft worth copying or exporting (rows,
+  // or a customer draft with captured details), mirroring the saved-data gate.
+  $("draft-handoff").hidden = !(state.rows.length > 0 || (customer && (currentCustomer.name || currentCustomer.note)));
+  const observations = readObservations(localStorage);
+  $("observations-block").hidden = observations.length === 0;
+  $("observations-list").replaceChildren(...observations.map((word) => {
+    const li = document.createElement("li");
+    li.textContent = word;
+    return li;
+  }));
   // In restock mode the escape button is the only reset, so one confirm path is
   // reachable, not two. The full delete stays with the customer order list.
   $("delete-all").hidden = !customer;
@@ -229,13 +405,28 @@ function render() {
 	// The badge is the storage scope only. A pending question is not a storage
 	// state; the request summary and the reply already carry it.
 	$("save-state").textContent = state.saved ? "SAVED ON DEVICE" : "NOT SAVED";
+	// The fixed draft-status bar reads the same state as the badge (one state
+	// lane): item count and the storage word, plus a pending-review cue. It is
+	// not a live region, so it cannot become a second status channel.
+	// The status bar reads the same derivation as the item count (one state
+	// lane): structured items only, plus the noted count when notes exist.
+	const statusItems = structuredRows(state.rows).length;
+	const statusNotes = state.rows.length - statusItems;
+	$("draft-status-text").textContent = `${statusItems} ${statusItems === 1 ? "item" : "items"}${statusNotes ? ` + ${statusNotes} noted` : ""} · ${state.saved ? "Saved on this device" : "Not saved"}${state.needsReadback ? " · Review pending" : ""}`;
 	$("save").disabled = !!state.pending || busy || recording || (!customer && restockStorageError) || (customer && storageError);
 	$("review-readback").hidden = !state.needsReadback || !!state.pending || busy || recording;
 }
 let speechRetries = 0, speechRetryTimer = null, checkingSpeech = false;
-// The card has one visible state line (#status). Provider facts are reference
-// text inside the help disclosure, so they are not announced and cannot compete
-// with the state. They still change only when the text changes, because the
+// Finding 119: why replies fall back to the browser voice, counted by reason
+// only (never reply text) so the split-voice decision (74) can be sized.
+const voiceFallbacks = createFallbackCounter();
+let lastReplyText = "";
+// Operator diagnostic only (finding 119): reason counts, never reply text.
+window.__bolKeMangaoVoiceFallbacks = () => voiceFallbacks.snapshot();
+// The card has one visible state line (#status). The provider line is
+// reference text outside the help disclosure (finding 112: which engine will
+// receive audio is a consent fact, visible before recording), still not a
+// live region, and still written only when the text changes, because the
 // retry loop would otherwise rewrite the same paragraph four times.
 function setProviderMessage(text) {
 	const element = $("speech-provider");
@@ -250,6 +441,7 @@ async function refreshSpeechProvider() {
   try {
     const response = await fetch('/api/speech-config', {signal:AbortSignal.timeout(4000)});
     const {provider, cloud_fallback} = await response.json();
+    cloudFallbackAvailable = cloud_fallback === true;
     ready = response.ok && (provider === 'openai' || provider === 'local');
     if (!ready) throw new Error('Speech service unavailable');
     // Only a recovery writes the state line, so a late retry cannot overwrite
@@ -262,6 +454,7 @@ async function refreshSpeechProvider() {
     $("retry-speech").hidden = true;
     speechRetries = 0;
   } catch {
+    cloudFallbackAvailable = false;
     // The record control stays usable when this browser can hear instead. The
     // microphone is disabled only when no engine is left.
     const previous = recognitionEngine;
@@ -282,7 +475,111 @@ async function refreshSpeechProvider() {
   if (!ready && speechRetries++ < 3) speechRetryTimer = setTimeout(refreshSpeechProvider, 2000);
 }
 $("retry-speech").addEventListener('click', () => { speechRetries = 0; refreshSpeechProvider(); });
+$("retry-cloud").addEventListener('click', async () => {
+  const audio = lastMicAudio;
+  lastMicAudio = null;
+  lastMicTranscript = null;
+  $("retry-cloud").hidden = true;
+  if (!audio || busy) return;
+  busy = true;
+  status("Cloud se dobara sun rahe hain…");
+  render();
+  try {
+    const response = await fetch("/api/transcribe", {method: "POST", headers: {"Content-Type": "application/octet-stream", "X-Bol-Force-Cloud": "1"}, body: audio, signal: AbortSignal.timeout(80000)});
+    const result = await response.json();
+    if (!response.ok || !result.text) throw new Error(result.error || "Cloud transcription failed.");
+    busy = false;
+    await handle(result.text);
+  } catch (error) {
+    busy = false;
+    failVoice(`${error.message || "Cloud transcription failed."} Use the transcript field or try again.`);
+  }
+});
+// Finding 44: a long reply must not lock the screen. Stop resolves the turn as
+// not played, so the on-screen review stays open and Save stays reachable.
+$("stop-reply").addEventListener("click", () => { if (stopSpeaking) stopSpeaking(); });
 refreshSpeechProvider();
+// Finding 97, Option A (Council 3: the first attempt at this listener never
+// read storage and destroyed the copies it meant to rebuild — reverted, then
+// re-implemented through the canonical helpers). A cross-tab change rebuilds
+// this tab only when it has no unsaved work; otherwise one honest line, and
+// nothing is touched. The decision itself is storageRefreshPlan() in
+// copy-sync.js, unit-tested without a browser.
+function adoptStoredCustomers(records) {
+	const previousUid = currentCustomer.uid;
+	customers.length = 0;
+	for (const order of records) customers.push({...order, state: {...order.state}});
+	if (!customers.length) customers.push(makeCustomer());
+	currentCustomer = customers.find((order) => order.uid === previousUid) || customers[0];
+	drafts.customer = currentCustomer;
+	requestedItems = [];
+	if (mode === "customer") {
+		// Sync the sheet inputs too: render() never writes them, so an adopted
+		// rename would otherwise be overwritten by the next keystroke's stale
+		// input value under a now-current snapshot. Transcript/heard/reply are
+		// reset with the sheet, as selectCustomer() does, so they cannot
+		// describe the pre-adopt draft.
+		state = currentCustomer.state;
+		$("customer-name").value = currentCustomer.name;
+		$("customer-note").value = currentCustomer.note;
+		$("transcript").value = "";
+		setText("heard", "Your words will appear here.");
+		setText("reply", openingReply(state, "customer"));
+	} else {
+		$("customer-name").value = currentCustomer.name;
+		$("customer-note").value = currentCustomer.note;
+	}
+	deviceCopies.clear();
+	// Seed the restock copy from storage, not memory: this tab's in-memory
+	// restock state can be unsaved-empty while storage still holds a row.
+	// The error flag and snapshot are reconciled with that same read.
+	try {
+		const stored = readRestock(localStorage);
+		restockSnapshot = stored.snapshot;
+		restockStorageError = false;
+		// Adopt the stored restock state itself too: syncing only the snapshot
+		// would let this tab's stale memory draft pass the save guard and
+		// overwrite the other tab's restock (review round 3).
+		restockState = stored.state;
+		drafts.restock.state = stored.state;
+		if (mode === "restock") state = stored.state;
+		seedCopies(deviceCopies, {
+			restockSaved: stored.snapshot !== null,
+			restockState: stored.state,
+			customers: records,
+		});
+	} catch {
+		restockStorageError = true;
+		seedCopies(deviceCopies, {restockSaved: false, restockState: drafts.restock.state, customers: records});
+	}
+}
+window.addEventListener("storage", (event) => {
+	if (storageError) return;
+	const plan = storageRefreshPlan({
+		key: event.key,
+		customerKey: keys.customer,
+		busy,
+		recording,
+		unsaved: hasUnsavedWork(drafts.restock.state, customers) || Boolean(undoEntry),
+	});
+	if (plan === "ignore") return;
+	if (plan === "notify") {
+		status("Saved orders changed in another tab. This draft is preserved here; copy its text before reloading.");
+		return;
+	}
+	try {
+		const loaded = readCustomerStorage(localStorage, keys);
+		storedSnapshot = loaded.snapshot;
+		storedCustomers = loaded.records;
+		adoptStoredCustomers(storedCustomers);
+		render();
+	} catch {
+		storageError = true;
+		status("Draft preserved. Customer storage changed in another tab and could not be read; reload to sync.");
+		render();
+	}
+});
+
 // Runtime text can be Devanagari, Roman Hindi or English. The static page marks
 // only its own strings, so every element that receives runtime text gets the
 // same rule: Devanagari is Hindi, text that the Hindi voice can speak is Roman
@@ -298,7 +595,21 @@ function setText(id, text) {
 function status(message) {
 	setText("status", message);
 }
+// Noted rows carry their captured Devanagari form (T33 completion): the map
+// that lets a noted name speak in the local voice instead of demoting.
+function notedSpokenWords(rows) {
+	const words = {};
+	for (const row of rows || [])
+		if (row.kind === "noted" && row.devanagari) words[row.name] = row.devanagari;
+	return words;
+}
+
 function reply(text, requiresReadback = false, speechText = text) {
+	// Runtime names speak from captured Devanagari forms (finding 168, OD-L
+	// option (a)): the catalog's own forms, plus noted rows' captured forms.
+	// Catalog entries win so curated pronunciations are never overridden.
+	const catalogWords = { ...notedSpokenWords(state.rows), ...spokenCatalogWords() };
+	lastReplyText = text;
 	setText("reply", text);
 	if (!$("spoken-replies").checked) {
 		state = settleReadback(state, requiresReadback, false);
@@ -308,6 +619,7 @@ function reply(text, requiresReadback = false, speechText = text) {
 	}
 	if (readbackTimer) clearTimeout(readbackTimer);
 	if ("speechSynthesis" in window) speechSynthesis.cancel();
+	speaking = true;
 	busy = true;
 	render();
 	status("Playing reply…");
@@ -316,71 +628,148 @@ function reply(text, requiresReadback = false, speechText = text) {
 		fallbackStarted = false,
 		objectUrl = null,
 		playingAudio = null;
-	const done = (played = false) => {
+	const done = (played = false, stopped = false) => {
 		if (finished) return;
 		finished = true;
 		if (readbackTimer) clearTimeout(readbackTimer);
 		readbackTimer = null;
+		if ("speechSynthesis" in window) speechSynthesis.cancel();
 		if (playingAudio && !playingAudio.ended) playingAudio.pause();
 		if (objectUrl) URL.revokeObjectURL(objectUrl);
+		speaking = false;
+		stopSpeaking = null;
 		busy = false;
 		state = settleReadback(state, requiresReadback, played);
-		status(playbackStatus({ played, requiresReadback, usedFallback }));
+		status(playbackStatus({ played, requiresReadback, usedFallback, stopped }));
 		render();
 	};
-	const fallback = () => {
+	// A stop is a reply that was not played. That keeps the readback open, which
+	// is honest: the user did not hear the change and must review it on screen.
+	stopSpeaking = () => done(false, true);
+	const fallback = (reason) => {
 		if (finished || fallbackStarted) return;
 		fallbackStarted = true;
+		voiceFallbacks.record(reason);
 		usedFallback = true;
+		// Fallback speech owns the timer from here: arm the playback watchdog
+		// (replacing any synthesis-wait timer) so browser speech is neither
+		// truncated by a fetch deadline nor double-counted when it expires.
+		armTimer(watchdogMs, () => done());
 		if (!("speechSynthesis" in window)) return done();
-		const utter = new SpeechSynthesisUtterance(toHindiSpeech(speechText) || speechText);
+		const utter = new SpeechSynthesisUtterance(toHindiSpeech(speechText, catalogWords) || speechText);
 		utter.lang = "hi-IN";
 		utter.rate = 0.9;
 		utter.onend = () => done(true);
 		utter.onerror = () => done(false);
 		speechSynthesis.speak(utter);
 	};
-	readbackTimer = setTimeout(
-		() => {
+	const watchdogMs = Math.max(12000, text.length * 220);
+	const armTimer = (ms, onTimeout) => {
+		if (readbackTimer) clearTimeout(readbackTimer);
+		readbackTimer = setTimeout(() => {
 			if ("speechSynthesis" in window) speechSynthesis.cancel();
-			done();
-		},
-		Math.max(12000, text.length * 220),
-	);
-	const spoken = toHindiSpeech(speechText);
+			onTimeout();
+		}, ms);
+	};
+	// Two phases (review blocker): synthesis wait gets its own 31 s budget —
+	// past the server's 25 s upstream timeout — counted as speak-failed if it
+	// expires; the playback watchdog arms only when audio actually starts, so
+	// a slow-but-valid synthesis is not killed by the playback deadline. The
+	// finished guard stops a late play() resolution re-arming after Stop.
+	const armFetchTimer = () => armTimer(31000, () => {
+		if (fallbackStarted) return;
+		fallback("speak-failed");
+	});
+	const armWatchdog = () => {
+		if (finished || fallbackStarted) return;
+		armTimer(watchdogMs, () => done());
+	};
+	armFetchTimer();
+	const spoken = toHindiSpeech(speechText, catalogWords);
 	if (!spoken) {
-		fallback();
+		fallback("unmapped");
 		return;
 	}
+	// Finding 118: the client wait must outlast the server's 25 s upstream
+	// timeout, or slow local synthesis demotes to the browser voice by
+	// timeout alone. The watchdog re-arms when playback actually starts, so
+	// fetch wait does not consume the playback window.
 	fetch("/api/speak", {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
 		body: JSON.stringify({ text: spoken }),
-		signal: AbortSignal.timeout(10000),
+		signal: AbortSignal.timeout(30000),
 	})
 		.then((response) => {
 			if (!response.ok) throw new Error("Local voice unavailable");
 			return response.blob();
 		})
 		.then((blob) => {
-			if (finished) return;
+			if (finished || fallbackStarted) return;
 			objectUrl = URL.createObjectURL(blob);
 			const audio = new Audio(objectUrl);
 			playingAudio = audio;
 			audio.onended = () => done(true);
-			audio.onerror = fallback;
-			audio.play().catch(fallback);
+			audio.onerror = () => fallback("speak-failed");
+			const playResult = audio.play();
+			if (playResult && typeof playResult.then === "function") {
+				playResult.then(armWatchdog, () => fallback("speak-failed"));
+			} else {
+				armWatchdog();
+			}
 		})
-		.catch(fallback);
+		.catch(() => fallback("speak-failed"));
 }
 
 async function handle(text) {
+	// Hands-free navigation (12 Dec 2026): stop works even mid-reply; mode
+	// switches and a new customer order need an idle turn, like their buttons.
+	let nav = voiceNavigation(text);
+	if (nav === "stop-reply" && stopSpeaking) {
+		stopSpeaking();
+		return;
+	}
 	if (busy || recording) {
 		status("Please wait until the current turn finishes.");
 		return;
 	}
+	// Finding 130: mode switches and a new order need an idle turn — while a
+	// clarification is pending, the answer comes first, so mode nav falls
+	// through to the parser (which re-asks and keeps the pending).
+	if (state.pending && (nav === "customer" || nav === "restock" || nav === "new-customer")) nav = null;
 	requestedItems = [];
 	setText("heard", text || "No speech captured");
+	if (nav === "customer" || nav === "restock") {
+		switchMode(nav);
+		return;
+	}
+	if (nav === "new-customer") {
+		if (mode !== "customer") switchMode("customer");
+		const order = makeCustomer();
+		customers.push(order);
+		selectCustomer(order);
+		return;
+	}
+	if (nav === "repeat-reply") {
+		if (lastReplyText) reply(lastReplyText);
+		else status("Abhi kuch sunane ko nahi hai. Pehle kuch boliye.");
+		return;
+	}
+	if (nav === "help") {
+		$("voice-help").open = true;
+		reply("Bolo jaise: chai 100 gram ke 4 packet likho. Draft sunne ke liye bolo: list sunao. Save ke liye bolo: save karo.");
+		return;
+	}
+	if (mode === "customer") {
+		const selectedUid = voiceCustomerSelect(text, customers);
+		if (selectedUid && selectedUid !== currentCustomer.uid) {
+			const order = customers.find((c) => c.uid === selectedUid);
+			if (order) {
+				selectCustomer(order);
+				return;
+			}
+		}
+	}
   const details = parseCustomerDetails(text);
   if (mode === "restock" && details && !details.error) {
     switchMode("customer");
@@ -395,7 +784,7 @@ async function handle(text) {
     if (details) {
       if (state.pending) { reply("Pehle pack size batayein."); return; }
       if (details.error) { reply("Naam ya note alag batayein. Koi badlav nahi hua."); return; }
-      const updated = applyCustomerDetails(currentCustomer, details);
+      			      const updated = applyCustomerDetails(currentCustomer, details, deviceCopy());
       customers.splice(0, customers.length, ...replaceCustomerOrder(customers, updated));
       currentCustomer = updated;
       drafts.customer = updated;
@@ -406,8 +795,15 @@ async function handle(text) {
       return;
     }
   }
-	const result = processCommand(state, text, {hasCustomerDetails: mode === 'customer' && Boolean(currentCustomer.name.trim() || currentCustomer.note.trim())});
+	const result = processCommand(state, text, {
+		hasCustomerDetails: mode === 'customer' && Boolean(currentCustomer.name.trim() || currentCustomer.note.trim()),
+		deviceCopy: deviceCopy(),
+		currentDetails: currentDetails(),
+	});
 	state = result.state;
+	if (result.observed) recordObservation(localStorage, result.observed);
+	if (result.catalogAdded && !persistCatalog(localStorage))
+		status("Item added for this session only — it could not be saved on this device.");
 	requestedItems = result.requestedItems || [];
 	if (result.save) {
       const savedState = state;
@@ -423,6 +819,7 @@ async function handle(text) {
         }
         });
         state = savedState;
+        deviceCopies.written(copyKey(), savedCopy({mode, state, customer: currentCustomer}));
         if (!outcome.coordinated) status('Saved, but this browser cannot coordinate multiple tabs. Use one tab to avoid conflicts.');
       } catch {
         state = { ...state, saved: false };
@@ -436,11 +833,13 @@ async function handle(text) {
       busy = false;
     }
 	render();
-	reply(result.reply, result.changed, toHindiSpeech(result.reply) ? result.reply : (result.speech || result.reply));
+	const catalogWords = { ...notedSpokenWords(state.rows), ...spokenCatalogWords() };
+	reply(result.reply, result.changed, toHindiSpeech(result.reply, catalogWords) ? result.reply : (result.speech || result.reply));
 	if (result.changed || state.pending || requestedItems.length) {
 		const summary = $("request-summary").hidden ? $("order-items") : $("request-summary");
 		summary.scrollIntoView({block: "nearest"});
 	}
+	return result;
 }
 // One write path for save, delete, undo and delete-all. The caller holds the
 // draft lock, so the freshness check and the write cannot interleave with a
@@ -458,6 +857,7 @@ function customerLabel(order) {
 }
 
 function refreshCustomerSheet() {
+  clearMicRetry();
   drafts.customer = currentCustomer;
   state = currentCustomer.state;
   requestedItems = [];
@@ -475,7 +875,7 @@ function clearUndo() {
 
 function offerUndo(record, saved) {
   clearUndo();
-  undoEntry = {record, saved, timer: setTimeout(clearUndo, 10000)};
+  undoEntry = {record, saved, timer: setTimeout(() => { clearUndo(); status("Undo ka samay khatam ho gaya."); }, 10000)};
   $("undo-text").textContent = `${customerLabel(record)} deleted from this device.`;
   $("undo-row").hidden = false;
 }
@@ -491,6 +891,7 @@ async function deleteCustomerOrder() {
     // Only records that were already on the device may be written here. An
     // empty or unsaved draft in memory is not a saved order.
     if (saved) await withDraftLock(navigator.locks, () => writeCustomers(removeCustomerOrder(storedCustomers, record.uid)));
+    deviceCopies.forget(record.uid);
     customers.splice(0, customers.length, ...next);
     if (!customers.length) customers.push(makeCustomer());
     currentCustomer = customers[0];
@@ -520,7 +921,13 @@ async function undoCustomerDeletion() {
   busy = true;
   render();
   try {
-    if (entry.saved) await withDraftLock(navigator.locks, () => writeCustomers(restoreCustomerOrder(storedCustomers, record)));
+    if (entry.saved) {
+      await withDraftLock(navigator.locks, () => writeCustomers(restoreCustomerOrder(storedCustomers, record)));
+      deviceCopies.written(record.uid, savedCopy({mode: "customer", state: record.state, customer: record}));
+      // Finding 134: storage now equals the record, so recompute its badge
+      // word against the copy just written instead of trusting the stale flag.
+      record.state = {...record.state, saved: recordMatches(record.state.rows, record, deviceCopies.read(record.uid))};
+    }
     customers.splice(0, customers.length, ...next);
     currentCustomer = record;
     refreshCustomerSheet();
@@ -554,12 +961,14 @@ function armDeleteAll(armed) {
 
 async function deleteAllSavedData() {
   if (busy || recording) return;
+  clearMicRetry();
   busy = true;
   render();
   try {
     await withDraftLock(navigator.locks, () => {
       clearCustomerStorage(localStorage, keys);
       clearRestock(localStorage);
+      clearObservations(localStorage);
     });
     storedSnapshot = null;
     storedCustomers = [];
@@ -568,6 +977,7 @@ async function deleteAllSavedData() {
     restockStorageError = false;
     restockState = initialState();
     drafts.restock = {state: restockState};
+    deviceCopies.clear();
     clearUndo();
     armDeleteAll(false);
     customers.splice(0, customers.length);
@@ -588,28 +998,32 @@ async function deleteAllSavedData() {
 // The recovery text is the escape hatch for unsaved work, so it must be
 // copyable when the user is already in a conflict. The clipboard API needs a
 // secure origin; a select-and-copy fallback covers a plain-HTTP LAN address.
+async function copyTextToClipboard(text) {
+  if (!text) return false;
+  try {
+    if (navigator.clipboard?.writeText) {
+      // A clipboard write can wait on a permission prompt with no answer.
+      // A bounded wait keeps the button from doing nothing at all.
+      const copied = await Promise.race([
+        navigator.clipboard.writeText(text).then(() => true, () => false),
+        new Promise((resolve) => setTimeout(() => resolve(false), 800)),
+      ]);
+      if (copied) return true;
+    }
+  } catch { /* fall through to the select-and-copy path */ }
+  const field = $("recovery-text");
+  field.value = text;
+  const details = field.closest("details");
+  if (details) details.open = true;
+  field.focus();
+  field.select();
+  try { return document.execCommand?.("copy") === true; } catch { return false; }
+}
+
 async function copyRecoveryText() {
   const field = $("recovery-text");
   const button = $("copy-recovery");
-  const text = field.value;
-  let copied = false;
-  if (text) {
-    try {
-      if (navigator.clipboard?.writeText) {
-        // A clipboard write can wait on a permission prompt with no answer.
-        // A bounded wait keeps the button from doing nothing at all.
-        copied = await Promise.race([
-          navigator.clipboard.writeText(text).then(() => true, () => false),
-          new Promise((resolve) => setTimeout(() => resolve(false), 800)),
-        ]);
-      }
-    } catch { copied = false; }
-    if (!copied) {
-      field.focus();
-      field.select();
-      try { copied = document.execCommand?.("copy") === true; } catch { copied = false; }
-    }
-  }
+  const copied = await copyTextToClipboard(field.value);
   if (copied) {
     button.textContent = "Copied";
     setText("copy-recovery-status", "Draft text copied.");
@@ -623,6 +1037,112 @@ async function copyRecoveryText() {
     button.textContent = "Copy draft text";
     setText("copy-recovery-status", "");
   }, 3000);
+}
+
+// Finding 114: the owner hands a finished draft onward; this app never sends
+// it. Copy and download are user-initiated, import replaces saved records
+// only after validation and an explicit confirm, under the same draft lock
+// and snapshot guards as Save.
+async function copyDraftText() {
+  const text = formatDraftForRecovery({mode, state, name: currentCustomer.name, note: currentCustomer.note, heard: $("heard").textContent});
+  const copied = await copyTextToClipboard(text);
+  setText("handoff-status", copied
+    ? "Draft text copied. Paste it wherever you choose; nothing was sent by this app."
+    : "Copy is not available here. The draft text below is selected; copy it by hand.");
+}
+
+function exportSavedDrafts() {
+  // Finding 133: export the device's stored bytes, freshly read — never this
+  // tab's possibly-stale in-memory view after a cross-tab change.
+  let freshCustomers, freshRestock;
+  try {
+    freshCustomers = readCustomerOrders(localStorage.getItem(keys.customer), null);
+    const rawRestock = localStorage.getItem(restockKey);
+    freshRestock = rawRestock ? JSON.parse(rawRestock) : null;
+  } catch {
+    setText("handoff-status", "Saved drafts could not be read on this device, so nothing was downloaded. Use “Delete saved data” below if storage is unreadable.");
+    return;
+  }
+  const data = {
+    app: "bol-ke-mangao",
+    version: 1,
+    customers: JSON.parse(serializeCustomerOrders(freshCustomers)),
+    restock: freshRestock,
+  };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: "application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "bol-ke-mangao-saved-drafts.json";
+  link.click();
+  URL.revokeObjectURL(url);
+  setText("handoff-status", "Saved drafts downloaded. The file holds saved names and notes; keep it private.");
+}
+
+async function importSavedDrafts(event) {
+  const file = event.target.files?.[0];
+  event.target.value = "";
+  if (!file) return;
+  if (busy || recording || undoEntry || hasUnsavedWork(drafts.restock.state, customers)) {
+    setText("handoff-status", "Save, delete, or copy unsaved work in this tab first — importing replaces saved records and would discard it.");
+    return;
+  }
+  if (file.size > 1024 * 1024) {
+    setText("handoff-status", "That file is larger than 1 MB, so it was not read. Nothing was imported.");
+    return;
+  }
+  let parsed;
+  try {
+    parsed = parseSavedDraftExport(await file.text());
+  } catch {
+    setText("handoff-status", "That file is not a valid Bol Ke Mangao saved-drafts file. Nothing was imported.");
+    return;
+  }
+  const restockClause = parsed.restock
+    ? " and the restocking draft will be replaced"
+    : ". The restocking draft on this device will be kept unchanged";
+  if (!confirm(`Replace the saved customer orders on this device with ${parsed.customers.length} order(s) from this file${restockClause}? Nothing is sent anywhere.`)) return;
+  if (parsed.restock && restockStorageError) {
+    setText("handoff-status", "Import refused: the saved restocking draft could not be read on this device. Nothing was overwritten.");
+    return;
+  }
+  // Re-check after the awaits above: work typed while the file was read (or
+  // while the confirm was open) must not be discarded by the adopt below.
+  if (busy || recording || undoEntry || hasUnsavedWork(drafts.restock.state, customers)) {
+    setText("handoff-status", "Import refused: unsaved work appeared in this tab while the file was opening. Save or copy it first. Nothing was imported.");
+    return;
+  }
+  busy = true;
+  render();
+  let rolledBack = true;
+  try {
+    await withDraftLock(navigator.locks, () => {
+      // Finding 135: the two-key write-and-rollback sequence lives in one
+      // testable place (applySavedDraftImport) — behaviorally tested, not
+      // just statically pinned.
+      applySavedDraftImport(localStorage, keys, parsed, { customers: storedSnapshot, restock: restockSnapshot });
+      storedSnapshot = localStorage.getItem(keys.customer);
+      storedCustomers = readCustomerOrders(storedSnapshot, null);
+      restockSnapshot = localStorage.getItem(restockKey);
+    });
+  } catch (error) {
+    rolledBack = error?.rolledBack !== false;
+    busy = false;
+    render();
+    setText("handoff-status", rolledBack
+      ? "Import refused: saved data changed or is unavailable. Nothing was overwritten."
+      : "Import failed partway and could not be fully rolled back. Reload the page before saving anything.");
+    return;
+  }
+  busy = false;
+  clearUndo();
+  if (parsed.restock) {
+    restockState = initialState(parsed.restock);
+    drafts.restock.state = restockState;
+    if (mode === "restock") state = restockState;
+  }
+  adoptStoredCustomers(storedCustomers);
+  render();
+  setText("handoff-status", `Imported ${parsed.customers.length} customer order(s)${parsed.restock ? " and the restocking draft" : ""}. Nothing was sent anywhere.`);
 }
 
 function selectCustomer(order) {
@@ -648,6 +1168,10 @@ $("new-customer").addEventListener("click", () => {
 $("delete-customer").addEventListener("click", deleteCustomerOrder);
 $("storage-reset").addEventListener("click", openStorageReset);
 $("copy-recovery").addEventListener("click", copyRecoveryText);
+$("copy-draft").addEventListener("click", copyDraftText);
+$("export-drafts").addEventListener("click", exportSavedDrafts);
+$("import-drafts-btn").addEventListener("click", () => $("import-drafts").click());
+$("import-drafts").addEventListener("change", importSavedDrafts);
 $("undo-delete").addEventListener("click", undoCustomerDeletion);
 $("delete-all").addEventListener("click", () => armDeleteAll(!deleteAllArmed));
 $("delete-all-no").addEventListener("click", () => armDeleteAll(false));
@@ -664,6 +1188,7 @@ $("delete-all-confirm").addEventListener("keydown", event => {
 });
 function switchMode(next) {
   if (busy || recording || next === mode) return;
+  clearMicRetry();
   drafts[mode].state = state;
   requestedItems = [];
   mode = next;
@@ -680,12 +1205,22 @@ $("mode-restock").addEventListener("click", () => switchMode("restock"));
 $("mode-customer").addEventListener("click", () => switchMode("customer"));
 for (const [id, field] of [["customer-name", "name"], ["customer-note", "note"]]) {
   $(id).addEventListener("input", (event) => {
-    drafts.customer[field] = event.target.value;
-    state = { ...state, saved: false };
+    // A typed name or note follows the same rule as a spoken one: compare the
+    // whole record with the device copy of that record.
+    const updated = editCustomerField(deviceCopies, {...currentCustomer, state}, field, event.target.value);
+    customers.splice(0, customers.length, ...replaceCustomerOrder(customers, updated));
+    currentCustomer = updated;
+    drafts.customer = updated;
+    state = updated.state;
     render();
   });
 }
-$("use").addEventListener("click", () => handle($("transcript").value));
+$("use").addEventListener("click", async () => {
+  const value = $("transcript").value;
+  const applied = await handle(value);
+  if (applied && !applied.changed && !applied.state.pending && !applied.requestedItems?.length && cloudFallbackAvailable && lastMicAudio && value === lastMicTranscript)
+    $("retry-cloud").hidden = false;
+});
 $("save").addEventListener("click", () => handle("draft save karo"));
 $("review-readback").addEventListener("click", () => {
   if (busy || recording || !state.needsReadback) return;
@@ -762,6 +1297,10 @@ function startMeter(input) {
 }
 async function startRecording() {
   if (recording || busy) return;
+  clearMicRetry();
+  // Finding 132: re-check the provider at every attempt so a container
+  // recreated mid-session cannot leave a stale consent line on screen.
+  refreshSpeechProvider();
   if (recognitionEngine === "browser") return startBrowserRecording();
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
     return failVoice("Microphone recording is unavailable in this browser. Use the transcript field below.");
@@ -797,12 +1336,14 @@ async function startRecording() {
       resetMic();
       if (aborted) { render(); return; }
       const audio = new Blob(chunks, {type: activeRecorder.mimeType || "audio/webm"});
+      lastMicAudio = audio;
+      $("retry-cloud").hidden = true;
       if (!audio.size) return failVoice("No audio was recorded. Please try again.");
       busy = true;
       render();
       status("Transcribing your recording…");
       try {
-        const response = await fetch("/api/transcribe", {method:"POST", headers:{"Content-Type":"application/octet-stream"}, body:audio, signal:AbortSignal.timeout(65000)});
+        const response = await fetch("/api/transcribe", {method:"POST", headers:{"Content-Type":"application/octet-stream"}, body:audio, signal:AbortSignal.timeout(80000)});
         const result = await response.json();
         if (response.status === 422 && result.error?.startsWith("No clear sound detected")) {
           busy = false;
@@ -811,6 +1352,7 @@ async function startRecording() {
         if (!response.ok || !result.text) throw new Error(result.error || "No speech was recognized.");
         busy = false;
         if (needsTranscriptReview(result, limitReached)) {
+          lastMicTranscript = result.text;
           setText("heard", result.text);
           $("transcript").value = result.text;
           status(transcriptReviewMessage(result, limitReached));
@@ -818,7 +1360,10 @@ async function startRecording() {
           render();
           return;
         }
-        handle(result.text);
+        lastMicTranscript = result.text;
+        const applied = await handle(result.text);
+        if (applied && !applied.changed && !applied.state.pending && !applied.requestedItems?.length && cloudFallbackAvailable && lastMicAudio)
+          $("retry-cloud").hidden = false;
       } catch (error) {
         busy = false;
         failVoice(`${error.message || "Transcription failed."} Use the transcript field or try again.`);

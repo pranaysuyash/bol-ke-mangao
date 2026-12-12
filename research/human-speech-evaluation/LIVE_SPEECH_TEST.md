@@ -36,6 +36,8 @@ Copy this row for each turn and retry. Reference means the words and intent conf
 
 Label the input as **live speaker**, **physical speaker-to-microphone replay**, **injected recording**, or **direct file/provider call**. Never count the latter three as live speech. Record a missing transcript or provider as unknown, not as a success. If audio is not retained, the written record cannot independently establish what entered the microphone.
 
+**Fallback-counter read-point (finding 162, added 12 December 2026):** before *any* page reload in a session (including the turn-8 reload), read `window.__bolKeMangaoVoiceFallbacks()` in the console and record the snapshot here. The counter is in-memory by privacy design — a reload destroys it, and finding 74 must never be sized on false zeros from a forgotten reload. Counts are reasons only (`unmapped` / `speak-failed`); no reply text is recorded.
+
 ## Score
 
 - **Item and pack:** count exact canonical product/pack matches, and separately list missing, wrong and extra lines. Treat 1 kg as 1000 g only when unambiguous.

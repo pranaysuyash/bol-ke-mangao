@@ -1,10 +1,21 @@
 import http from "node:http";
+import https from "node:https";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { resolve, extname } from "node:path";
 import { pathToFileURL } from "node:url";
 const root = resolve("public");
 const maxRecording = 8 * 1024 * 1024;
-const port = Number(process.env.PORT || 3000);
+// A bad PORT used to become NaN and fail later with an unclear listen error.
+// Fail here, in one line, before any work starts.
+export function resolvePort(env = process.env) {
+	const raw = String(env.PORT ?? "").trim();
+	if (!raw) return 3000;
+	const port = Number(raw);
+	if (!Number.isInteger(port) || port < 1 || port > 65535)
+		throw new Error(`PORT must be a whole number from 1 to 65535, not "${raw}".`);
+	return port;
+}
 const speechTimeout = Math.max(100, Math.min(60000, Number(process.env.SPEECH_TIMEOUT_MS) || 60000));
 const bodyTimeout = Math.max(100, Math.min(30000, Number(process.env.BODY_TIMEOUT_MS) || 15000));
 const types = {
@@ -79,6 +90,40 @@ export function resolveBindHost(env = process.env) {
 	return (env.HOST || "").trim() || "127.0.0.1";
 }
 
+// The speech routes are unauthenticated and may cost money. The Origin check
+// stops a foreign page, not a local process, so each route has its own request
+// allowance over a rolling window. A refusal names the wait in Retry-After.
+//
+// The default comes from a measured ceiling, not a guess. One turn makes one
+// transcribe request and one speak request, so each route sees the turn rate.
+// Measured on 11 December 2026 at 390 px: 3.48 s replies held the page to
+// 17 turns/min (3.59 s per turn); near-instant replies ran to 102 turns/min only
+// because a script can answer with no human pause. A fast person answering a
+// pack question is about 20 turns/min. 40 is two times that burst, more than
+// twice the measured app ceiling, and still a hard stop below a loop.
+export const DEFAULT_SPEECH_LIMIT = 40;
+export function resolveSpeechLimit(env = process.env) {
+	const raw = Number(env.SPEECH_REQUESTS_PER_MINUTE);
+	if (!Number.isFinite(raw) || raw <= 0) return DEFAULT_SPEECH_LIMIT;
+	return Math.max(1, Math.min(600, Math.floor(raw)));
+}
+export function createSpeechLimiter({limit, windowMs, now = () => Date.now()}) {
+	const hits = new Map();
+	return {
+		take(route) {
+			const at = now();
+			const marks = (hits.get(route) || []).filter((then) => at - then < windowMs);
+			if (marks.length >= limit) {
+				hits.set(route, marks);
+				return {ok: false, retryAfter: Math.max(1, Math.ceil((windowMs - (at - marks[0])) / 1000))};
+			}
+			marks.push(at);
+			hits.set(route, marks);
+			return {ok: true};
+		},
+	};
+}
+
 // App files change on rebuild, so a cached copy can run old code against new
 // markup. Serve them uncached, like the API.
 const staticHeaders = {
@@ -87,19 +132,47 @@ const staticHeaders = {
 	"X-Content-Type-Options": "nosniff",
 };
 
-export function createAppServer() {
-	return http.createServer(async (req, res) => {
+// Speech-route Origin gate. Default is the historical loopback rule.
+// BOL_ALLOWED_ORIGINS (comma-separated exact origins, e.g.
+// "http://192.168.1.20:3000") additionally admits named LAN origins for
+// phone/LAN demos — exact string + matching Host only, never a wildcard.
+// Mic capture needs a secure context: serve BOL_TLS_CERT/BOL_TLS_KEY
+// (PEM) for https LAN demos, or stay on loopback http.
+export function isAllowedSpeechOrigin(originHeader, hostHeader, env = process.env) {
+	if (!originHeader || !hostHeader) return false;
+	const listed = String(env.BOL_ALLOWED_ORIGINS || "")
+		.split(",")
+		.map((entry) => entry.trim().replace(/\/$/, ""))
+		.filter(Boolean);
+	if (listed.includes(originHeader)) {
+		try {
+			return new URL(originHeader).host === hostHeader;
+		} catch { return false; }
+	}
+	try {
+		const origin = new URL(originHeader);
+		return (origin.protocol === "http:" || origin.protocol === "https:") && origin.host === hostHeader &&
+			["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname);
+	} catch { return false; }
+}
+
+export function createAppServer({speechLimit, windowMs = 60000, now, tls} = {}) {
+	const limit = speechLimit ?? resolveSpeechLimit();
+	const limiter = createSpeechLimiter({limit, windowMs, now});
+	const handler = async (req, res) => {
 		const pathname = new URL(req.url, "http://localhost").pathname;
 		// Browser pages hosted elsewhere must not trigger local, potentially
 		// billable speech requests. Non-browser local clients may omit Origin.
 		if (req.method === 'POST' && (pathname === '/api/transcribe' || pathname === '/api/speak') && req.headers.origin) {
-			let sameOrigin = false;
-			try {
-				const origin = new URL(req.headers.origin);
-				sameOrigin = origin.protocol === 'http:' && origin.host === req.headers.host &&
-					['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname);
-			} catch { /* An invalid Origin is never trusted. */ }
-			if (!sameOrigin) return json(res, 403, {error: 'Cross-origin request rejected.'});
+			if (!isAllowedSpeechOrigin(req.headers.origin, req.headers.host))
+				return json(res, 403, {error: 'Cross-origin request rejected.'});
+        }
+		if (req.method === 'POST' && (pathname === '/api/transcribe' || pathname === '/api/speak')) {
+			const gate = limiter.take(pathname);
+			if (!gate.ok) {
+				res.setHeader('Retry-After', String(gate.retryAfter));
+				return json(res, 429, {error: 'Too many speech requests. Wait a moment and try again.'});
+			}
 		}
         if (pathname === "/api/speech-config" && req.method === "GET") {
             try {
@@ -124,7 +197,7 @@ export function createAppServer() {
 					new URL("/transcribe", process.env.ASR_URL),
 					{
 						method: "POST",
-						headers: { "Content-Type": "application/octet-stream" },
+						headers: { "Content-Type": "application/octet-stream", ...(req.headers['x-bol-force-cloud'] === '1' ? { "X-Bol-Force-Cloud": "1" } : {}) },
 						body,
 						signal: upstreamSignal(res, speechTimeout),
 					},
@@ -192,13 +265,26 @@ export function createAppServer() {
 			});
 			res.end("Not found");
 		}
-	});
+	};
+	return tls ? https.createServer(tls, handler) : http.createServer(handler);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+	let port;
+	try { port = resolvePort(); }
+	catch (error) { console.error(error.message); process.exit(1); }
 	const host = resolveBindHost();
-	createAppServer().listen(port, host, () => {
+	// Optional TLS for LAN phone demos: browsers only allow mic capture in
+	// secure contexts, so BOL_TLS_CERT/BOL_TLS_KEY (PEM paths) serve https.
+	// A self-signed cert works with a one-time browser warning tap-through.
+	let tls;
+	if (process.env.BOL_TLS_CERT || process.env.BOL_TLS_KEY) {
+		try {
+			tls = { cert: readFileSync(process.env.BOL_TLS_CERT), key: readFileSync(process.env.BOL_TLS_KEY) };
+		} catch (error) { console.error(`TLS cert/key unreadable: ${error.message}`); process.exit(1); }
+	}
+	createAppServer({tls}).listen(port, host, () => {
 		const shown = host === "0.0.0.0" || host === "::" ? "localhost" : host;
-		console.log(`Bol Ke Mangao on http://${shown}:${port} (bound to ${host})`);
+		console.log(`Bol Ke Mangao on ${tls ? "https" : "http"}://${shown}:${port} (bound to ${host})`);
 	});
 }

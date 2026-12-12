@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { voiceErrorMessage, needsTranscriptReview, transcriptReviewMessage, createCaptureGuard, playbackStatus } from "../public/voice-errors.js";
+import { voiceErrorMessage, needsTranscriptReview, transcriptReviewMessage, createCaptureGuard, playbackStatus, createFallbackCounter } from "../public/voice-errors.js";
 
 test('callbacks from failed capture cannot affect a newer capture', () => {
 	const guard = createCaptureGuard();
@@ -46,8 +46,74 @@ test("a played local voice and a failed playback keep their lines", () => {
 	assert.match(playbackStatus({ played: false }), /unavailable/i);
 });
 
+test("a stopped reply says the user stopped it", () => {
+	const withReadback = playbackStatus({ played: false, requiresReadback: true, stopped: true });
+	assert.match(withReadback, /^Reply stopped\./);
+	assert.match(withReadback, /confirm/i);
+	assert.ok(withReadback.length <= 90, "the status line stays short");
+	assert.equal(playbackStatus({ played: false, stopped: true }), "Reply stopped. Read the reply on screen.");
+	assert.notEqual(withReadback, playbackStatus({ played: false, requiresReadback: true }), "a stop is not a failed player");
+});
+
 test("permission and device errors give specific recovery steps", () => {
 	assert.match(voiceErrorMessage("not-allowed"), /permissions/i);
 	assert.match(voiceErrorMessage("audio-capture"), /microphone/i);
 	assert.match(voiceErrorMessage("no-speech"), /start recording/i);
+});
+
+test("fallback counter counts reasons only, never reply text (finding 119)", () => {
+  const counter = createFallbackCounter();
+  counter.record("unmapped");
+  counter.record("unmapped");
+  counter.record("speak-failed");
+  counter.record("something-else");
+  assert.deepEqual(counter.snapshot(), {unmapped: 2, "speak-failed": 1});
+});
+
+test("fallback counter ignores inherited property names", () => {
+  const counter = createFallbackCounter();
+  counter.record("toString");
+  counter.record("constructor");
+  assert.deepEqual(counter.snapshot(), {unmapped: 0, "speak-failed": 0});
+});
+
+test("voiceNavigation recognises hands-free phrases and nothing else", async () => {
+  const { voiceNavigation } = await import("../public/voice-errors.js");
+  assert.equal(voiceNavigation("ruk jao"), "stop-reply");
+  assert.equal(voiceNavigation("customer order"), "customer");
+  assert.equal(voiceNavigation("restock"), "restock");
+  assert.equal(voiceNavigation("naya order banao"), "new-customer");
+  assert.equal(voiceNavigation("chai 100 gram 4 packet"), null);
+  assert.equal(voiceNavigation("save karo"), null, "save stays an engine command, not navigation");
+});
+
+test("voiceNavigation round 2: repeat and help, still nothing destructive", async () => {
+  const { voiceNavigation, voiceCustomerSelect } = await import("../public/voice-errors.js");
+  assert.equal(voiceNavigation("phir se sunao"), "repeat-reply");
+  assert.equal(voiceNavigation("dubara bolo"), "repeat-reply");
+  assert.equal(voiceNavigation("kya bolu"), "help");
+  assert.equal(voiceNavigation("madad karo"), "help");
+  assert.equal(voiceNavigation("delete karo"), null, "delete-by-voice stays off (OD-J)");
+  assert.equal(voiceNavigation("undo karo"), null, "undo-by-voice stays off (OD-J)");
+});
+
+test("finding 130: mode words are exact-match only — dictation containing them is order speech", async () => {
+  const { voiceNavigation } = await import("../public/voice-errors.js");
+  assert.equal(voiceNavigation("customer order mein do packet chai likho"), null,
+    "a dictation containing 'customer order' must reach the parser, not switch mode");
+  assert.equal(voiceNavigation("restock ke liye bol rahe hain"), null,
+    "a dictation containing 'restock' must reach the parser");
+  assert.equal(voiceNavigation("customer order"), "customer", "the bare phrase still navigates");
+  assert.equal(voiceNavigation("restock"), "restock", "the bare word still navigates");
+  assert.equal(voiceNavigation("  customer order  "), "customer", "trimmed exact match");
+});
+
+test("voiceCustomerSelect picks a unique existing customer by name only", async () => {
+  const { voiceCustomerSelect } = await import("../public/voice-errors.js");
+  const customers = [{uid: "u1", name: "Anita"}, {uid: "u2", name: "Ravi"}, {uid: "u3", name: "Anita"}];
+  assert.equal(voiceCustomerSelect("Anita", customers), null, "duplicate names are ambiguous");
+  assert.equal(voiceCustomerSelect("Ravi ka order dikhao", customers), "u2");
+  assert.equal(voiceCustomerSelect("ravi", customers), "u2");
+  assert.equal(voiceCustomerSelect("chai 100 gram", customers), null);
+  assert.equal(voiceCustomerSelect("customer ka naam Anita", customers), null, "naming is not selecting");
 });

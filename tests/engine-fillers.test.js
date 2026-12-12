@@ -20,20 +20,24 @@ test("hesitation sounds do not reject a good order", () => {
 
 test("a filler never hides an unknown product", () => {
 	const state = initialState();
-	const result = processCommand(state, "umm atta do packet yaar");
+	const result = processCommand(state, "umm jeera do packet yaar");
 	assert.match(result.reply.toLowerCase(), /catalog mein nahi hai/);
-	assert.deepEqual(result.state, state);
+	// T30: the reject now ends in an active catalog-add offer (pending set),
+	// but the filler still cannot smuggle the unknown item into the draft.
+	assert.deepEqual(result.state.rows, state.rows);
+	assert.equal(result.state.pending?.kind, "catalog-add");
+	assert.equal(result.state.pending?.name, "jeera");
 });
 
 test("item names come from the catalog, so a new SKU needs no new regex", () => {
-	const extra = { id: "namak-100", name: "namak", pack: 100, unit: "g" };
+	const extra = { id: "jeera-100", name: "jeera", pack: 100, unit: "g" };
 	catalog.push(extra);
 	try {
-		assert.deepEqual(itemFor("namak sau gram"), ["namak"]);
+		assert.deepEqual(itemFor("jeera sau gram"), ["jeera"]);
 	} finally {
 		catalog.pop();
 	}
-	assert.deepEqual(itemFor("namak sau gram"), []);
+	assert.deepEqual(itemFor("jeera sau gram"), []);
 });
 
 test("item synonyms still resolve to one catalog name", () => {
@@ -64,22 +68,22 @@ test("an invalid quantity leaves the draft unchanged", () => {
 });
 
 test("a catalog item passes the unexpected-word guard, so a new SKU works", () => {
-	catalog.push({ id: "namak-100", name: "namak", pack: 100, unit: "g" });
+	catalog.push({ id: "jeera-100", name: "jeera", pack: 100, unit: "g" });
 	try {
-		const result = processCommand(initialState(), "namak 100 gram wale 2 packet likho");
-		assert.deepEqual(result.state.rows.map((row) => [row.name, row.pack, row.quantity]), [["namak", 100, 2]]);
+		const result = processCommand(initialState(), "jeera 100 gram wale 2 packet likho");
+		assert.deepEqual(result.state.rows.map((row) => [row.name, row.pack, row.quantity]), [["jeera", 100, 2]]);
 	} finally {
 		catalog.pop();
 	}
 });
 
 test("reply examples come from the catalog", () => {
-	catalog.push({ id: "namak-100", name: "namak", pack: 100, unit: "g" });
+	catalog.push({ id: "jeera-100", name: "jeera", pack: 100, unit: "g" });
 	try {
 		const unknown = processCommand(initialState(), "kal subah laana hai").reply;
-		assert.match(unknown, /Chai ya chini ya namak/);
+		assert.match(unknown, /Chai ya chini ya namak ya atta ya dal ya tel ya tata chai ya lipton chai ya biscuit ya tata namak ya aashirvaad atta ya tata dal ya fortune tel ya parle biscuit ya britannia biscuit ya jeera/);
 		const unsized = processCommand(initialState(), "chai");
-		assert.match(unsized.reply, /100 gram, 500 gram ya 1 kilo/);
+		assert.match(unsized.reply, /100 gram, 250 gram, 500 gram, 1 kilo, 500 ml, 1 litre, 5 wala, 10 wala ya 5 kilo/);
 	} finally {
 		catalog.pop();
 	}

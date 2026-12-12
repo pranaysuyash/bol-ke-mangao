@@ -63,3 +63,12 @@ Newly audited artifacts: `public/ids.js`, `public/draft-safety.js`,
 `public/style.css`, `submission/make-deck.cjs`, `tests/*.test.js`,
 `docs/SHOPKEEPER_PERSPECTIVE.md`, `submission/SUBMISSION-STATUS.md`, and the
 contents of `submission/` (11 archives, 4 videos).
+
+## Run 2 — 2026-12-11 (v6.1)
+
+- Seed: `2026-12-11-bkm-audit-v61-run2` (lexicographic sort, `random.Random(seed).shuffle`, Tier 1 index 0).
+- Pool: 117 (DOC 18, CODE 61, IMAGE 38); Tier 1: 101, Tier 2: 16, Tier 3: 0. Same exclusions as Run 1.
+- Draw: `docs/evidence/finding-92-before-mobile.png` (IMAGE). Not re-rolled. HEAD `bac3a4a` + dirty scope at audit time.
+- Full report: `lab/AUDIT-2026-12-11-v61-run2.md`. Verdict: PARTIAL (pytest native + Tier-4 phone/SR blocked; persona expansion Named-only).
+- Baseline: `npm test` 137/137; Python unittest 3/3.
+- New audited artifacts: chosen PNG (now Tier 2 for future runs until changed), `public/device-copy.js` (second-surface pass, ISSUE-001).

@@ -33,6 +33,12 @@ cost = positive_setting('OPENAI_FALLBACK_RESERVE_MICROUSD')
 cloud_enabled = bool(api_key and os.environ.get('OPENAI_FALLBACK_ENABLED') == '1'
                      and max_calls > 0 and 0 < cost <= budget)
 
+# Finding 167 / T37 decision (12 Dec 2026): the cloud prompt is deliberately
+# catalog-INDEPENDENT. It names no SKU, so runtime catalog growth can never
+# stale it, and it cannot bias transcripts toward seed items. Item vocabulary
+# belongs to the engine's parse layer, which owns the live catalog.
+TRANSCRIPTION_PROMPT = 'Short Hindi or Hinglish shopkeeper dictation about a customer name, a note, or ordered items.'
+
 class BodyTimeout(Exception):
     pass
 
@@ -70,7 +76,7 @@ def openai_transcribe(samples):
     def field(name, value):
         return f'--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n'.encode()
     body = (field('model', 'gpt-transcribe') +
-        field('prompt', 'Short Hindi or Hinglish shopkeeper dictation about customer name, note, chai or chini.') +
+        field('prompt', TRANSCRIPTION_PROMPT) +
         f'--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"audio.wav\"\r\nContent-Type: audio/wav\r\n\r\n'.encode() +
         audio.getvalue() + f'\r\n--{boundary}--\r\n'.encode())
     request = urllib.request.Request('https://api.openai.com/v1/audio/transcriptions', data=body, headers={
@@ -152,8 +158,14 @@ class Handler(BaseHTTPRequestHandler):
             audio = samples.astype(np.float32) / 32768.0
             if np.sqrt(np.mean(audio * audio)) < 80 / 32768:
                 return self.respond(422, {'error': 'No clear sound detected. Please try again.'})
+            # One-tap parse-failure escalation (product-gaps batch): the app
+            # re-sends the SAME recording with X-Bol-Force-Cloud: 1 when the
+            # local transcript could not be understood. Empty local forces
+            # the existing reserve-then-cloud path (budget gate unchanged);
+            # without the header behavior is byte-identical to before.
+            force_cloud = self.headers.get('X-Bol-Force-Cloud') == '1'
             result = transcribe_with_fallback(
-                lambda: shruti_transcribe(samples),
+                (lambda: '') if force_cloud else (lambda: shruti_transcribe(samples)),
                 (lambda: openai_transcribe(samples)) if cloud_enabled else None,
                 lambda: reserve_cloud_call('/var/lib/bol-ke-mangao/budget.sqlite3',
                                            max_calls, budget, cost),
