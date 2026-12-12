@@ -55,8 +55,10 @@ export function parseCustomerDetails(input) {
   let remainder = text.slice(match.index + match[0].length).replace(/^\s*(?:(?:is|hai|है|karo|kar\s+do)\s+|[:：-]\s*)?/iu, '');
   let end = remainder.search(/[।.!?\n]/u);
   const comma = remainder.indexOf(',');
+  let truncated = null;
   if (comma >= 0 && (end < 0 || comma < end)) {
     const afterComma = remainder.slice(comma + 1);
+    if (field === 'name' && afterComma.trim() && !/^(?:धन्यवाद|शुक्रिया|ठीक है|थैंक यू|thanks|thank you|okay|अच्छा|dhanyavaad|dhanyavad|shukriya|shukria)(?:[।.!?]|$)/iu.test(afterComma.trim())) truncated = afterComma.trim();
     // A comma in an open-ended note may be part of the note itself.
     if (field === 'note' && !/^\s*(?:धन्यवाद|शुक्रिया|ठीक है|थैंक यू|thanks|thank you|okay|अच्छा|dhanyavaad|dhanyavad|shukriya|shukria)(?:[।.!?]|$)/iu.test(afterComma.trim())) return { error: true };
     end = comma;
@@ -66,7 +68,7 @@ export function parseCustomerDetails(input) {
   if (end >= 0) remainder = remainder.slice(0, end + (field === 'note' && ![',', '\n'].includes(remainder[end]) ? 1 : 0));
   const value = remainder.trim();
   if (!value || value.length > (field === 'name' ? 80 : 200) || (field === 'name' && value.split(/\s+/).length > 4)) return { error: true };
-  return { field, value };
+  return { field, value, ...(truncated ? { truncated } : {}) };
 }
 
 // Applies one parsed metadata command to a customer order. A rejected or

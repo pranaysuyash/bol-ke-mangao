@@ -308,6 +308,8 @@ function renderOrderItems(customer) {
 			}
 		}
 		for (const q of rest) list.append(itemLine(q.name, packetCount(q.quantity), "Pack size needed"));
+	} else if (pending?.kind === "catalog-add" || pending?.kind === "catalog-add-pack") {
+		list.append(itemLine(pending.name, packetCount(pending.quantity), pending.kind === "catalog-add-pack" ? "Pack size needed" : "Add to catalog?"));
 	} else {
 		for (const r of requestedItems) {
 			list.append(itemLine(r.product, packetCount(r.quantity), r.supported ? "Pack size needed" : "Outside catalog · Pack size unknown", r.supported ? {} : {onAdd: () => startCatalogAdd(r.product, r.quantity)}));
@@ -791,7 +793,9 @@ async function handle(text) {
       state = updated.state;
       $(details.field === "name" ? "customer-name" : "customer-note").value = details.value;
       render();
-      reply(details.field === "name" ? "Naam likh liya. Screen par check karein." : "Note likh liya. Screen par check karein.");
+      reply(details.field === "name"
+        ? (details.truncated ? `Naam likh liya. Comma ke baad wala naam nahi liya: ${details.truncated}. Screen par check karein.` : "Naam likh liya. Screen par check karein.")
+        : "Note likh liya. Screen par check karein.");
       return;
     }
   }

@@ -921,3 +921,23 @@ register row corrected with the write-log evidence; the badge's truthful
 SAVED under the fixture's own error is the finding-95 content rule holding.
 Run-record addendum appended. Catalog-add scenario reconciled against the
 grown catalog (the parallel session's jeera re-pin). No Git mutation.
+
+## 12 December 2026 (evening, execution pass) — Council 5 P0/P1/P2 executed under the owner's directive
+
+The owner issued the post-audit execution directive; Council 5's findings
+moved from record to implementation, coordinated live with the parallel
+session (which landed 171, 190, 199 and part of 170 — verified before
+building anything). This session: 198 (scenario re-pinned to jeera, re-run
+21/21, dated addendum); 172 (five help-line tokens, S2); 176 (bare-"not"
+guard, S2); 191 (role="alert" symmetry, S2); 184 (hand-off gate + the
+`.draft-handoff[hidden]` display guard — the flex display defeats the
+hidden attribute, caught live — plus Tier-4 pair); 189 (focus restore in
+both render paths + tabindex="-1" fallbacks; Tier-4 re-probe: zero
+body-drops on Remove/chip/customer-chip); 183 (privacy split per the
+Council-1 contract, pin + Tier-4 capture); 193 (contrast contract extended:
+request-summary surface, nine pinned text pairs, boundaries recolored to
+≥3:1, S2). One real defect of my own caught mid-flight: the first 184 gate
+used the `$` helper with a class selector and broke render() — fixed with
+the sibling within minutes, then guarded by pins. Register rows 172, 176,
+183, 184, 189, 191, 193, 198 closed with receipts. Suite 336/0 node, 4/0
+Python at close. No Git mutation.

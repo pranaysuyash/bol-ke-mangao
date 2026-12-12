@@ -763,6 +763,9 @@ export function processCommand(state, raw, {hasCustomerDetails = false, deviceCo
 		// OD-K add offer (T30): a single wholly-unsupported product ends in
 		// an active ask, never a dead end; the flow exists (below), so the
 		// ask is honest. Mixed supported+unsupported keeps today's prompt.
+		const tombstonedOffer = unsupported.length === 1 && tombstonedNames().has(unsupported[0].product);
+		if (tombstonedOffer)
+			return {...unchanged(state, `${summary}. ${names[0].toLocaleUpperCase()}${names.slice(1)} catalog mein band hai. Koi badlav nahi hua.`), requestedItems, speech: `Yeh samaan catalog mein band hai. Koi badlav nahi hua. Samaan ka pack size aur quantity dobara batayein.`};
 		const offer = !state.pending && unsupported.length === 1 && supported.length === 0 && requestedItems.length === 1;
 		// Capture the pre-normalization Devanagari form at offer time (T33):
 		// the decline turn's raw is just "nahi", so the form must ride the

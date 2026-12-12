@@ -306,3 +306,8 @@ test("roman thanks tail is accepted on customer notes (finding 178)", () => {
 	assert.deepEqual(parseCustomerDetails("note kal subah lena hai, dhanyavaad"), { field: "note", value: "kal subah lena hai" });
 	assert.deepEqual(parseCustomerDetails("note kal subah lena hai, shukriya"), { field: "note", value: "kal subah lena hai" });
 });
+
+test("name comma truncation is reported, not silent (finding 177)", () => {
+	assert.deepEqual(parseCustomerDetails('customer ka naam Anita, Sharma'), {field:'name', value:'Anita', truncated:'Sharma'});
+	assert.deepEqual(parseCustomerDetails('customer ka naam Anita'), {field:'name', value:'Anita'});
+});

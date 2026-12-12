@@ -315,3 +315,14 @@ test("taught brand token does not leak into unrelated orders (round 18 minor)", 
 		for (let i = catalog.length - 1; i >= 0; i--) if (catalog[i].name === "pg chai") catalog.splice(i, 1);
 	}
 });
+
+test("tombstoned item name refuses the add offer explicitly (finding 196)", () => {
+	const item = catalogItems.find((i) => i.name === "namak");
+	item.tombstoned = true;
+	try {
+		const r = processCommand(fresh(), "namak do packet");
+		assert.equal(r.state.pending, null);
+		assert.deepEqual(r.state.rows, []);
+		assert.match(r.reply, /band hai/);
+	} finally { item.tombstoned = false; }
+});

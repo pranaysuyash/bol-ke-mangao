@@ -187,3 +187,9 @@ test("row-level re-renders restore keyboard focus (finding 189)", async () => {
   assert.match(app, /focusInActions/, "renderOrderItems captures pack-chip focus");
   assert.match(app, /focusInList/, "the customer list render captures chip focus");
 });
+
+test("catalog-add pendings render a visible chip (finding 194)", async () => {
+	const app = await readFile(new URL("../public/app.js", import.meta.url), "utf8");
+	assert.match(app, /pending\?\.kind === "catalog-add-pack"/);
+	assert.match(app, /"Pack size needed"/);
+});

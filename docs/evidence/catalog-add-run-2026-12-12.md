@@ -84,3 +84,14 @@ a scratch directory (git-ignored); the cited evidence captures in
 `waitFor` contract — every wait now asserts, and a timeout would have failed
 the run loudly instead of narrating a phantom (the failure mode that
 manufactured Council 5's killed reply-churn observation).
+
+## Re-pin addendum — 12 December 2026 (evening, finding 198)
+
+Step 4 as written above ("namak do packet" → add offer) no longer
+reproduces: namak was seeded under OD-A the same day, so the offer
+now fires for genuinely uncataloged words (jeera/besan/pg chai —
+all probe-verified this evening, suite 318 pass at re-pin). Step 6's
+observations block header was renamed "Heard words (catalog
+candidates)" (finding 182). The scenario file
+(`tests/browser-fixtures/catalog-add.scenario.mjs`) should be read
+with jeera substituted for namak; outcomes otherwise stand.
